@@ -11,13 +11,13 @@ Formato de una revisión:
 ```
 ## Revisión AAAA-MM-DD · revisión anterior AAAA-MM-DD
 Estado: en curso
-### Pasos
-- [ ] 0. check_updates.py: qué listó
-- [ ] 1. Colmena (esfuerzo alto): un lector por grupo de archivos
-- [ ] 2. Conclusión: editar principios.md / plantillas.md y fuentes.md
-- [ ] 3. Juez (esfuerzo alto, sin ver la conclusión)
-- [ ] 4. Aplicar o descartar hallazgos del juez
-- [ ] 5. REFINAMIENTOS.md, --marcar y cerrar la bitácora
+Listó check_updates.py: ...
+### Pasos (los mismos números que el Paso 1 de SKILL.md)
+- [ ] 1. Colmena: lectores web-fetch en un mensaje, máx. 5, un grupo de archivos cada uno
+- [ ] 2. Decidir: agrega, cambia o vuelve obsoleto un principio o una plantilla
+- [ ] 3. Editar principios.md / plantillas.md y fuentes.md
+- [ ] 4. Juez (web-fetch, esfuerzo alto, solo diff y fuentes); aplicar o descartar sus hallazgos
+- [ ] 5. REFINAMIENTOS.md, --marcar, cerrar la bitácora y contarle al usuario
 ### Hallazgos de los lectores
 ### Veredicto del juez
 ```
