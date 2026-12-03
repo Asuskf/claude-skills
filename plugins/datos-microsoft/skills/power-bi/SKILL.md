@@ -1,6 +1,6 @@
 ---
 name: power-bi
-description: Especialista en Power BI, sobre todo con datos que viven en AWS (Aurora PostgreSQL, DynamoDB, S3) y reportes embebidos en una app propia. Úsala para embeber un reporte con app owns data (service principal, embed token, RLS por tenant), modelar (estrella, relaciones, DAX, calculation groups), Power Query, informes y paginados, elegir modo (Import, DirectQuery, Dual, Direct Lake), llegar a Aurora, DynamoDB o S3 por gateway, licencias y capacidad (Pro, PPU, F, A), PBIP y Git, refresco por API, auditoría, gobierno y Copilot. Se dispara con "Power BI", "embeber un reporte en mi app", "embed token", "RLS por tenant", "powerbi-client", "setAccessToken", "gateway para Aurora", "Import o DirectQuery", "Direct Lake", "DAX", "CALCULATE", "calculation groups", "DAX query view", "query folding", "paginated", "PBIP", "XMLA", "enhanced refresh", "activity log", "Publish to web", "apps de Power BI", "perspectivas", "Copilot en Power BI", "capacidad A o F", "cuánto cuesta Power BI".
+description: Especialista en Power BI, sobre todo con datos que viven en AWS (Aurora PostgreSQL, DynamoDB, S3) y reportes embebidos en una app propia. Úsala para embeber un reporte con app owns data (service principal, embed token, RLS por tenant), modelar (estrella, relaciones, calculation groups), Power Query, informes y paginados, elegir modo (Import, DirectQuery, Dual, Direct Lake), llegar a Aurora, DynamoDB o S3 por gateway, licencias y capacidad (Pro, PPU, F, A), PBIP y Git, refresco por API, auditoría, gobierno y Copilot. Se dispara con "Power BI", "embeber un reporte en mi app", "embed token", "RLS por tenant", "powerbi-client", "setAccessToken", "gateway para Aurora", "Import o DirectQuery", "Direct Lake", "calculation groups", "DAX query view", "paginated", "PBIP", "XMLA", "enhanced refresh", "activity log", "Publish to web", "apps de Power BI", "perspectivas", "Copilot en Power BI", "capacidad A o F", "cuánto cuesta Power BI". DAX va en `dax`; Power Query y M, en `power-query`.
 ---
 
 # Power BI
@@ -20,12 +20,13 @@ Lo esencial está aquí; el detalle y la fuente de cada práctica, en `reference
 | Vas a implementar el embed en tu app o revisar su seguridad | `references/embedded.md` | Arquitectura genérica y flujo de punta a punta (backend propio → Entra → GenerateToken V2 con el tenant del JWT), `powerbi-client`, renovación del token, paginados, capacidad A y pausa, tabla de errores |
 | Eliges modo de almacenamiento, gateway, licencia o ciclo de vida | `references/practicas.md` | Import/DirectQuery/Dual/Direct Lake, refresco, gateways y conectores de AWS, licencias y SKU, PBIP/Git, pipelines, tenant settings de exportación, XMLA, rendimiento |
 | Diseñas el modelo o escribes medidas | `references/dax-modelado.md` | Estrella, relaciones (RLS solo por activas), role-playing, M2M, fechas, jerarquías, perspectivas; CALCULATE, variables, iteradores, time intelligence, calculation groups, UDF, DAX query view |
-| Escribes consultas de Power Query | `references/power-query.md` | Query folding y cómo verificarlo, SQL nativo parametrizado, parámetros, privacidad y firewall, diagnóstico |
+| Escribes consultas de Power Query para Power BI (lo general está en la skill `power-query`) | `references/power-query.md` | Query folding y cómo verificarlo, SQL nativo parametrizado, parámetros, privacidad y firewall, diagnóstico |
 | Diseñas o distribuyes informes | `references/informes.md` | Temas, bookmarks, drillthrough, tooltips, accesibilidad, paginados, apps y alertas |
 | Automatizas o administras el tenant | `references/admin-automatizacion.md` | Enhanced refresh, activity log, scanner API, operaciones de auditoría, developer settings, Copilot |
 
 Lo que es de Fabric (capacidad F y CU, pausa de F, OneLake y shortcuts a S3, mirroring, RLS de OneLake, Git a nivel
-de workspace) vive en `msft-fabric`; la alternativa Synapse, en `azure-synapse`. Aquí solo lo que toca a Power BI.
+de workspace) vive en `msft-fabric`; la alternativa Synapse, en `azure-synapse`; el lenguaje DAX en sí (funciones,
+contextos, consultas, UDF), en `dax`; Power Query y M en general, en `power-query`. Aquí solo lo que toca a Power BI.
 
 ## Casos típicos (datos en AWS)
 

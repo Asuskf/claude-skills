@@ -75,7 +75,7 @@ No hace falta invocarlas: Claude elige la skill por su descripción ("agrega un 
 
 <!-- catalogo:inicio -->
 
-28 skills en 5 plugins.
+30 skills en 5 plugins.
 
 ### `aws`
 
@@ -112,14 +112,16 @@ Terraform: lenguaje, CLI y proveedor AWS.
 
 ### `datos-microsoft`
 
-Azure Synapse, Synapse Spark, Microsoft Fabric y Power BI.
+Azure Synapse, Synapse Spark, Microsoft Fabric, Power BI, DAX y Power Query.
 
 | Skill | Para qué sirve |
 |---|---|
 | [`datos-microsoft:azure-synapse`](plugins/datos-microsoft/skills/azure-synapse/SKILL.md) | Especialista en Azure Synapse Analytics. |
 | [`datos-microsoft:azure-synapse-spark`](plugins/datos-microsoft/skills/azure-synapse-spark/SKILL.md) | Especialista a fondo en Apache Spark de Azure Synapse Analytics. |
+| [`datos-microsoft:dax`](plugins/datos-microsoft/skills/dax/SKILL.md) | Especialista en el lenguaje DAX (Power BI, Analysis Services, Fabric, Power Pivot). |
 | [`datos-microsoft:msft-fabric`](plugins/datos-microsoft/skills/msft-fabric/SKILL.md) | Especialista en Microsoft Fabric. |
 | [`datos-microsoft:power-bi`](plugins/datos-microsoft/skills/power-bi/SKILL.md) | Especialista en Power BI, sobre todo con datos que viven en AWS (Aurora PostgreSQL, DynamoDB, S3) y reportes embebidos en una app propia. |
+| [`datos-microsoft:power-query`](plugins/datos-microsoft/skills/power-query/SKILL.md) | Especialista en Power Query y M en Excel, Power BI, dataflows, Fabric y Power Platform. |
 
 ### `trabajo-con-agentes`
 

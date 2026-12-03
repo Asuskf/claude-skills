@@ -1,6 +1,6 @@
 {
   "name": "datos-microsoft",
-  "description": "Datos en Microsoft: Azure Synapse, Synapse Spark, Microsoft Fabric y Power BI.",
+  "description": "Datos en Microsoft: Azure Synapse, Synapse Spark, Microsoft Fabric, Power BI, DAX y Power Query.",
   "author": {
     "name": "Asuskf"
   },

@@ -5,7 +5,19 @@ commit en `main` se publica. Aquí se anotan los cambios que alguien que usa las
 
 ## [Sin publicar]
 
+### Agregado
+- `datos-microsoft:dax`: especialista en el lenguaje DAX (contextos, CALCULATE, relaciones, funciones de tabla y de
+  ventana, inteligencia de tiempo clásica y por calendario, consultas, UDF, INFO y restricciones con DirectQuery y
+  RLS), a partir de 93 páginas de la referencia oficial, con colmena de lectores y jueces Opus.
+- `datos-microsoft:power-query`: especialista en Power Query y M (conectar, plegado y cómo comprobarlo, rendimiento,
+  tipos y errores, combinar, privacidad y firewall, seguridad, dataflows, límites de Online), a partir de 72 páginas
+  de la documentación oficial, con colmena de lectores y jueces Opus.
+
 ### Cambiado
+- `power-bi`: el lenguaje DAX pasa a `dax` y Power Query en general a `power-query`; `power-bi` conserva el modelo,
+  calculation groups, DAX query view y su guía de Power Query para Power BI.
+- `crear-subagentes` y `CONTRIBUTING.md`: el juez que valida una skill o un agente es Opus con esfuerzo alto, y un
+  segundo juez Opus revisa lo corregido si hubo un hallazgo alto.
 - `buenas-practicas-claude-code`: refinada con Claude Code v2.1.331–v2.1.335. Se agregaron Claude Approvals, `/ship`,
   `/steward` y PR Steward, compartir sesiones, auto-compact cerca de 400K y endurecimiento de hooks, permisos,
   sandbox y managed settings. Claude Code in Slack pasa a Obsoletas.
@@ -13,7 +25,7 @@ commit en `main` se publica. Aquí se anotan los cambios que alguien que usa las
   plantilla oficial.
 - Las dos skills auto-actualizables refinan ahora con una bitácora reanudable (`references/BITACORA.md`), una
   colmena de lectores `web-fetch` en paralelo (un mensaje, máx. 5, brief completo con reglas de seguridad) y un
-  juez independiente con esfuerzo alto que solo ve el diff y las fuentes.
+  juez independiente Opus con esfuerzo alto que solo ve el diff y las fuentes.
 
 ## 2026-12-02: primera publicación
 

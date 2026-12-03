@@ -4,7 +4,9 @@
 
 **Power BI**
 
-Especialista en Power BI, sobre todo con datos que viven en AWS (Aurora PostgreSQL, DynamoDB, S3) y reportes embebidos en una app propia. Úsala para embeber un reporte con app owns data (service principal, embed token, RLS por tenant), modelar (estrella, relaciones, DAX, calculation groups), Power Query, informes y paginados, elegir modo (Import, DirectQuery, Dual, Direct Lake), llegar a Aurora, DynamoDB o S3 por gateway, licencias y capacidad (Pro, PPU, F, A), PBIP y Git, refresco por API, auditoría, gobierno y Copilot.
+Especialista en Power BI, sobre todo con datos que viven en AWS (Aurora PostgreSQL, DynamoDB, S3) y reportes embebidos en una app propia. Úsala para embeber un reporte con app owns data (service principal, embed token, RLS por tenant), modelar (estrella, relaciones, calculation groups), Power Query, informes y paginados, elegir modo (Import, DirectQuery, Dual, Direct Lake), llegar a Aurora, DynamoDB o S3 por gateway, licencias y capacidad (Pro, PPU, F, A), PBIP y Git, refresco por API, auditoría, gobierno y Copilot.
+
+DAX va en `dax`; Power Query y M, en `power-query`.
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
@@ -30,11 +32,8 @@ Claude la carga sola cuando el pedido coincide con su descripción. Frases que l
 - "gateway para Aurora"
 - "Import o DirectQuery"
 - "Direct Lake"
-- "DAX"
-- "CALCULATE"
 - "calculation groups"
 - "DAX query view"
-- "query folding"
 - "paginated"
 - "PBIP"
 - "XMLA"
