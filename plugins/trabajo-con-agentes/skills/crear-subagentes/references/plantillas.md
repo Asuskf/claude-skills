@@ -54,7 +54,8 @@ Formato: por página, título real y fecha de lectura; luego viñetas. Al final,
 name: revisor-skill
 description: Revisa una skill o un agente nuevo de .claude/ contra sus fuentes y la skill crear-subagentes, y devuelve hallazgos con evidencia y un veredicto. Úsalo antes de dar por terminada una skill o un agente. No edita.
 tools: Read, Grep, Glob, WebFetch
-model: sonnet
+model: opus
+effort: high
 skills:
   - crear-subagentes
 maxTurns: 30

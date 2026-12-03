@@ -30,7 +30,8 @@ recomendado es el de la skill `trabajo-con-agentes:crear-subagentes`:
 
 1. **Leer en paralelo**: varios subagentes leen las fuentes oficiales, cada uno su parte, y devuelven hechos con URL.
 2. **Concluir**: una persona o el agente principal cruza los informes y escribe la skill.
-3. **Revisar**: un agente nuevo, que no ve la conclusión, contrasta la skill con las fuentes y devuelve hallazgos.
+3. **Revisar**: un juez nuevo (Opus con esfuerzo alto), que no ve la conclusión, contrasta la skill con las fuentes
+   y devuelve hallazgos. Si se corrige un hallazgo alto, un segundo juez Opus revisa lo corregido.
 4. **Probar**: un pedido que debe activar la skill y otro que no.
 
 ## Probar en local

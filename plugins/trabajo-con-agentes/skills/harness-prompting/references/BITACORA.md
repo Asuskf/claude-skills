@@ -16,7 +16,7 @@ Listó check_updates.py: ...
 - [ ] 1. Colmena: lectores web-fetch en un mensaje, máx. 5, un grupo de archivos cada uno
 - [ ] 2. Decidir: agrega, cambia o vuelve obsoleto un principio o una plantilla
 - [ ] 3. Editar principios.md / plantillas.md y fuentes.md
-- [ ] 4. Juez (web-fetch, esfuerzo alto, solo diff y fuentes); aplicar o descartar sus hallazgos
+- [ ] 4. Juez (web-fetch con Opus, esfuerzo alto, solo diff y fuentes); aplicar o descartar sus hallazgos
 - [ ] 5. REFINAMIENTOS.md, --marcar, cerrar la bitácora y contarle al usuario
 ### Hallazgos de los lectores
 ### Veredicto del juez

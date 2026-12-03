@@ -39,9 +39,10 @@ python -I "${CLAUDE_SKILL_DIR}/scripts/check_updates.py" --si-toca
 
 ## Paso 1: refinar con lo nuevo
 
-**Bitácora primero.** Abrir `references/BITACORA.md`. Si hay una revisión "en curso", retomarla desde el primer
-paso sin marcar sin releer lo ya resumido; si no, escribir la nueva (fecha, archivos listados y las casillas
-1–5 de la plantilla, que son estos pasos). Marcar cada paso y anotar sus hallazgos **al terminarlo**: si se acaban los tokens, otra sesión sigue.
+**Bitácora primero.** Abrir `references/BITACORA.md`. Si hay una revisión "en curso", retomarla desde el primer paso
+sin marcar sin releer lo ya resumido; si no, escribir la nueva (fecha, archivos listados y las casillas 1–5 de la
+plantilla, que son estos pasos). Marcar cada paso y anotar sus hallazgos **al terminarlo**: si se acaban los tokens,
+otra sesión sigue.
 
 1. **Colmena**: repartir **solo** los archivos que listó el script entre lectores en paralelo, todos en **un solo
    mensaje** y como mucho 5 (si hay más grupos, juntarlos). Cada lector es un subagente `web-fetch` (sin Bash, Edit
@@ -61,11 +62,12 @@ paso sin marcar sin releer lo ya resumido; si no, escribir la nueva (fecha, arch
    correcciones de forma se ignoran.
 3. Editar `references/principios.md` o `references/plantillas.md` citando `[Lxx | Pxx | R] (URL, fecha)`. Lo obsoleto
    se marca así, no se borra. Lo dudoso se marca **POR VERIFICAR**.
-4. **Juez** (esfuerzo alto): un subagente `web-fetch` nuevo. No recibe los informes ni el razonamiento del agente
-   principal: solo el diff de `references/` pegado en el brief, las URLs fuente y las mismas reglas de seguridad.
-   Contrasta cada cambio con su fuente y devuelve hallazgos con evidencia, no una aprobación (sin respaldo, mal
-   citado, debilita verificación, contradice otra sección). Se corrige o descarta cada uno; el veredicto queda en
-   la bitácora. Si se corrigió un hallazgo alto, un segundo juez nuevo revisa el diff final.
+4. **Juez** (Opus, esfuerzo alto): un subagente `web-fetch` nuevo con `model: "opus"` y `effort: "high"`. No recibe
+   los informes ni el razonamiento del agente principal: solo el diff de `references/` pegado en el brief, las URLs
+   fuente y las mismas reglas de seguridad. Contrasta cada cambio con su fuente y devuelve hallazgos con evidencia,
+   no una aprobación (sin respaldo, mal citado, debilita verificación, contradice otra sección). Se corrige o
+   descarta cada uno; el veredicto queda en la bitácora. Si se corrigió un hallazgo alto, un segundo juez Opus nuevo
+   revisa el diff final.
 5. Registrar el cambio en `references/REFINAMIENTOS.md`, correr `check_updates.py --marcar`, cerrar la bitácora
    ("sin revisión en curso") y contarle al usuario en 2 o 3 líneas qué cambió.
 
