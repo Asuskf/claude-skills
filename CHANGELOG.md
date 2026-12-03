@@ -12,7 +12,8 @@ commit en `main` se publica. Aquí se anotan los cambios que alguien que usa las
 - `harness-prompting`: protocolo A/B y prueba de continuidad del proyecto 02. El handoff (T6) queda alineado con la
   plantilla oficial.
 - Las dos skills auto-actualizables refinan ahora con una bitácora reanudable (`references/BITACORA.md`), una
-  colmena de lectores en paralelo y un juez independiente, todos con esfuerzo alto.
+  colmena de lectores `web-fetch` en paralelo (un mensaje, máx. 5, brief completo con reglas de seguridad) y un
+  juez independiente con esfuerzo alto que solo ve el diff y las fuentes.
 
 ## 2026-12-02: primera publicación
 
