@@ -53,25 +53,30 @@ no hay error bloqueante en la ruta probada y la app no queda rota.
 ```
 ## Al iniciar (clock in)
 1. Lee PROGRESS.md y DECISIONS.md   2. Corre <check> para confirmar un estado consistente
-3. Sigue desde "Next Steps"
+3. Sigue desde "Siguiente mejor paso" del handoff
 ## Antes de cerrar (clock out) — Session Exit Checklist
 - [ ] Build pasa   - [ ] Tests pasan (incluidos los previos)   - [ ] feature_list/PROGRESS actualizados
 - [ ] Sin código de debug, temporales ni TODO sueltos   - [ ] La ruta estándar de arranque funciona   - [ ] Commit
 ```
 
-## T6. Handoff (antes de /clear, cambio de sesión o fin del día) [L05 session-handoff]
+## T6. Handoff (antes de /clear, cambio de sesión o fin del día) [L05, R session-handoff, P02]
 ```
-## Completado
+## Verificado ahora (qué funciona y qué verificación corrió de verdad)
 - ...
-## Roto o sin verificar
+## Cambiado en esta sesión (código, comportamiento, infraestructura o harness)
 - ...
-## Siguiente mejor paso
+## Roto o sin verificar (defecto conocido, ruta sin probar, riesgo)
+- ...
+## Siguiente mejor paso (feature pendiente de mayor prioridad y por qué; qué cuenta como passing; qué no debe cambiar)
+- ...
+## Comandos (arranque, verificación, debug enfocado; si ya están en init.sh o el archivo raíz, enlazar en vez de copiar)
 - ...
 ## Decisiones tomadas (qué, por qué, alternativa rechazada)
 - ...
 ```
-Prompt: "Antes de cerrar, escribe el handoff en PROGRESS.md con esas 4 secciones, desde la feature list y la salida
+Prompt: "Antes de cerrar, escribe el handoff en PROGRESS.md con esas 6 secciones, desde la feature list y la salida
 real de los tests, no de memoria."
+Secciones de `resources/templates/session-handoff.md` más Decisiones (L05); revisado 2026-12-02.
 
 ## T7. DECISIONS.md (lo que la compactación pierde) [L05]
 ```

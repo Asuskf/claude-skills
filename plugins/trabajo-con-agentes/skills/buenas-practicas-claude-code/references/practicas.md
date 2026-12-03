@@ -108,6 +108,9 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
      `/security-review`. Desde v2.1.328, `/code-review` reporta solo bugs y violaciones de CLAUDE.md (sin target revisa
      toda la rama contra la rama por defecto, v2.1.329); las limpiezas de reuso y simplificación van con `/simplify`.
      (fuente: https://code.claude.com/docs/en/changelog.md, 2026-11-20)
+     Las reglas de revisión del equipo van en `REVIEW.md`, no en el prompt: `/code-review` local sigue el de la raíz en
+     la rama por defecto (v2.1.333) y los de las carpetas por encima de cada cambio (v2.1.334). (fuente: changelog
+     v2.1.333–v2.1.334, 2026-12-02)
 - **Evidencia**: pedir siempre el comando ejecutado y su salida, o la captura. `/verify` construye y ejecuta la app.
 - **Revisión contra la spec**: "use a subagent to review the diff against SPEC.md ... report gaps that affect
   correctness and **skip style**". Sin el "skip style", el revisor sobre-señala.
@@ -118,27 +121,70 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
   - `PreToolUse` que sale con 2 para bloquear rutas.
   - `SessionStart` para inyectar contexto (también tras compactar).
   - Claude puede escribir el hook ("write a hook that blocks edits to migrations/"). Revisarlo con `/hooks`.
+  - `PreSkillShellCommand` puede rechazar los `` !`cmd` `` de una skill o comando al cargarse. (fuente: changelog
+    v2.1.332, 2026-12-02)
+  - Un hook que devuelve "allow" no salta un `deny` ni un `ask`. Si el hook falla o vence, por defecto deja pasar:
+    usar `onFailure: "block"`. `ConfigChange` puede rechazar que se aflojen los settings en plena sesión y
+    `allowManagedHooksOnly` deja correr solo los gestionados. (fuente:
+    https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents, 2026-12-02)
 - **Permisos** en `settings.json`:
   `{"permissions":{"allow":["Bash(pnpm tsc --noEmit)"],"ask":["Bash(git push *)"],"deny":["Read(./.env)","Read(./secrets/**)"]}}`.
   - `deny` aplica en **todos** los modos, incluido bypass.
   - Orden de evaluación: hooks `PreToolUse` → deny → ask → allow → modo o clasificador.
+  - Un `ask` de `git push` no frena la vigilancia de `/ship` (ver §9).
+  - Evitar `allow` tan amplios que ejecuten código arbitrario (`Bash(python:*)`): no saltan un `deny`, pero el código
+    que corre hace lo que los `deny` de `Read` y `WebFetch` no ven (ver Límites de las reglas). Los subagentes heredan
+    reglas y modo de la sesión padre. (fuente: post enterprise-guide-to-securing-coding-agents,
+    2026-12-02)
+  - Agregar reglas con `/permissions`: rechaza las que se ignorarían al próximo arranque y dice por qué. (fuente:
+    changelog v2.1.332, 2026-12-02)
 - **Límites de las reglas**:
   - `Read(./.env)` atrapa `cat .env`, pero no un script que abra el archivo.
   - Un deny de `WebFetch(domain:)` no frena `curl` sin sandbox.
   - Para seguridad, usar **reglas y sandbox** juntos.
 - **Sandbox** (`/sandbox`):
   - Aísla la red y el sistema de archivos de Bash a nivel de sistema operativo (macOS, Linux, WSL2).
-  - El modo estricto (pestaña Overrides) quita el reintento fuera del sandbox.
+  - El modo estricto (pestaña Overrides) quita el reintento fuera del sandbox. Va con `sandbox.failIfUnavailable: true`:
+    sin él, un sandbox que no arranca deja Bash sin aislar. En Windows nativo no hay sandbox (y con esa clave Claude
+    Code no arranca): usar WSL2. (fuente:
+    https://code.claude.com/docs/en/sandboxing.md, 2026-12-02)
   - `bypassPermissions` y `--dangerously-skip-permissions` solo dentro de un contenedor, VM o `srt`, nunca como root.
     [sandbox-environments]
 - **Dónde vive cada regla**:
   - `~/.claude/settings.json` y `.claude/settings.local.json`: solo para el usuario.
   - `.claude/settings.json`: equipo, va en git. Su `deny` aplica de inmediato; su `allow` y sus hooks esperan al
     diálogo de confianza.
+  - Managed settings: para la organización, no se pueden sobrescribir. Por defecto solo aplica la fuente de mayor
+    rango y las demás se ignoran sin aviso: entregarlos por una sola vía o usar `managedSourcesBehavior: "merge"`, y
+    confirmar con `/status`. En Windows, una política `HKLM` prevalece sobre `managed-settings.json` y un valor roto
+    puede impedir el arranque: revisarlos antes de actualizar (v2.1.331). (fuente: post
+    enterprise-guide-to-securing-coding-agents y changelog v2.1.331, 2026-12-02)
 - `permissions.denyInsteadOfPrompting`: si una llamada iba a quedar esperando un prompt de permiso, se deniega y el
   turno sigue. Sirve en terminal, subagentes y teammates para corridas sin supervisión. (fuente:
   https://code.claude.com/docs/en/changelog.md v2.1.319, 2026-11-06)
-  - Managed settings: para la organización, no se pueden sobrescribir.
+- **Dependencias**: servidores MCP, plugins, skills (también las que publica un servidor MCP, beta, v2.1.332),
+  subagentes y el CLAUDE.md de un repo entran al contexto al cargar. Revisarlos como un paquete, fijar versiones y
+  usar allowlist de marketplace. (fuente: post enterprise-guide-to-securing-coding-agents, changelog v2.1.332,
+  2026-12-02)
+- **Claude Approvals** (check de PR en GitHub según `.claude/approvals.yml`; beta, Team/Enterprise; no con ZDR,
+  HIPAA ni CMEK). `/claude-approvals` redacta la política. No reemplaza a CI: CI sigue como su propio check requerido.
+  [approvals, approvals-setup, approvals-policy, approvals-github-rules, approvals-classifiers; 2026-12-02]
+  - Es **garantía** solo si el check es requerido en GitHub, con origen fijado a la app de Claude (nunca "any
+    source"), y la política está en `enforce`. En `observe` u opcional solo informa. Sin `mode`, el default es
+    `enforce`.
+  - Activar: política en su propio PR con `mode: observe` → cuando el check coincide con los revisores, quitar
+    `observe` → `@claude approvals rerun` en los PRs abiertos → exigir el check → probar con un PR que toque `.claude/`.
+  - Regla base: `paths: ["**"]`, `nested: inherit`, `claude: comments`,
+    `seats: [{count: 1, from: [humans, "!pr/authors"]}]`, `advisory: [claude/code_review]` (sin él se apagan las
+    Code Reviews automáticas), sin `if` ni `override`; excluir machine users con `"!login"`. Para rutas críticas, copiarla, acotar `paths` y subir `count`.
+  - Dejan mergear sin humano: `seats: 0` o `1` (lo llena el autor), `from` con `bots`/`everyone`, machine users,
+    `reuse`, archivos sin regla (check neutral = aprobado), clasificadores en `if`, push directo a la rama por defecto.
+  - Los clasificadores son **guía** (los influye el texto del PR): entran en `advisory`, el veredicto estricto va en
+    la regla y se relaja solo en un `override`; nunca darles `labels` que habiliten merge o deploy.
+  - Protegidos de fábrica son pocos: escribir reglas para `.github/`, `CLAUDE.md`, `AGENTS.md`, `.mcp.json` y el resto
+    de `.claude/`. En la branch rule, máximo 1 aprobación, con "dismiss stale approvals".
+  - Apagar en orden: dismiss stale → quitar el check requerido → apagar Approvals → descartar las aprobaciones de
+    Claude. Nunca desinstalar la GitHub App primero.
 
 ## 7. Conducir la sesión [best-practices, checkpointing, interactive-mode, sessions]
 - **Mirar el primer minuto**:
@@ -153,12 +199,20 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
   - `/diff` para revisar antes del commit.
 - **Plan mode** (`Shift+Tab`, `/plan`): explora y propone sin editar. `Ctrl+G` edita el plan. Aprobar el plan y
   ejecutar en auto o accept edits.
+- **Compartir una sesión** (cloud o Remote Control): quien tiene el link ve prompts, archivos leídos, salidas de
+  comandos y credenciales que hayan aparecido; en Remote Control, también páginas abiertas con Claude in Chrome.
+  Releerla con las tool calls expandidas antes de compartir. El link sobrevive a archivar la sesión: se corta
+  volviendo a **Private**. En Pro/Max/Ultra, activar **Require repository access**. (fuente:
+  https://code.claude.com/docs/en/share-sessions.md, 2026-12-02)
 
 ## 8. Defaults y economía [best-practices, model-config, costs, permission-modes, sub-agents]
 - **Defaults actuales**:
-  - Auto mode en terminal y VS Code (v2.1.283+).
+  - Auto mode en las sesiones interactivas (v2.1.283+); `claude -p`, el Agent SDK y HIPAA arrancan en manual.
+    (fuente: post enterprise-guide-to-securing-coding-agents, 2026-12-02)
   - Opus 5.5 con effort medium.
-  - Ventana de 1M con compactación automática.
+  - Ventana de 1M, pero la compactación automática salta cerca de 400K en la mayoría de los modelos de 1M, también
+    en `-p` y el SDK (en despliegue). Se cambia en `/autocompact` o en Auto-compact window de `/config`. (fuente:
+    changelog v2.1.334, 2026-12-02)
   - Subagentes en segundo plano y fork mode activo.
 - **Effort**:
   - high/xhigh: bugs en código ajeno, tests intermitentes, cambios de esquema.
@@ -177,6 +231,8 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
     environment.
   - Un "don't push until I've reviewed" dicho en el chat cuenta como señal, pero puede perderse al compactar. Lo que
     importa va en `deny`.
+  - No elimina el riesgo: exigir aprobación humana para lo irreversible (migraciones en producción, IAM, rotación de
+    credenciales, infraestructura). (fuente: post enterprise-guide-to-securing-coding-agents, 2026-12-02)
 - **Modo manual con muchos prompts**: `/fewer-permission-prompts` crea un allowlist de solo lectura.
 - **Costo**:
   - `/usage` desglosa por skill, subagente, plugin y MCP.
@@ -184,6 +240,11 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
   - `/compact <foco>`.
   - Vigilar `/loop`, `/goal` y los subagentes, que consumen aunque el usuario no escriba.
   - Caché: unos 60 minutos con suscripción, 5 con API key o proveedores cloud; los subagentes usan 5.
+  - Agentes de PR (Approvals, PR Steward, Code Review gestionado): `observe` también se factura;
+    `claude/code_review` en un `if` cobra un Code Review por push (si solo informa, va en `advisory`); PR Steward no
+    tiene límite propio. Fijar spend limit mensual en Usage y tope por repo; el tope puede superarse antes de
+    cortar. Apagar los usage credits no detiene los cargos: hay que apagar los agentes (Approvals → PR Steward →
+    Code Review). (fuente: approvals-setup, pr-steward-setup, claude-ship; 2026-12-02)
 - **Subagentes**:
   - Sirven para paralelismo, para sacar ruido de la conversación, como revisor independiente o para tener menos
     herramientas.
@@ -204,6 +265,11 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
     necesita hooks.
   - Formatos: `--output-format json`, o `stream-json` con `--verbose`; `--json-schema` para salida validable.
   - Probar con 3 casos antes de lanzar el lote.
+  - `--allowedTools` y `--tools` llevan la lista en un solo valor (`"Read,Edit,Write"`); algunas listas repartidas en
+    varios valores detienen el lanzamiento (v2.1.333).
+  - Preinstalar los plugins antes de un lote `-p`/SDK: los que se descargan en el primer arranque headless pueden no
+    cargar hasta el siguiente arranque o recarga del SDK (v2.1.335). (fuente: changelog v2.1.333–v2.1.335,
+    2026-12-02)
   - En CI, revisar el código de salida: desde v2.1.319, `claude -p` en auto mode sale con 1 (antes salía con 0) si se
     rechazaron acciones por no haber chequeo de seguridad disponible. Detrás de un LLM gateway, o con telemetría o
     feature flags apagados, auto mode pregunta o deniega lo que el servidor no puede revisar
@@ -213,8 +279,9 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
     `/loop` autorregulado termina cuando un turno acaba sin reprogramarse (antes dejaba una alarma de respaldo;
     `CLAUDE_CODE_LOOP_KEEPALIVE=1` vuelve al comportamiento anterior). En sesiones cloud el timer muere con el
     contenedor. (fuente: changelog v2.1.319, 2026-11-06)
-  - `/schedule`: tareas programadas en la nube, con disparadores de GitHub o de API; requiere login de claude.ai.
-    Proteger `main` con una branch rule y vigilar las primeras corridas.
+  - `/schedule`: tareas programadas en la nube ("cloud scheduled task"; antes "routine", `/routines` sigue
+    funcionando, v2.1.332), con disparadores de GitHub o de API; requiere login de claude.ai. Proteger `main` con una
+    branch rule y vigilar las primeras corridas.
   - Tareas programadas de Desktop.
   - Channels: eventos empujados a la sesión.
 - **Paralelismo**:
@@ -227,6 +294,33 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
   - Una segunda sesión es el revisor independiente más barato.
 - **CI**: GitHub Actions (`/install-github-app`, `@claude`) o GitLab, con OIDC, permisos mínimos y `--max-turns`.
   Code Review gestionado con `REVIEW.md`. [github-actions, code-review]
+- **PRs en GitHub** [ship-command, ship-command-troubleshooting, pr-steward*, claude-ship; 2026-12-02]:
+  - `/ship` (cambio terminado: commit, push, PR, `/code-review` y vigila el PR hasta 7 días) y `/steward` (PR propio
+    ya abierto, sin revisión) corren como tú, con tus credenciales de `gh` y `git`. Están hechos para no mergear,
+    pero es **guía, no garantía**: Claude Code bloquea merge, approve, auto-merge y force-push solo mientras Claude
+    actúa sin un mensaje tuyo; si le escribes mientras está inactivo, esos límites se apagan y en auto mode puede
+    mergear. La garantía es la branch rule. Requieren v2.1.330+, `gh` 2.63+, git 2.38+; sin
+    vigilancia en Windows nativo, `bypassPermissions`, sesiones en segundo plano ni Remote Control.
+  - Antes de `/ship`: `git status` y apartar lo que no va (`git stash push -u -- <archivo>`), porque puede commitear
+    todo, archivos nuevos incluidos. Solo detecta secretos por nombre y un `deny` de `Read` no saca un archivo del
+    commit.
+  - Durante la vigilancia los pushes van sin git hooks (`core.hooksPath=/dev/null`): el escaneo de secretos tiene que
+    estar también en CI. Un `ask` sobre `Bash(git push *)` no coincide; `Bash(git *)` sí. Los `gh`/`git` propios de
+    `/ship` corren fuera del sandbox y sin `PreToolUse` ni chequeo de auto mode. Para impedir sus pushes: `deny` de
+    `Bash(git push *)` en managed settings (con él no arranca ninguna vigilancia).
+  - Solo vigilar donde se confía en todos los que pueden pushear a la rama o mergear a la base: su código corre en tu
+    máquina. Desactivar auto-merge del PR (`gh pr merge --disable-auto <n>`). Apagarlos en la organización:
+    `skillOverrides` (`"ship-local": "off"`, `"steward": "off"`) o `CLAUDE_CODE_DISABLE_SHIP=1`.
+  - **PR Steward** (cloud, Team/Enterprise, beta) empuja fixes sin pedir permiso. No aprobar ni mergear es diseño, no
+    garantía: antes de encenderlo, ruleset en la rama por defecto con 1 aprobación, dismiss stale, la app fuera del
+    bypass y force push bloqueado. Desplegar de a un agente (Code Review → PR Steward → Approvals), piloto en
+    **Manual** con **Listed users only**. `.claude/skills/steward/SKILL.md` lo lee también `/ship`: revisarlo como
+    código. Para deshacer un fix, primero `@claude stop` y luego revertir.
+- **Mensajes reenviados** por `-p` o el SDK que no escribió el usuario: marcarlos `isSynthetic: true`. Sin él, donde
+  no se obtienen los feature flags (proveedores cloud o telemetría apagada; Opus 4.8+), cuentan como del usuario.
+  (fuente: changelog v2.1.332, 2026-12-02)
+- `/claude-api harness-audit` busca código de harness pensado para modelos viejos (límites de loop, subagentes,
+  manejo de contexto) y propone un diff. (fuente: changelog v2.1.335, 2026-12-02)
 - **Agent SDK**:
   - `query()` con `allowedTools`, `permissionMode`, `maxTurns`, `maxBudgetUsd`.
   - Hooks y `canUseTool` para el control humano.
@@ -239,7 +333,8 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
 ## Obsoletas (no recomendar) [best-practices]
 | Consejo viejo | Por qué ya no |
 |---|---|
-| Gestionar el contexto de forma agresiva | ventana de 1M y compactación automática; `/clear` sigue sirviendo por foco y costo |
+| Gestionar el contexto de forma agresiva | ventana de 1M y compactación automática (cerca de 400K por defecto, v2.1.334); `/clear` sigue sirviendo por foco y costo |
+| `@Claude` de Claude Code in Slack | retirado; usar Claude Tag (Team/Enterprise) o sesiones cloud (fuente: https://code.claude.com/docs/en/slack.md, 2026-12-02) |
 | IMPORTANT o MAYÚSCULAS | los modelos actuales siguen texto plano; el énfasis hace que se sobre-aplique la regla. Si es rígida, va en un hook |
 | Subagentes "para proteger el contexto" o "para una mejor respuesta" | no mejoran la respuesta; solo aportan paralelismo, revisión ajena y menos ruido |
 | "think hard", "be thorough" | el control es effort; `ultrathink` vale para un turno |

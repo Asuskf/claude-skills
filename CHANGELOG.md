@@ -5,6 +5,15 @@ commit en `main` se publica. Aquí se anotan los cambios que alguien que usa las
 
 ## [Sin publicar]
 
+### Cambiado
+- `buenas-practicas-claude-code`: refinada con Claude Code v2.1.331–v2.1.335. Se agregaron Claude Approvals, `/ship`,
+  `/steward` y PR Steward, compartir sesiones, auto-compact cerca de 400K y endurecimiento de hooks, permisos,
+  sandbox y managed settings. Claude Code in Slack pasa a Obsoletas.
+- `harness-prompting`: protocolo A/B y prueba de continuidad del proyecto 02. El handoff (T6) queda alineado con la
+  plantilla oficial.
+- Las dos skills auto-actualizables refinan ahora con una bitácora reanudable (`references/BITACORA.md`), una
+  colmena de lectores en paralelo y un juez independiente, todos con esfuerzo alto.
+
 ## 2026-12-02: primera publicación
 
 ### Agregado

@@ -42,3 +42,12 @@ En `practicas.md` cada página se nombra entre corchetes; su URL es `https://cod
 | https://code.claude.com/docs/llms.txt | Índice de docs | Páginas nuevas o eliminadas; lo vigila `check_updates.py` | ver REFINAMIENTOS.md |
 | https://claude.com/blog | Claude blog | Posts nuevos; lo vigila `check_updates.py` | ver REFINAMIENTOS.md |
 | https://www.anthropic.com/engineering | Anthropic Engineering | Posts nuevos; lo vigila `check_updates.py` | ver REFINAMIENTOS.md |
+| https://code.claude.com/docs/en/changelog.md | changelog v2.1.331–v2.1.335 | Auto-compact cerca de 400K, `REVIEW.md` en `/code-review`, `PreSkillShellCommand`, HKLM, `/permissions`, `isSynthetic`, `--allowedTools`, cloud scheduled task, skills por MCP (§5, §6, §8, §9) | 2026-12-02 |
+| https://code.claude.com/docs/en/approvals.md | approvals (+ approvals-setup, -policy, -classifiers, -github-rules, -pull-requests, -troubleshooting) | Claude Approvals: garantía vs guía, activación, regla base, huecos, apagado, costo (§6, §8) | 2026-12-02 |
+| https://code.claude.com/docs/en/ship-command.md | ship-command (+ ship-command-troubleshooting) | `/ship` y `/steward`: requisitos, límites de la vigilancia, git hooks, desactivación (§9) | 2026-12-02 |
+| https://code.claude.com/docs/en/pr-steward.md | pr-steward (+ -setup, -security, -pull-requests, -troubleshooting) | PR Steward: ruleset previo, despliegue gradual, gasto, instrucciones, detener (§8, §9) | 2026-12-02 |
+| https://code.claude.com/docs/en/claude-ship.md | claude-ship | Orden de despliegue de agentes de PR y corte de cargos (§8, §9) | 2026-12-02 |
+| https://code.claude.com/docs/en/share-sessions.md | share-sessions | Qué expone un link de sesión y cómo cortarlo (§7) | 2026-12-02 |
+| https://code.claude.com/docs/en/sandboxing.md | sandboxing | `failIfUnavailable`; sin sandbox en Windows nativo (§6) | 2026-12-02 |
+| https://code.claude.com/docs/en/slack.md | slack (retirada) | Claude Code in Slack retirado → Claude Tag (Obsoletas) | 2026-12-02 |
+| https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents | Enterprise guide to securing coding agents | `allow` amplios, hooks vs deny, managed settings, dependencias, auto mode y lo irreversible (§6, §8) | 2026-12-02 |

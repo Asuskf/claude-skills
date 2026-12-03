@@ -1,5 +1,5 @@
 {
- "version": "2.1.330",
+ "version": "2.1.335",
  "whats_new": [],
  "paginas": [
   "https://code.claude.com/docs/en/accessibility.md",
@@ -42,6 +42,13 @@
   "https://code.claude.com/docs/en/agents.md",
   "https://code.claude.com/docs/en/amazon-bedrock.md",
   "https://code.claude.com/docs/en/analytics.md",
+  "https://code.claude.com/docs/en/approvals-classifiers.md",
+  "https://code.claude.com/docs/en/approvals-github-rules.md",
+  "https://code.claude.com/docs/en/approvals-policy.md",
+  "https://code.claude.com/docs/en/approvals-pull-requests.md",
+  "https://code.claude.com/docs/en/approvals-setup.md",
+  "https://code.claude.com/docs/en/approvals-troubleshooting.md",
+  "https://code.claude.com/docs/en/approvals.md",
   "https://code.claude.com/docs/en/artifacts.md",
   "https://code.claude.com/docs/en/authentication.md",
   "https://code.claude.com/docs/en/auto-mode-classifier-billing.md",
@@ -65,6 +72,7 @@
   "https://code.claude.com/docs/en/claude-platform-on-aws.md",
   "https://code.claude.com/docs/en/claude-projects.md",
   "https://code.claude.com/docs/en/claude-security.md",
+  "https://code.claude.com/docs/en/claude-ship.md",
   "https://code.claude.com/docs/en/claude-tag.md",
   "https://code.claude.com/docs/en/cli-reference.md",
   "https://code.claude.com/docs/en/cloud-environments.md",
@@ -168,6 +176,11 @@
   "https://code.claude.com/docs/en/plugins/relevance.md",
   "https://code.claude.com/docs/en/plugins/security.md",
   "https://code.claude.com/docs/en/plugins/troubleshooting.md",
+  "https://code.claude.com/docs/en/pr-steward-pull-requests.md",
+  "https://code.claude.com/docs/en/pr-steward-security.md",
+  "https://code.claude.com/docs/en/pr-steward-setup.md",
+  "https://code.claude.com/docs/en/pr-steward-troubleshooting.md",
+  "https://code.claude.com/docs/en/pr-steward.md",
   "https://code.claude.com/docs/en/prompt-caching.md",
   "https://code.claude.com/docs/en/prompt-library.md",
   "https://code.claude.com/docs/en/quickstart.md",
@@ -191,8 +204,10 @@
   "https://code.claude.com/docs/en/settings-reference.md",
   "https://code.claude.com/docs/en/settings.md",
   "https://code.claude.com/docs/en/setup.md",
+  "https://code.claude.com/docs/en/share-sessions.md",
+  "https://code.claude.com/docs/en/ship-command-troubleshooting.md",
+  "https://code.claude.com/docs/en/ship-command.md",
   "https://code.claude.com/docs/en/skills.md",
-  "https://code.claude.com/docs/en/slack.md",
   "https://code.claude.com/docs/en/statusline.md",
   "https://code.claude.com/docs/en/sub-agents.md",
   "https://code.claude.com/docs/en/terminal-config.md",
@@ -209,15 +224,15 @@
   "https://code.claude.com/docs/en/zero-data-retention.md"
  ],
  "claude.com/blog": [
-  "https://claude.com/resources/articles/building-always-on-agents",
-  "https://claude.com/resources/articles/claude-for-manufacturing",
-  "https://claude.com/resources/articles/claude-meetings",
-  "https://claude.com/resources/articles/claude-tag-guide-for-startups",
-  "https://claude.com/resources/articles/interactive-connectors-full-tool",
-  "https://claude.com/resources/articles/j-crew-style-advisor-with-claude",
-  "https://claude.com/resources/articles/linked-billing-on-claude-platform",
-  "https://claude.com/resources/articles/self-hosted-claude-managed-agents",
-  "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work"
+  "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock",
+  "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud",
+  "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
+  "https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents",
+  "https://claude.com/resources/articles/install-as-app",
+  "https://claude.com/resources/articles/kpmg-todd-lohr-on-ai-when-your-data-is-also-your-clients-data",
+  "https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws",
+  "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
+  "https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards"
  ],
  "anthropic engineering": [
   "https://www.anthropic.com/research/a-postmortem-of-three-recent-issues",
@@ -240,9 +255,9 @@
   "https://www.anthropic.com/research/how-we-contain-claude",
   "https://www.anthropic.com/research/infrastructure-noise",
   "https://www.anthropic.com/research/managed-agents",
-  "https://www.anthropic.com/research/multi-agent-research-system",
+  "https://www.anthropic.com/research/migrating-api-to-rust",
   "https://www.anthropic.com/research/redesigning-source-control",
   "https://www.anthropic.com/research/writing-tools-for-agents"
  ],
- "ultima_revision": "2026-11-22"
+ "ultima_revision": "2026-12-02"
 }

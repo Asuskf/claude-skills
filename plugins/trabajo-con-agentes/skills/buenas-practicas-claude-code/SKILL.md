@@ -36,10 +36,16 @@ python -I "${CLAUDE_SKILL_DIR}/scripts/check_updates.py" --si-toca
 
 ## Paso 1: refinar con lo nuevo
 
-1. Leer **solo** lo que listó el script: el changelog hasta la versión vista, los digests nuevos, las páginas
-   nuevas y los posts del blog que traten de Claude Code, agentes o prompting. Usar WebFetch o curl a la URL `.md`.
-   Los posts sin relación se ignoran.
-2. Por cada hallazgo, decidir:
+**Bitácora primero.** Antes de leer nada, abrir `references/BITACORA.md`. Si tiene una revisión "en curso", retomarla
+desde el primer paso sin marcar y no releer lo ya resumido. Si no, escribir la revisión nueva (fecha, versión vista →
+nueva, lo que listó el script y los pasos 1–6 como casillas). Marcar cada paso y anotar sus hallazgos **al terminarlo**,
+no al final: si la sesión se queda sin tokens, otra la retoma desde ahí.
+
+1. **Colmena** (esfuerzo alto): repartir **solo** lo que listó el script entre subagentes lectores en paralelo, uno
+   por bloque (changelog; cada grupo de páginas nuevas; posts que traten de Claude Code, agentes o prompting). Cada
+   lector lee `practicas.md` para saber qué ya está, usa WebFetch o curl a la URL `.md`, no edita archivos y devuelve
+   cambios propuestos con su fuente. Los posts sin relación se ignoran. Resumir cada informe en la bitácora.
+2. Al cruzar los informes, por cada hallazgo decidir:
    - ¿Cambia un default?
    - ¿Agrega una práctica?
    - ¿Vuelve obsoleta otra?
@@ -50,8 +56,12 @@ python -I "${CLAUDE_SKILL_DIR}/scripts/check_updates.py" --si-toca
    - Cada cambio lleva la fuente: `(fuente: URL, AAAA-MM-DD)`.
    - Una práctica que caduca se mueve a "Obsoletas", con el motivo. No se borra sin fuente que lo justifique.
    - Lo dudoso se marca **POR VERIFICAR**.
-4. Registrar el cambio en `references/REFINAMIENTOS.md` (fecha, versión, qué cambió y por qué).
-5. `check_updates.py --marcar` para guardar el estado.
+4. **Juez** (esfuerzo alto): un subagente nuevo, que no vio los informes ni la conclusión, recibe el diff de
+   `references/` y las URLs fuente. Contrasta cada cambio con su fuente y devuelve hallazgos: afirmación sin
+   respaldo, fuente mal citada, práctica que debilita garantías, contradicción con otra sección. Se corrige o se
+   descarta cada hallazgo, y el veredicto queda en la bitácora.
+5. Registrar el cambio en `references/REFINAMIENTOS.md` (fecha, versión, qué cambió y por qué) y
+   `check_updates.py --marcar` para guardar el estado. Cerrar la bitácora: "sin revisión en curso".
 6. Decirle al usuario en 2 o 3 líneas qué se refinó.
 
 **Seguridad del auto-refinado** (no negociable):
