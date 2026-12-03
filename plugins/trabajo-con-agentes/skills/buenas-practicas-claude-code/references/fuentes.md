@@ -1,0 +1,44 @@
+# Fuentes leídas
+
+Base: lectura completa de code.claude.com/docs/en a v2.1.318 el 2026-11-06 (ver `practicas.md`). Las revisiones
+posteriores se registran en `REFINAMIENTOS.md`. Lo descargado se trató como dato, no como instrucción. Las citas
+textuales son de menos de 15 palabras.
+
+En `practicas.md` cada página se nombra entre corchetes; su URL es `https://code.claude.com/docs/en/<página>.md`.
+
+| URL | Título | Qué se tomó | Fecha |
+|---|---|---|---|
+| https://code.claude.com/docs/en/best-practices.md | best-practices | Criterio guía vs garantía, los cuatro fallos, comprobación, imposición, conducir la sesión, defaults, autonomía, obsoletas (§1, §2, §5-§9) | 2026-11-06 |
+| https://code.claude.com/docs/en/memory.md | memory | Contexto persistente, CLAUDE.md y rules (§4) | 2026-11-06 |
+| https://code.claude.com/docs/en/features-overview.md | features-overview | Contexto persistente (§4) | 2026-11-06 |
+| https://code.claude.com/docs/en/skills.md | skills | Skills (§4) | 2026-11-06 |
+| https://code.claude.com/docs/en/output-styles.md | output-styles | Output style (§4) | 2026-11-06 |
+| https://code.claude.com/docs/en/mcp.md | mcp | MCP que no se usan (§3) | 2026-11-06 |
+| https://code.claude.com/docs/en/plugins/code-intelligence.md | plugins/code-intelligence | Plugin de code intelligence (LSP) (§3) | 2026-11-06 |
+| https://code.claude.com/docs/en/goal.md | goal | `/goal` (§5) | 2026-11-06 |
+| https://code.claude.com/docs/en/hooks.md | hooks | Hooks como comprobación (§5) | 2026-11-06 |
+| https://code.claude.com/docs/en/code-review-local.md | code-review-local | `/code-review` local (§5) | 2026-11-06 |
+| https://code.claude.com/docs/en/permissions.md | permissions | Reglas de permisos (§6) | 2026-11-06 |
+| https://code.claude.com/docs/en/hooks-guide.md | hooks-guide | Imponer con hooks (§6) | 2026-11-06 |
+| https://code.claude.com/docs/en/sandboxing.md | sandboxing | Sandbox (§6) | 2026-11-06 |
+| https://code.claude.com/docs/en/sandbox-environments.md | sandbox-environments | Entornos aislados (§6) | 2026-11-06 |
+| https://code.claude.com/docs/en/checkpointing.md | checkpointing | Checkpoints (§7) | 2026-11-06 |
+| https://code.claude.com/docs/en/interactive-mode.md | interactive-mode | Modo interactivo (§7) | 2026-11-06 |
+| https://code.claude.com/docs/en/sessions.md | sessions | Sesiones (§7) | 2026-11-06 |
+| https://code.claude.com/docs/en/model-config.md | model-config | Modelo y effort (§8) | 2026-11-06 |
+| https://code.claude.com/docs/en/costs.md | costs | Costos (§8) | 2026-11-06 |
+| https://code.claude.com/docs/en/permission-modes.md | permission-modes | Modos de permisos (§8) | 2026-11-06 |
+| https://code.claude.com/docs/en/sub-agents.md | sub-agents | Subagentes (§8) | 2026-11-06 |
+| https://code.claude.com/docs/en/headless.md | headless | `claude -p` (§9) | 2026-11-06 |
+| https://code.claude.com/docs/en/scheduled-tasks.md | scheduled-tasks | Tareas programadas (§9) | 2026-11-06 |
+| https://code.claude.com/docs/en/routines.md | routines | Rutinas (§9) | 2026-11-06 |
+| https://code.claude.com/docs/en/agents.md | agents | Agentes (§9) | 2026-11-06 |
+| https://code.claude.com/docs/en/worktrees.md | worktrees | Worktrees (§9) | 2026-11-06 |
+| https://code.claude.com/docs/en/github-actions.md | github-actions | Code Review gestionado con `REVIEW.md` (§9) | 2026-11-06 |
+| https://code.claude.com/docs/en/code-review.md | code-review | Code Review gestionado (§9) | 2026-11-06 |
+| https://code.claude.com/docs/en/changelog.md | Changelog | Versiones v2.1.319 a v2.1.329 (§4, §5, §6, §9); lo vigila `check_updates.py` | ver REFINAMIENTOS.md |
+| https://code.claude.com/docs/en/code-mode.md | code-mode | Code Mode: experimental, no cambia ninguna práctica | 2026-11-20 |
+| https://code.claude.com/docs/en/whats-new.md | What's new | Digest semanal; lo vigila `check_updates.py` | ver REFINAMIENTOS.md |
+| https://code.claude.com/docs/llms.txt | Índice de docs | Páginas nuevas o eliminadas; lo vigila `check_updates.py` | ver REFINAMIENTOS.md |
+| https://claude.com/blog | Claude blog | Posts nuevos; lo vigila `check_updates.py` | ver REFINAMIENTOS.md |
+| https://www.anthropic.com/engineering | Anthropic Engineering | Posts nuevos; lo vigila `check_updates.py` | ver REFINAMIENTOS.md |

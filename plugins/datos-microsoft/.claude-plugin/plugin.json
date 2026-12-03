@@ -1,0 +1,10 @@
+{
+  "name": "datos-microsoft",
+  "description": "Datos en Microsoft: Azure Synapse, Synapse Spark, Microsoft Fabric y Power BI.",
+  "author": {
+    "name": "Asuskf"
+  },
+  "repository": "https://github.com/Asuskf/claude-skills",
+  "license": "MIT",
+  "homepage": "https://github.com/Asuskf/claude-skills"
+}

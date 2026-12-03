@@ -1,0 +1,10 @@
+{
+  "name": "trabajo-con-agentes",
+  "description": "Trabajar con Claude Code: buenas practicas oficiales, harness engineering y creacion de subagentes.",
+  "author": {
+    "name": "Asuskf"
+  },
+  "repository": "https://github.com/Asuskf/claude-skills",
+  "license": "MIT",
+  "homepage": "https://github.com/Asuskf/claude-skills"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "git-github",
+  "description": "GitHub (Actions, OIDC, PRs, protecciones) y Conventional Commits.",
+  "author": {
+    "name": "Asuskf"
+  },
+  "repository": "https://github.com/Asuskf/claude-skills",
+  "license": "MIT",
+  "homepage": "https://github.com/Asuskf/claude-skills"
+}

@@ -1,0 +1,22 @@
+name: Propuesta de skill
+description: Una skill nueva o un plugin nuevo.
+labels: ["skill-nueva"]
+body:
+  - type: input
+    id: nombre
+    attributes:
+      label: Nombre y plugin
+      placeholder: terraform:terraform-azurerm
+    validations:
+      required: true
+  - type: textarea
+    id: alcance
+    attributes:
+      label: Qué cubre y qué no
+      description: Cuándo debería activarse y con qué skill existente se podría solapar.
+    validations:
+      required: true
+  - type: textarea
+    id: fuentes
+    attributes:
+      label: Fuentes oficiales que leería

@@ -1,0 +1,13 @@
+{
+  "name": "asuskf-skills",
+  "description": "Skills de Asuskf para Claude Code: AWS, Terraform, datos en Microsoft, Git/GitHub y trabajo con agentes.",
+  "owner": { "name": "Asuskf", "url": "https://github.com/Asuskf" },
+  "metadata": { "pluginRoot": "./plugins" },
+  "plugins": [
+    { "name": "aws", "source": "./plugins/aws", "description": "Especialistas en servicios AWS con buenas practicas citadas, cuotas, costos y checklist.", "category": "cloud" },
+    { "name": "terraform", "source": "./plugins/terraform", "description": "Terraform: lenguaje, CLI y proveedor AWS.", "category": "infra" },
+    { "name": "datos-microsoft", "source": "./plugins/datos-microsoft", "description": "Azure Synapse, Synapse Spark, Microsoft Fabric y Power BI.", "category": "data" },
+    { "name": "trabajo-con-agentes", "source": "./plugins/trabajo-con-agentes", "description": "Buenas practicas de Claude Code, harness engineering y subagentes.", "category": "productivity" },
+    { "name": "git-github", "source": "./plugins/git-github", "description": "GitHub y Conventional Commits.", "category": "dev" }
+  ]
+}

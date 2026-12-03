@@ -1,0 +1,10 @@
+{
+  "name": "terraform",
+  "description": "Terraform: lenguaje y CLI (terraform-core) y proveedor AWS 6.x (terraform-aws).",
+  "author": {
+    "name": "Asuskf"
+  },
+  "repository": "https://github.com/Asuskf/claude-skills",
+  "license": "MIT",
+  "homepage": "https://github.com/Asuskf/claude-skills"
+}

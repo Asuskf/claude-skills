@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Problema de seguridad
+    url: https://github.com/Asuskf/claude-skills/security/advisories/new
+    about: Recomendaciones inseguras o secretos publicados por error, en privado.

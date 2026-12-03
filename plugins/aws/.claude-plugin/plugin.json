@@ -1,0 +1,10 @@
+{
+  "name": "aws",
+  "description": "Especialistas en servicios AWS (Lambda, S3, DynamoDB, Aurora, Cognito, VPC, IAM/KMS, Secrets Manager, CloudFront/WAF, GameLift, Bedrock y mas) con buenas practicas citadas, cuotas, costos, antipatrones y checklist.",
+  "author": {
+    "name": "Asuskf"
+  },
+  "repository": "https://github.com/Asuskf/claude-skills",
+  "license": "MIT",
+  "homepage": "https://github.com/Asuskf/claude-skills"
+}

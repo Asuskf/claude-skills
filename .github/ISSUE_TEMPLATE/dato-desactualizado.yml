@@ -1,0 +1,23 @@
+name: Dato desactualizado o incorrecto
+description: Una práctica, cuota o precio que cambió o está mal.
+labels: ["correccion"]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      placeholder: aws:aws-s3
+    validations:
+      required: true
+  - type: textarea
+    id: que
+    attributes:
+      label: Qué dice la skill y qué debería decir
+    validations:
+      required: true
+  - type: input
+    id: fuente
+    attributes:
+      label: Fuente oficial (URL)
+    validations:
+      required: true
