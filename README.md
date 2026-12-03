@@ -1,7 +1,7 @@
 # claude-skills
 
-Skills para [Claude Code](https://code.claude.com/docs/en/skills) sobre AWS, Terraform, datos en Microsoft, Git y
-GitHub, y sobre cómo trabajar con agentes. Se distribuyen como un
+Skills para [Claude Code](https://code.claude.com/docs/en/skills) sobre AWS, Terraform, Docker, datos en Microsoft,
+Git y GitHub, y sobre cómo trabajar con agentes. Se distribuyen como un
 [marketplace de plugins](https://code.claude.com/docs/en/plugins): las instalas una vez y, cuando el repo cambia,
 actualizas en un solo lugar. No hace falta copiar carpetas de proyecto en proyecto.
 
@@ -75,7 +75,7 @@ No hace falta invocarlas: Claude elige la skill por su descripción ("agrega un 
 
 <!-- catalogo:inicio -->
 
-30 skills en 5 plugins.
+31 skills en 6 plugins.
 
 ### `aws`
 
@@ -109,6 +109,14 @@ Terraform: lenguaje, CLI y proveedor AWS.
 |---|---|
 | [`terraform:terraform-aws`](plugins/terraform/skills/terraform-aws/SKILL.md) | Especialista en el proveedor AWS 6.x de Terraform (y en cuándo sumar awscc). |
 | [`terraform:terraform-core`](plugins/terraform/skills/terraform-core/SKILL.md) | Especialista en el lenguaje y la CLI de Terraform 1.17 (docs de HashiCorp). |
+
+### `contenedores`
+
+Docker: Dockerfile, BuildKit y Buildx, Compose, CLI y daemon.
+
+| Skill | Para qué sirve |
+|---|---|
+| [`contenedores:docker`](plugins/contenedores/skills/docker/SKILL.md) | Especialista en Docker - Dockerfile, build con BuildKit y Buildx, Compose, la CLI y el daemon. |
 
 ### `datos-microsoft`
 
