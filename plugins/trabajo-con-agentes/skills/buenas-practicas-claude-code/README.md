@@ -8,7 +8,7 @@
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`trabajo-con-agentes`](../../README.md) | 34 | 2026-11-20 |
+| [`trabajo-con-agentes`](../../README.md) | 43 | 2026-12-02 |
 
 ## Instalación
 
@@ -35,6 +35,7 @@ Para forzarla:
 |---|---|
 | [`SKILL.md`](SKILL.md) | Contexto del proyecto, Paso 0: ¿hay novedades? (siempre, salvo que se acabe de hacer), Paso 1: refinar con lo nuevo, Paso 2: aplicar las prácticas |
 | [`estado.json`](estado.json) | script / datos de la skill |
+| [`references/BITACORA.md`](references/BITACORA.md) | Bitácora de la revisión en curso |
 | [`references/REFINAMIENTOS.md`](references/REFINAMIENTOS.md) | Registro de refinamientos |
 | [`references/fuentes.md`](references/fuentes.md) | Fuentes leídas |
 | [`references/practicas.md`](references/practicas.md) | Prácticas de Claude Code |

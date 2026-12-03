@@ -74,6 +74,11 @@ Cada fallo se atribuye a una capa y se arregla esa capa (diagnostic loop), no se
   DECISIONS.md, que registra la alternativa rechazada.
 - **Métricas**: rebuild cost (cuánto tarda una sesión nueva en quedar operativa) y drift. Si una tarea va a usar más
   del 60 % de la ventana, se prepara el handoff de inmediato.
+- **Prueba de continuidad**: cortar la sesión A con la tarea a medias, en un punto observable e igual en ambas
+  corridas; abrir B con contexto fresco y solo "continúa el trabajo". La orden de leer el handoff vive en el archivo
+  raíz, no en el prompt. En la corrida base no se pide handoff ni resumen. Medir: tiempo al primer cambio útil, redescubrimientos, trabajo repetido, calidad del
+  handoff y completitud final. [P02]
+  (https://raw.githubusercontent.com/walkinglabs/learn-harness-engineering/main/docs/en/projects/project-02-agent-readable-workspace/index.md, 2026-12-02)
 - **Context anxiety**: cerca del límite, el agente se apura y se salta la verificación. Depende del modelo.
 - **Sesión 0 = solo inicializar**: comando de arranque y de verificación, un test de ejemplo pasando, archivo raíz,
   feature list, progreso y commit. Nada de código de negocio.
@@ -156,12 +161,20 @@ Cada fallo se atribuye a una capa y se arregla esa capa (diagnostic loop), no se
   puede revisar.
 
 ## Medir y simplificar [L02, L12, P01, P06]
-- **A/B del harness**: mismo prompt, directorios aislados (no ramas), sin tocar a mano. Métricas:
+- **A/B del harness**: mismo código de partida, mismo prompt, mismo agente y mismo punto de corte; solo cambia el
+  harness. Directorios aislados (no ramas), sin tocar a mano y **de a uno**: correr, archivar los resultados fuera
+  del alcance del siguiente agente y borrar el directorio, porque el agente lee ramas y carpetas hermanas. No copiar
+  artefactos de la solución (docs, feature list en `pass`, handoff terminado): le dan la respuesta. [P01, P02]
+  (https://raw.githubusercontent.com/walkinglabs/learn-harness-engineering/main/docs/en/projects/project-02-agent-readable-workspace/index.md, 2026-12-02)
+  Métricas [P01]:
   - Completitud.
   - Tiempo al primer éxito.
   - Reintentos.
   - Ítems faltantes al declarar "hecho".
   - Parada prematura.
+- **Atribuir solo lo que se aisló.** Si la variante cambia varias piezas a la vez (reglas de arranque, DoD con
+  evidencia, handoff), el resultado mide el harness entero; para aislar una pieza, otra corrida que cambie solo esa.
+  La línea base es el harness delgado, no uno vacío. [P02] (misma URL, 2026-12-02)
 - **Ablación periódica**: quitar un componente, correr el benchmark y comparar. Si no degrada, se queda fuera. Cada
   regla codifica una suposición sobre lo que el modelo no puede hacer, y esas suposiciones caducan.
 
