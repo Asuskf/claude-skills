@@ -35,9 +35,9 @@ Para forzarla:
 |---|---|
 | [`SKILL.md`](SKILL.md) | Contexto del proyecto, Paso 0: ¿hay novedades? (siempre, salvo que se acabe de hacer), Paso 1: refinar con lo nuevo, Paso 2: aplicar las prácticas |
 | [`estado.json`](estado.json) | script / datos de la skill |
+| [`references/REFINAMIENTOS.md`](references/REFINAMIENTOS.md) | Registro de refinamientos |
 | [`references/fuentes.md`](references/fuentes.md) | Fuentes leídas |
 | [`references/practicas.md`](references/practicas.md) | Prácticas de Claude Code |
-| [`references/REFINAMIENTOS.md`](references/REFINAMIENTOS.md) | Registro de refinamientos |
 | [`scripts/check_updates.py`](scripts/check_updates.py) | script / datos de la skill |
 
 ## Contexto de tu proyecto

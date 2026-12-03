@@ -35,10 +35,10 @@ Para forzarla:
 |---|---|
 | [`SKILL.md`](SKILL.md) | Contexto del proyecto, Paso 0: ¿cambió el curso? (siempre, salvo que se acabe de hacer), Paso 1: refinar con lo nuevo, Paso 2: según el pedido, Criterios fijos (se aplican siempre) |
 | [`estado.json`](estado.json) | script / datos de la skill |
+| [`references/REFINAMIENTOS.md`](references/REFINAMIENTOS.md) | Registro de refinamientos |
 | [`references/fuentes.md`](references/fuentes.md) | Fuentes leídas |
 | [`references/plantillas.md`](references/plantillas.md) | Plantillas para prompts y archivos de harness |
 | [`references/principios.md`](references/principios.md) | Principios de Harness Engineering aplicados a prompts e interacción |
-| [`references/REFINAMIENTOS.md`](references/REFINAMIENTOS.md) | Registro de refinamientos |
 | [`scripts/check_updates.py`](scripts/check_updates.py) | script / datos de la skill |
 
 ## Contexto de tu proyecto

@@ -75,7 +75,7 @@ def readme_skill(plugin: str, skill: pathlib.Path) -> str:
     out += ["", "Para forzarla:", "", "```text", f"/{plugin}:{nombre} {ejemplo}", "```", ""]
     out += ["## Qué contiene", "", "| Archivo | Contenido |", "|---|---|",
             f"| [`SKILL.md`](SKILL.md) | {', '.join(secciones)} |"]
-    for f in sorted(skill.rglob("*")):
+    for f in sorted(skill.rglob("*"), key=lambda x: x.relative_to(skill).as_posix()):
         if f.is_file() and f.name not in {"SKILL.md", "README.md"} and f.suffix in {".md", ".py", ".json", ".ps1", ".sh"}:
             rel = f.relative_to(skill).as_posix()
             out.append(f"| [`{rel}`]({rel}) | {titulo(f) if f.suffix == '.md' else 'script / datos de la skill'} |")
