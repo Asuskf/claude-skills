@@ -6,6 +6,9 @@ commit en `main` se publica. Aquí se anotan los cambios que alguien que usa las
 ## [Sin publicar]
 
 ### Agregado
+- Plugin `contenedores` con la skill `contenedores:docker`: Dockerfile, build checks, caché y secretos de build,
+  multi-plataforma, SBOM y provenance, Bake, `docker run`, limpieza, Compose (servicios, secretos, merge, watch,
+  jobs), daemon, firewall y logs, a partir de 69 páginas de docs.docker.com, con colmena de lectores y jueces Opus.
 - `datos-microsoft:dax`: especialista en el lenguaje DAX (contextos, CALCULATE, relaciones, funciones de tabla y de
   ventana, inteligencia de tiempo clásica y por calendario, consultas, UDF, INFO y restricciones con DirectQuery y
   RLS), a partir de 93 páginas de la referencia oficial, con colmena de lectores y jueces Opus.
