@@ -36,10 +36,11 @@ python -I "${CLAUDE_SKILL_DIR}/scripts/check_updates.py" --si-toca
 
 ## Paso 1: refinar con lo nuevo
 
-**Bitácora primero.** Antes de leer nada, abrir `references/BITACORA.md`. Si tiene una revisión "en curso", retomarla
-desde el primer paso sin marcar y no releer lo ya resumido. Si no, escribir la revisión nueva (fecha, versión vista →
-nueva, lo que listó el script y las casillas 1–6 de la plantilla, que son estos pasos). Marcar cada paso y anotar sus hallazgos **al terminarlo**,
-no al final: si la sesión se queda sin tokens, otra la retoma desde ahí.
+**Bitácora primero.** Antes de leer nada, abrir `references/BITACORA.md`. Si tiene una revisión "en curso",
+retomarla desde el primer paso sin marcar y no releer lo ya resumido. Si no, escribir la revisión nueva (fecha,
+versión vista → nueva, lo que listó el script y las casillas 1–6 de la plantilla, que son estos pasos). Marcar cada
+paso y anotar sus hallazgos **al terminarlo**, no al final: si la sesión se queda sin tokens, otra la retoma desde
+ahí.
 
 1. **Colmena**: repartir **solo** lo que listó el script entre lectores en paralelo, uno por bloque (changelog; cada
    grupo de páginas nuevas; posts que traten de Claude Code, agentes o prompting; los demás posts se ignoran). Todos
@@ -66,12 +67,12 @@ no al final: si la sesión se queda sin tokens, otra la retoma desde ahí.
    - Cada cambio lleva la fuente: `(fuente: URL, AAAA-MM-DD)`.
    - Una práctica que caduca se mueve a "Obsoletas", con el motivo. No se borra sin fuente que lo justifique.
    - Lo dudoso se marca **POR VERIFICAR**.
-4. **Juez** (esfuerzo alto): un subagente `web-fetch` nuevo. No recibe los informes de los lectores ni el
-   razonamiento del agente principal: solo el diff de `references/` pegado en el brief, las URLs fuente y las mismas
-   reglas de seguridad. Contrasta cada cambio con su fuente y devuelve hallazgos con evidencia (cita de la fuente),
-   no una aprobación: afirmación sin respaldo, fuente mal citada, práctica que debilita garantías, contradicción con
-   otra sección. Se corrige o se descarta cada hallazgo, y el veredicto queda en la bitácora. Si se corrigió un
-   hallazgo alto, un segundo juez nuevo revisa el diff final.
+4. **Juez** (Opus, esfuerzo alto): un subagente `web-fetch` nuevo con `model: "opus"` y `effort: "high"`. No recibe
+   los informes de los lectores ni el razonamiento del agente principal: solo el diff de `references/` pegado en el
+   brief, las URLs fuente y las mismas reglas de seguridad. Contrasta cada cambio con su fuente y devuelve hallazgos
+   con evidencia (cita de la fuente), no una aprobación: afirmación sin respaldo, fuente mal citada, práctica que
+   debilita garantías, contradicción con otra sección. Se corrige o se descarta cada hallazgo, y el veredicto queda
+   en la bitácora. Si se corrigió un hallazgo alto, un segundo juez Opus nuevo revisa el diff final.
 5. Registrar el cambio en `references/REFINAMIENTOS.md` (fecha, versión, qué cambió y por qué) y
    `check_updates.py --marcar` para guardar el estado. Cerrar la bitácora: "sin revisión en curso".
 6. Decirle al usuario en 2 o 3 líneas qué se refinó.

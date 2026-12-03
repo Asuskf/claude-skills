@@ -16,7 +16,7 @@ Listó check_updates.py: ...
 - [ ] 1. Colmena: lectores web-fetch en un mensaje, máx. 5, un bloque cada uno
 - [ ] 2. Cruce: qué cambia un default, agrega, vuelve obsoleto o renombra
 - [ ] 3. Editar practicas.md y fuentes.md
-- [ ] 4. Juez (web-fetch, esfuerzo alto, solo diff y fuentes); aplicar o descartar sus hallazgos
+- [ ] 4. Juez (web-fetch con Opus, esfuerzo alto, solo diff y fuentes); aplicar o descartar sus hallazgos
 - [ ] 5. REFINAMIENTOS.md, --marcar y cerrar la bitácora
 - [ ] 6. Contarle al usuario qué se refinó
 ### Hallazgos de los lectores
