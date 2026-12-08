@@ -10,8 +10,8 @@ Base: `https://docs.langchain.com/oss/python/`.
 |---|---|---|---|
 | https://docs.langchain.com/oss/python/langgraph/overview | LangGraph overview | Qué es; renombre a Agent Server | 2026-12-08 |
 | https://docs.langchain.com/oss/python/langgraph/graph-api | Graph API | `compile()` y nodos huérfanos | 2026-12-08 |
-| https://docs.langchain.com/oss/python/langgraph/graph-api-state | State | Reducers, `Overwrite`, `UntrackedValue`, `EphemeralValue` | 2026-12-08 |
-| https://docs.langchain.com/oss/python/langgraph/graph-api-nodes | Nodes | `runtime`, `server_info` | 2026-12-08 |
+| https://docs.langchain.com/oss/python/langgraph/graph-api-state | State | Reducers, `Overwrite` (también para limpiar al volver a correr un hilo), `UntrackedValue`, `EphemeralValue` | 2026-12-08 |
+| https://docs.langchain.com/oss/python/langgraph/graph-api-nodes | Nodes | `runtime`, `server_info`, `execution_info.node_attempt` | 2026-12-08 |
 | https://docs.langchain.com/oss/python/langgraph/graph-api-control-flow | Control flow | Aristas, validación al compilar | 2026-12-08 |
 | https://docs.langchain.com/oss/python/langgraph/graph-api-send-command | Send and Command | `Send`, `Command` | 2026-11-09 |
 | https://docs.langchain.com/oss/python/langgraph/graph-api-visualize | Visualize | `draw_mermaid`, `NodeStyles` | 2026-12-08 |
@@ -20,9 +20,9 @@ Base: `https://docs.langchain.com/oss/python/`.
 | https://docs.langchain.com/oss/python/langgraph/persistence | Persistence | Checkpointer, store, `durability` | 2026-11-09 |
 | https://docs.langchain.com/oss/python/langgraph/checkpointers | Checkpointers | Implementaciones, `DeltaChannel` | 2026-12-08 |
 | https://docs.langchain.com/oss/python/langgraph/add-memory | Memory | Store entre threads | 2026-12-08 |
-| https://docs.langchain.com/oss/python/langgraph/interrupts | Interrupts | Reglas, `response_schema`, `invoke` v2, breakpoints, aprobación externa | 2026-12-08 |
+| https://docs.langchain.com/oss/python/langgraph/interrupts | Interrupts | Reglas, `response_schema`, `invoke` v2, breakpoints, aprobación externa, mapa de ids en `resume` | 2026-12-08 |
 | https://docs.langchain.com/oss/python/langgraph/use-time-travel | Time travel | Replay y fork | 2026-11-09 |
-| https://docs.langchain.com/oss/python/langgraph/fault-tolerance | Fault tolerance | `RetryPolicy`, timeouts por nodo, `error_handler` | 2026-12-08 |
+| https://docs.langchain.com/oss/python/langgraph/fault-tolerance | Fault tolerance | `RetryPolicy`, `default_retry_on` (lista negra), `node_attempt`, idempotencia, timeouts por nodo, `error_handler` | 2026-12-08 |
 | https://docs.langchain.com/oss/python/langgraph/streaming | Streaming | Modos, formato v2 | 2026-12-08 |
 | https://docs.langchain.com/oss/python/langgraph/event-streaming | Event streaming | `stream_events` v3, ya no recomendado | 2026-12-08 |
 | https://docs.langchain.com/oss/python/langgraph/local-server | Local server | `langgraph-cli[inmem]`, `langgraph dev`, puerto 2024 | 2026-12-08 |
@@ -40,6 +40,9 @@ Base: `https://docs.langchain.com/oss/python/`.
 | https://docs.langchain.com/oss/python/langchain/middleware/built-in | Built-in middleware | Lista de middleware e imports | 2026-12-08 |
 | https://docs.langchain.com/oss/python/langchain/human-in-the-loop | Human-in-the-loop | `HumanInTheLoopMiddleware`, metadata de notificación | 2026-12-08 |
 | https://docs.langchain.com/oss/python/integrations/chat/anthropic | ChatAnthropic | Sampling, `effort` | 2026-12-08 |
+| https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/_internal/_retry.py | `default_retry_on` (código instalado, 1.2.25) | Qué excepciones reintenta: `requests.*` es `OSError` y no se reintenta | 2026-12-08 |
+| https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/pregel/_loop.py | Bucle de Pregel (código instalado, 1.2.25) | `Command(resume={})` se lee como mapa de ids vacío | 2026-12-08 |
+| https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/runtime.py | `Runtime` y `ExecutionInfo` (código instalado, 1.2.25) | `node_attempt` empieza en 1 | 2026-12-08 |
 | https://github.com/langchain-ai/langgraph/releases | langgraph releases | 1.2.21–1.2.25 | 2026-12-08 |
 | https://github.com/langchain-ai/langchain/releases | langchain y langchain-anthropic releases | langchain 1.5.0–1.5.2; langchain-anthropic 1.7.11–1.9.0 | 2026-12-08 |
 | https://github.com/langchain-ai/langchain/tree/master/libs/partners/anthropic | langchain-anthropic (código) | Validación de sampling, `method` por defecto, `tool_choice`, `max_tokens` | 2026-12-08 |

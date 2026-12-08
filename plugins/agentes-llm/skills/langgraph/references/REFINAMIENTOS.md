@@ -24,3 +24,15 @@ Una entrada por revisión con cambios: fecha · qué cambió en la fuente (archi
     un `Command(goto)`; matices de `tool_choice` con thinking, `ModelRefusalError` solo en salida estructurada,
     `SubAgentMiddleware` es de `deepagents`. Un segundo juez Opus revisó lo corregido: quitó la afirmación sin fuente
     sobre `disabled` en Haiku 5.5 (POR VERIFICAR) y movió `RubricMiddleware` a `deepagents`.
+- 2026-12-08 (tarde) · `check_updates.py` sin novedades (52 archivos; langgraph 1.2.25 y langgraph-checkpoint-sqlite
+  3.1.3 vigentes). A pedido del usuario, cuatro trampas comprobadas con el código instalado de langgraph 1.2.25
+  (`_internal/_retry.py`, `pregel/_loop.py`, `runtime.py`), un script contra esa versión y las pruebas de un flujo
+  real con tres grafos. Cambios:
+  - `conceptos.md` (nueva marca ✔ᶜ): §3 volver a correr un thread terminado conserva el estado (reducer que acepte
+    `None` u `Overwrite([])`); §4 regla 7, `Command(resume={})` no reanuda; §6 `default_retry_on` es lista negra
+    (`requests.ConnectionError` y `requests.Timeout` son `OSError` y no se reintentan, `httpx.ConnectError` sí; la doc
+    dice "solo 5xx" y no es exacto), idempotencia con `runtime.execution_info.node_attempt` y salidas tempranas por un
+    nodo de cierre.
+  - `SKILL.md`: cinco casillas nuevas en la checklist de revisión, a pedido del usuario.
+  - `fuentes.md`: `fault-tolerance`, `graph-api-nodes`, `graph-api-state`, `interrupts` y tres archivos de código.
+  - Sin juez Opus: lo comprobado se ejecutó; `ejemplos/` sin cambios.

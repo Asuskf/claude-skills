@@ -102,8 +102,18 @@ bajo) con `archivo:línea`.
 - [ ] Hay un nodo sin arista de entrada al que ningún `Send` ni `Command(goto)` invoca: `compile()` no avisa y es
       código muerto.
 - [ ] Hay ciclos sin presupuesto: falta un contador en el estado o un `recursion_limit` explícito.
-- [ ] Los nodos que llaman a red no tienen `RetryPolicy` ni timeout del cliente. Lo que reintentan no es
-      idempotente.
+- [ ] Los nodos que llaman a red no tienen `RetryPolicy` ni timeout del cliente.
+- [ ] La `RetryPolicy` no reintenta la falla real: `default_retry_on` descarta `RuntimeError`, `OSError`,
+      `TimeoutError`, `requests.ConnectionError` y `requests.Timeout`. El adaptador traduce las fallas de red al
+      `ConnectionError` builtin, o se pasa un `retry_on` propio (`conceptos.md` §6).
+- [ ] Un nodo con `RetryPolicy` y efectos no es idempotente: el intento fallido pudo escribir antes de perder la
+      respuesta. Usar claves de idempotencia o `runtime.execution_info.node_attempt > 1` (§6).
+- [ ] Se manda `Command(resume={})` (por ejemplo, como valor por defecto de una CLI): un dict vacío es un mapa de
+      ids sin entradas y no reanuda nada (§4).
+- [ ] Una salida temprana (detener, cancelar desde un `interrupt`) va directo a `END` y deja abierto lo que abrió el
+      nodo inicial (grabación, lock, job): debe pasar por un nodo de cierre (§6).
+- [ ] El `thread_id` se reusa para correr de nuevo un hilo terminado y el primer nodo no limpia el estado anterior;
+      las listas con reducer necesitan uno que acepte `None` o un `Overwrite([])` (§3).
 - [ ] El verificador comparte el historial del planificador: debe tener contexto fresco y, si existe, un ancla de
       verdad terreno.
 - [ ] Con Claude se pasan parámetros de sampling o se usa `with_structured_output` sin `method="json_schema"` (ver

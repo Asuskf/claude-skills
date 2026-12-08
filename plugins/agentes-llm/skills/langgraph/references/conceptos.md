@@ -1,7 +1,9 @@
 # LangGraph · conceptos y API (Python)
 
 Fuente: docs.langchain.com y el repo `langchain-ai/docs`, revisados el 2026-12-08 (primera lectura 2026-11-09).
-Versión verificada: `langgraph` 1.2.25. Lo marcado ✔ se ejecutó en `ejemplos/`; lo demás sale de la doc y no se corrió.
+Versión verificada: `langgraph` 1.2.25. Lo marcado ✔ se ejecutó en `ejemplos/`; lo marcado ✔ᶜ se comprobó con el
+código instalado de langgraph 1.2.25 y con pruebas de un proyecto real (2026-12-08); lo demás sale de la doc y no se
+corrió.
 
 Base de URL: `https://docs.langchain.com/oss/python/langgraph/<página>` (añadir `.md` da el markdown crudo).
 
@@ -44,6 +46,12 @@ en el checkpoint del entrypoint y no tiene dibujo estático del grafo. **POR VER
 
 - **Checkpointer**: guarda el estado del *thread* en cada super-step. Habilita memoria de conversación, HITL,
   time travel y tolerancia a fallos. Clave: `thread_id` (reusarlo continúa; uno nuevo empieza vacío).
+- **Volver a correr un thread ya terminado conserva su estado** ✔ᶜ: `invoke(entrada, cfg)` con el mismo `thread_id`
+  arranca otra vez desde `START`, pero las claves que la entrada no escribe guardan el valor de la corrida anterior y
+  las listas con `operator.add` siguen sumando. Si cada corrida debe empezar de cero (un `thread_id` derivado del
+  nombre del proyecto, por ejemplo), el primer nodo limpia todo lo de la corrida: `None` en las claves sin reducer y,
+  en las que tienen reducer, un reducer que acepte `None` (`[] if nuevos is None else (actuales or []) + nuevos`) o
+  `Overwrite([])` desde ese nodo.
 - **Store**: memoria de largo plazo **entre threads** (preferencias, hechos), por namespaces (`add-memory`).
 - Implementaciones (`checkpointers`): `InMemorySaver` (incluido; se pierde al reiniciar), `SqliteSaver` /
   `AsyncSqliteSaver` (`pip install langgraph-checkpoint-sqlite`, desarrollo local ✔), `PostgresSaver` /
@@ -81,6 +89,11 @@ Reglas (sección *Rules of interrupts*), que son las que más rompen grafos:
 5. Varias interrupciones en paralelo se reanudan con `Command(resume={interrupt.id: valor, ...})`.
 6. `response_schema` (Pydantic, TypedDict o dataclass; `langgraph>=1.2.12`) valida la respuesta y la devuelve
    tipada ✔. Si se pasa un dict de JSON Schema, se expone pero no se valida.
+7. **`Command(resume={})` no reanuda** ✔ᶜ. Un dict cuyas claves son todas ids de interrupt (32 caracteres hex) se lee
+   como mapa `{id: valor}`, y uno vacío cumple esa condición sin nombrar a nadie: no hay error, el `invoke` devuelve
+   el estado y `get_state(cfg).next` sigue en el nodo pausado (`pregel/_loop.py`, langgraph 1.2.25). Un dict con
+   otras claves (`{"cancelar": True}`) sí llega como valor. Una CLI o API que reenvía la respuesta del usuario nunca
+   debe mandar `{}` por defecto: usar `True` o un valor explícito.
 
 Pautas nuevas (`interrupts`, 2026-11):
 - Tras una pausa larga, releer el estado externo y los permisos antes del efecto lateral.
@@ -103,6 +116,24 @@ Ambos necesitan checkpointer.
 ## 6. Tolerancia a fallos (`fault-tolerance`)
 
 - `add_node(..., retry_policy=RetryPolicy(max_attempts=3))` ✔. `retry_on` permite elegir qué excepciones reintentar.
+- **Qué reintenta por defecto** ✔ᶜ: `default_retry_on` (`from langgraph.types import default_retry_on`) es una lista
+  negra. Reintenta cualquier excepción salvo `ValueError`, `TypeError`, `ArithmeticError`, `ImportError`,
+  `LookupError`, `NameError`, `SyntaxError`, `RuntimeError`, `ReferenceError`, `StopIteration`,
+  `StopAsyncIteration` y `OSError`, con sus subclases (`fault-tolerance`; `langgraph/_internal/_retry.py`).
+  Consecuencias:
+  - El `ConnectionError` builtin (y `ConnectionResetError`, `ConnectionRefusedError`...) se reintenta como excepción
+    explícita, aunque es `OSError`. `TimeoutError` también es `OSError` y **no** se reintenta.
+  - `requests.ConnectionError`, `requests.Timeout` y toda `requests.RequestException` heredan de `OSError`: **no** se
+    reintentan. Los `HTTPError` de `requests` y `httpx` solo con 5xx. `httpx.ConnectError` y `httpx.ReadTimeout` sí se
+    reintentan porque no son `OSError`. La doc resume esto como "solo 5xx" para ambas librerías: no es exacto.
+  - Por eso el adaptador que habla con la red traduce sus fallas a `ConnectionError` (`raise ConnectionError(...)
+    from e`), o el nodo pasa un `retry_on` propio que extienda `default_retry_on`.
+- **Idempotencia con `node_attempt`** ✔ᶜ: un nodo con `RetryPolicy` y efectos externos debe ser idempotente: el
+  intento que falló pudo haber escrito antes de perder la respuesta. Con `runtime: Runtime` como segundo argumento
+  del nodo, `runtime.execution_info.node_attempt` vale 1 en el primer intento y 2 en el primer reintento
+  (`fault-tolerance`, `graph-api-nodes`). Sirve para cambiar el comportamiento desde el segundo intento: por ejemplo,
+  si el primero ya comprobó que el destino estaba libre, el reintento escribe con permiso de sobrescribir en vez de
+  responder "ya existe".
 - **Timeouts por nodo** (`langgraph>=1.2`): `add_node(..., timeout=60 | timedelta | TimeoutPolicy(run_timeout=...,
   idle_timeout=...))`. Solo en nodos **async**: un nodo sync con `timeout` se rechaza al compilar. Al vencer lanza
   `NodeTimeoutError`, reintentable por defecto, y descarta las escrituras del intento. `idle_timeout` se reinicia con
@@ -111,6 +142,21 @@ Ambos necesitan checkpointer.
 - Si un nodo falla después de un efecto lateral, el reintento lo repite: usar claves de idempotencia.
 - Si el proceso cae antes del primer checkpoint durable, el thread es indistinguible de uno que nunca existió. Para
   distinguirlos, registrar la admisión fuera del checkpointer (patrón outbox).
+- **Las salidas cierran lo que abrió el inicio** ✔ᶜ: si el primer nodo abre un efecto externo que sigue vivo (una
+  grabación de pantalla, un lock, un contenedor, un job), toda ruta que termine el grafo antes de tiempo (detener por
+  presupuesto, falla, rechazo o cancelación desde un `interrupt`) pasa por un nodo de cierre que lo apaga. Cancelar
+  no va directo a `END`: va a ese nodo, que también decide el motivo final. El cierre comprueba que el efecto sea
+  de esta corrida (no apagar lo que ya estaba andando por otra) y es idempotente. Patrón:
+
+  ```python
+  def detener(estado):            # todas las salidas tempranas llegan aquí
+      if estado.get("grabando"):  # lo abrió el nodo inicial de esta corrida
+          grabadora.detener(estado["carpeta"])
+      return {"final": "cancelado" if estado.get("cancelado") else "sin_aprobar"}
+
+  g.add_conditional_edges("aprobar", ruta, ["publicar", "detener"])  # no [..., END]
+  g.add_edge("detener", END)
+  ```
 
 ## 7. Subgrafos y multiagente (`use-subgraphs`)
 
