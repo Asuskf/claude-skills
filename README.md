@@ -1,7 +1,7 @@
 # claude-skills
 
 Skills para [Claude Code](https://code.claude.com/docs/en/skills) sobre AWS, Terraform, Docker, datos en Microsoft,
-Git y GitHub, y sobre cómo trabajar con agentes. Se distribuyen como un
+Git y GitHub, cómo trabajar con agentes y cómo construirlos con LangGraph. Se distribuyen como un
 [marketplace de plugins](https://code.claude.com/docs/en/plugins): las instalas una vez y, cuando el repo cambia,
 actualizas en un solo lugar. No hace falta copiar carpetas de proyecto en proyecto.
 
@@ -75,7 +75,7 @@ No hace falta invocarlas: Claude elige la skill por su descripción ("agrega un 
 
 <!-- catalogo:inicio -->
 
-31 skills en 6 plugins.
+32 skills en 7 plugins.
 
 ### `aws`
 
@@ -140,6 +140,14 @@ Buenas practicas de Claude Code, harness engineering y subagentes.
 | [`trabajo-con-agentes:buenas-practicas-claude-code`](plugins/trabajo-con-agentes/skills/buenas-practicas-claude-code/SKILL.md) | > |
 | [`trabajo-con-agentes:crear-subagentes`](plugins/trabajo-con-agentes/skills/crear-subagentes/SKILL.md) | Diseña, escribe, revisa y prueba subagentes de Claude Code (.claude/agents/*.md) y decide si conviene un subagente, una skill, un fork, un agent team, un Workflow o el Agent SDK. |
 | [`trabajo-con-agentes:harness-prompting`](plugins/trabajo-con-agentes/skills/harness-prompting/SKILL.md) | > |
+
+### `agentes-llm`
+
+LangGraph con Claude: grafos de agentes, checkpointer, interrupt y cuándo usarlo.
+
+| Skill | Para qué sirve |
+|---|---|
+| [`agentes-llm:langgraph`](plugins/agentes-llm/skills/langgraph/SKILL.md) | Especialista en LangGraph (LangChain) en Python con Claude como modelo. |
 
 ### `git-github`
 

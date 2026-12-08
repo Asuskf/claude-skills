@@ -6,6 +6,10 @@ commit en `main` se publica. Aquí se anotan los cambios que alguien que usa las
 ## [Sin publicar]
 
 ### Agregado
+- Plugin `agentes-llm` con la skill `agentes-llm:langgraph`, que antes era skill de proyecto: grafos, estado y
+  reducers, checkpointer, `interrupt`, timeouts por nodo, streaming v2, LangSmith Agent Server, trampas con Claude y
+  cuándo elegir LangGraph frente a otros harnesses. Revisada contra langgraph 1.2.25 y langchain 1.5.2 con colmena de
+  lectores y juez Opus; ejemplos verificados sin red. Se mantiene al día sola.
 - Plugin `contenedores` con la skill `contenedores:docker`: Dockerfile, build checks, caché y secretos de build,
   multi-plataforma, SBOM y provenance, Bake, `docker run`, limpieza, Compose (servicios, secretos, merge, watch,
   jobs), daemon, firewall y logs, a partir de 69 páginas de docs.docker.com, con colmena de lectores y jueces Opus.
