@@ -24,3 +24,5 @@ Listó check_updates.py: ...
 ```
 
 ## Sin revisión en curso
+
+Última cerrada: 2026-12-08 (tarde), cuatro trampas comprobadas, sin juez Opus (ver `REFINAMIENTOS.md`).

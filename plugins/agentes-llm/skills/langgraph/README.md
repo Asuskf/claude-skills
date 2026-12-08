@@ -8,7 +8,7 @@ Especialista en LangGraph (LangChain) en Python con Claude como modelo. Úsala p
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`agentes-llm`](../../README.md) | 41 | 2026-12-08 |
+| [`agentes-llm`](../../README.md) | 44 | 2026-12-08 |
 
 ## Instalación
 
