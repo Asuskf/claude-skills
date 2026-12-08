@@ -1,0 +1,26 @@
+# Registro de refinamientos
+
+Una entrada por revisión con cambios: fecha · qué cambió en la fuente (archivo o versión) · qué se tocó en
+`conceptos.md`, `cuando-langgraph.md` o `ejemplos/` · URL.
+
+- 2026-11-09 · versión inicial, a partir de docs.langchain.com (51 archivos de `langchain-ai/docs`). Ejemplos
+  verificados offline con langgraph 1.2.20, langchain 1.4.9, langchain-anthropic 1.7.10,
+  langgraph-checkpoint-sqlite 3.1.3, duckdb 2.0.0 y Python 3.14. Llamada real a Claude: **POR VERIFICAR**.
+- 2026-12-08 · pasa al marketplace (plugin `agentes-llm`) sin referencias de proyecto. Revisión con colmena de 5
+  lectores y juez Opus sobre 26 archivos modificados y nuevas versiones (langgraph 1.2.25, langchain 1.5.2,
+  langchain-anthropic 1.9.0, deepagents 0.7.46, duckdb 2.0.1). Cambios:
+  - `conceptos.md`: `compile()` no detecta nodos huérfanos; `UntrackedValue`/`EphemeralValue`; `Overwrite` en paralelo;
+    Functional API para envolver otros frameworks; `invoke(..., version="v2")` con `GraphOutput`; breakpoints
+    estáticos no persisten; pautas de aprobación externa; timeouts por nodo documentados; `stream_events` v3 ya no
+    recomendado; "LangSmith Deployment" pasa a "LangSmith Agent Server"; variables de trazas; Python 3.11 para
+    langchain 1.5; Claude: Haiku 5.5 y Mythos 5.2, effort, thinking, `ModelRefusalError`.
+  - `cuando-langgraph.md`: tres capas de `concepts/products`; Deep Agents con to-dos opcionales desde v0.7; tabla
+    frente al Claude Agent SDK desde `deepagents/comparison`; middleware nuevo; se quita Hermes Agent (sin fuente
+    oficial).
+  - `ejemplos/`: `calculadora.py` pasa de `stream_events` v3 a `stream(..., version="v2")`; los demás corren sin
+    cambios con las versiones nuevas; `requirements.txt` actualizado.
+  - Juez Opus (2 altos, 5 medios): con Opus/Sonnet/Fable/Mythos 5.x `function_calling` no fuerza la tool y falla con
+    `OutputParserException` intermitente, no con 400; un nodo sin arista de entrada es válido si lo invoca un `Send` o
+    un `Command(goto)`; matices de `tool_choice` con thinking, `ModelRefusalError` solo en salida estructurada,
+    `SubAgentMiddleware` es de `deepagents`. Un segundo juez Opus revisó lo corregido: quitó la afirmación sin fuente
+    sobre `disabled` en Haiku 5.5 (POR VERIFICAR) y movió `RubricMiddleware` a `deepagents`.

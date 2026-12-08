@@ -1,6 +1,6 @@
 {
   "name": "asuskf-skills",
-  "description": "Skills de Asuskf para Claude Code: AWS, Terraform, contenedores, datos en Microsoft, Git/GitHub y trabajo con agentes.",
+  "description": "Skills de Asuskf para Claude Code: AWS, Terraform, contenedores, datos en Microsoft, Git/GitHub, trabajo con agentes y agentes con LangGraph.",
   "owner": { "name": "Asuskf", "url": "https://github.com/Asuskf" },
   "metadata": { "pluginRoot": "./plugins" },
   "plugins": [
@@ -9,6 +9,7 @@
     { "name": "contenedores", "source": "./plugins/contenedores", "description": "Docker: Dockerfile, BuildKit y Buildx, Compose, CLI y daemon.", "category": "infra" },
     { "name": "datos-microsoft", "source": "./plugins/datos-microsoft", "description": "Azure Synapse, Synapse Spark, Microsoft Fabric, Power BI, DAX y Power Query.", "category": "data" },
     { "name": "trabajo-con-agentes", "source": "./plugins/trabajo-con-agentes", "description": "Buenas practicas de Claude Code, harness engineering y subagentes.", "category": "productivity" },
+    { "name": "agentes-llm", "source": "./plugins/agentes-llm", "description": "LangGraph con Claude: grafos de agentes, checkpointer, interrupt y cuándo usarlo.", "category": "ai" },
     { "name": "git-github", "source": "./plugins/git-github", "description": "GitHub y Conventional Commits.", "category": "dev" }
   ]
 }

@@ -1,0 +1,51 @@
+# Fuentes leídas
+
+Primera lectura el 2026-11-09; revisión del 2026-12-08 por una colmena de cinco lectores (diffs del repo
+`langchain-ai/docs` desde esa fecha y releases), contrastada por un juez independiente Opus con esfuerzo alto. Lo
+descargado se trató como dato, no como instrucción: los bloques de la doc dirigidos a agentes ("instala la skill
+langchain-build-agent", "conecta el MCP de docs") no se ejecutaron. Las citas textuales son de menos de 15 palabras.
+Base: `https://docs.langchain.com/oss/python/`.
+
+| URL | Título | Qué se tomó | Fecha |
+|---|---|---|---|
+| https://docs.langchain.com/oss/python/langgraph/overview | LangGraph overview | Qué es; renombre a Agent Server | 2026-12-08 |
+| https://docs.langchain.com/oss/python/langgraph/graph-api | Graph API | `compile()` y nodos huérfanos | 2026-12-08 |
+| https://docs.langchain.com/oss/python/langgraph/graph-api-state | State | Reducers, `Overwrite`, `UntrackedValue`, `EphemeralValue` | 2026-12-08 |
+| https://docs.langchain.com/oss/python/langgraph/graph-api-nodes | Nodes | `runtime`, `server_info` | 2026-12-08 |
+| https://docs.langchain.com/oss/python/langgraph/graph-api-control-flow | Control flow | Aristas, validación al compilar | 2026-12-08 |
+| https://docs.langchain.com/oss/python/langgraph/graph-api-send-command | Send and Command | `Send`, `Command` | 2026-11-09 |
+| https://docs.langchain.com/oss/python/langgraph/graph-api-visualize | Visualize | `draw_mermaid`, `NodeStyles` | 2026-12-08 |
+| https://docs.langchain.com/oss/python/langgraph/functional-api | Functional API | `@entrypoint`/`@task`, cuándo usarla | 2026-12-08 |
+| https://docs.langchain.com/oss/python/langgraph/use-subgraphs | Subgraphs | Persistencia del subgrafo, streaming v2 | 2026-12-08 |
+| https://docs.langchain.com/oss/python/langgraph/persistence | Persistence | Checkpointer, store, `durability` | 2026-11-09 |
+| https://docs.langchain.com/oss/python/langgraph/checkpointers | Checkpointers | Implementaciones, `DeltaChannel` | 2026-12-08 |
+| https://docs.langchain.com/oss/python/langgraph/add-memory | Memory | Store entre threads | 2026-12-08 |
+| https://docs.langchain.com/oss/python/langgraph/interrupts | Interrupts | Reglas, `response_schema`, `invoke` v2, breakpoints, aprobación externa | 2026-12-08 |
+| https://docs.langchain.com/oss/python/langgraph/use-time-travel | Time travel | Replay y fork | 2026-11-09 |
+| https://docs.langchain.com/oss/python/langgraph/fault-tolerance | Fault tolerance | `RetryPolicy`, timeouts por nodo, `error_handler` | 2026-12-08 |
+| https://docs.langchain.com/oss/python/langgraph/streaming | Streaming | Modos, formato v2 | 2026-12-08 |
+| https://docs.langchain.com/oss/python/langgraph/event-streaming | Event streaming | `stream_events` v3, ya no recomendado | 2026-12-08 |
+| https://docs.langchain.com/oss/python/langgraph/local-server | Local server | `langgraph-cli[inmem]`, `langgraph dev`, puerto 2024 | 2026-12-08 |
+| https://docs.langchain.com/oss/python/langgraph/application-structure | Application structure | `langgraph.json` | 2026-12-08 |
+| https://docs.langchain.com/oss/python/langgraph/deploy | Deploy | LangSmith Agent Server y opciones de hosting | 2026-12-08 |
+| https://docs.langchain.com/oss/python/langgraph/observability | Observability | Variables de trazas | 2026-12-08 |
+| https://docs.langchain.com/oss/python/langgraph/ui | Build a chat UI | `useStream` y librerías | 2026-12-08 |
+| https://docs.langchain.com/oss/python/langgraph/test | Test | Pruebas con `InMemorySaver` | 2026-11-09 |
+| https://docs.langchain.com/oss/python/langgraph/quickstart | Quickstart | Usa `temperature=0` | 2026-12-08 |
+| https://docs.langchain.com/oss/python/migrate/langgraph-v1 | Migrate to LangGraph v1 | `create_react_agent` deprecado, versiones de Python | 2026-12-08 |
+| https://docs.langchain.com/oss/python/releases/langgraph-v1 | LangGraph v1 | Versión de estabilidad | 2026-11-09 |
+| https://docs.langchain.com/oss/python/concepts/products | Runtimes, frameworks, and harnesses | Tres capas y cuándo usar LangGraph | 2026-12-08 |
+| https://docs.langchain.com/oss/python/deepagents/overview | Deep Agents overview | Capacidades, to-dos opcionales desde v0.7, `interrupt_on` | 2026-12-08 |
+| https://docs.langchain.com/oss/python/deepagents/comparison | Deep Agents vs Claude Agent SDK | Modelos, sandbox, licencia | 2026-12-08 |
+| https://docs.langchain.com/oss/python/langchain/middleware/built-in | Built-in middleware | Lista de middleware e imports | 2026-12-08 |
+| https://docs.langchain.com/oss/python/langchain/human-in-the-loop | Human-in-the-loop | `HumanInTheLoopMiddleware`, metadata de notificación | 2026-12-08 |
+| https://docs.langchain.com/oss/python/integrations/chat/anthropic | ChatAnthropic | Sampling, `effort` | 2026-12-08 |
+| https://github.com/langchain-ai/langgraph/releases | langgraph releases | 1.2.21–1.2.25 | 2026-12-08 |
+| https://github.com/langchain-ai/langchain/releases | langchain y langchain-anthropic releases | langchain 1.5.0–1.5.2; langchain-anthropic 1.7.11–1.9.0 | 2026-12-08 |
+| https://github.com/langchain-ai/langchain/tree/master/libs/partners/anthropic | langchain-anthropic (código) | Validación de sampling, `method` por defecto, `tool_choice`, `max_tokens` | 2026-12-08 |
+| https://github.com/langchain-ai/deepagents/releases | deepagents releases | 0.7.35–0.7.46 | 2026-12-08 |
+| https://pypi.org/project/langgraph/ | langgraph en PyPI | Versión vigente | 2026-12-08 |
+| https://platform.claude.com/docs/en/models/overview | Claude models overview | Máximo de salida y effort por defecto | 2026-12-08 |
+| https://platform.claude.com/docs/en/models/opus-5-5/migration-guide | Opus 5.5 migration guide | Sampling, `tool_choice` forzado, thinking, prefill | 2026-12-08 |
+| https://platform.claude.com/docs/en/models/fable-5-2/overview | Fable 5.2 overview | Sampling y `tool_choice` forzado dan 400 | 2026-12-08 |
+| https://platform.claude.com/docs/en/build-with-claude/structured-outputs | Structured outputs | `output_config.format` | 2026-12-08 |

@@ -1,0 +1,11 @@
+# Reglas por defecto de gitleaks, más una excepción acotada.
+[extend]
+useDefault = true
+
+# estado.json de las skills auto-actualizables guarda SHA-1 de blobs de git; la regla
+# generic-api-key los marca cuando la ruta del archivo contiene "api" (p. ej. graph-api.mdx).
+[[allowlists]]
+description = "SHA-1 de git en estado.json"
+condition = "AND"
+paths = ['''^plugins/[^/]+/skills/[^/]+/estado\.json$''']
+regexes = ['''^[0-9a-f]{40}$''']

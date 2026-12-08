@@ -1,0 +1,10 @@
+{
+  "name": "agentes-llm",
+  "description": "Agentes con LLM en código propio: LangGraph con Claude como modelo.",
+  "author": {
+    "name": "Asuskf"
+  },
+  "repository": "https://github.com/Asuskf/claude-skills",
+  "license": "MIT",
+  "homepage": "https://github.com/Asuskf/claude-skills"
+}
