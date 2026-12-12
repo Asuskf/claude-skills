@@ -21,3 +21,11 @@ Una entrada por revisión con cambios: fecha · versión vista → nueva · qué
   "cloud scheduled task", `/ship`/`/steward`/PR Steward, `isSynthetic`, `harness-audit`. Obsoletas: Slack → Claude
   Tag. Juez: aprobado con correcciones (1 alta: "no mergea" era guía, no garantía; 4 medias), todas aplicadas.
   Descartado: autoUpdate por defecto de marketplaces gestionados (anunciado, sin confirmar). Fuentes en `fuentes.md`.
+- 2026-12-12 · v2.1.335 → v2.1.346 · Colmena de 4 lectores (changelog; sandbox en 4 páginas; VS Code y eval-builder;
+  posts de Claude Tag y WAG) + dos jueces Opus, esfuerzo alto. §4: frontmatter de más de 64 KB, `background: false`.
+  §5: `/eval-builder` para medir el revisor. §6: hooks en auto mode, hook HTTP y `allowedDomains`, WebFetch con
+  sandbox, terminal de VS Code, sandbox reescrito (no es frontera, modo estricto y sus huecos, `strictAllowlist`,
+  credenciales que siguen legibles, bwrap/socat, prueba), managed (valor inválido, claves nuevas). §7: `/plan`.
+  §8: `lockedEffortLevel`, auto mode, `mv` en accept edits. §9: códigos de salida de `-p`, cambio de cuenta, Remote
+  Control (`disableRemoteControl` lo mantiene apagado: el juez corrigió una fila que pedía quitarlo), Claude Tag y
+  WAG. Obsoletas: `/release-notes`, `claude login`. Fuentes: changelog, sandbox-*, vs-code-guide, eval-builder.

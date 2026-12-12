@@ -15,7 +15,7 @@ Buenas practicas de Claude Code, harness engineering y subagentes.
 
 | Skill | Qué hace | Fuentes | Última lectura |
 |---|---|---|---|
-| [`trabajo-con-agentes:buenas-practicas-claude-code`](skills/buenas-practicas-claude-code/README.md) | > | 43 | 2026-12-02 |
+| [`trabajo-con-agentes:buenas-practicas-claude-code`](skills/buenas-practicas-claude-code/README.md) | > | 49 | 2026-12-12 |
 | [`trabajo-con-agentes:crear-subagentes`](skills/crear-subagentes/README.md) | Diseña, escribe, revisa y prueba subagentes de Claude Code (.claude/agents/*.md) y decide si conviene un subagente, una skill, un fork, un agent team, un Workflow o el Agent SDK. | 0 | 2026-12-02 |
 | [`trabajo-con-agentes:harness-prompting`](skills/harness-prompting/README.md) | > | 5 | 2026-12-02 |
 

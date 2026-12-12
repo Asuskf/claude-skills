@@ -51,3 +51,9 @@ En `practicas.md` cada página se nombra entre corchetes; su URL es `https://cod
 | https://code.claude.com/docs/en/sandboxing.md | sandboxing | `failIfUnavailable`; sin sandbox en Windows nativo (§6) | 2026-12-02 |
 | https://code.claude.com/docs/en/slack.md | slack (retirada) | Claude Code in Slack retirado → Claude Tag (Obsoletas) | 2026-12-02 |
 | https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents | Enterprise guide to securing coding agents | `allow` amplios, hooks vs deny, managed settings, dependencias, auto mode y lo irreversible (§6, §8) | 2026-12-02 |
+| https://code.claude.com/docs/en/changelog.md | changelog v2.1.336–v2.1.346 | Auto mode y hooks, sandbox (credenciales, bwrap, solo lectura), skills de más de 64 KB, `lockedEffortLevel`, `mv` en accept edits, códigos de salida de `-p`, renombres (§4, §6–§9, Obsoletas) | 2026-12-12 |
+| https://code.claude.com/docs/en/sandbox-setup.md | sandbox-setup (+ sandbox-reference, -admin-config, -troubleshooting) | Modo estricto por archivo, `strictAllowlist`, credenciales, prueba del sandbox, política gestionada, fallas que lo dejan sin aislar (§6) | 2026-12-12 |
+| https://code.claude.com/docs/en/vs-code-guide.md | vs-code-guide (+ vs-code-settings) | Terminal integrado legible por Claude y cómo cerrarlo (§6) | 2026-12-12 |
+| https://code.claude.com/docs/en/eval-builder.md | eval-builder | Medir recall y ruido de `/code-review` (§5) | 2026-12-12 |
+| https://claude.com/resources/articles/claude-tag-generally-available-in-slack | Claude Tag GA | Defaults y límites de Claude Tag (§9) | 2026-12-12 |
+| https://claude.com/resources/articles/workload-authorization-grant | Workload Authorization Grant | Credencial propia y revocable por agente (§9) | 2026-12-12 |

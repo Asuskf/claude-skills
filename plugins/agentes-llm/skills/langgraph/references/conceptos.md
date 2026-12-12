@@ -16,8 +16,11 @@ arquitectura. No requiere LangChain, aunque los ejemplos lo usan para modelos y 
 - LangChain 1.x `create_agent` corre **sobre** LangGraph. `create_react_agent` de LangGraph está **deprecado** en
   favor de `create_agent` (`migrate/langgraph-v1`).
 - v1 fue una versión de estabilidad: los primitivos (estado, nodos, aristas) y el modelo de ejecución no cambiaron.
-- Python: LangGraph pide 3.10 o más; `langchain` 1.5 y `langchain-core` 1.8 piden 3.11 (`migrate/langgraph-v1`,
-  commit 1803a02b02, 2026-12-02).
+- Python: desde langgraph 1.3.0 y checkpoint-sqlite 3.2.0 el mínimo es **3.11** (se quitó 3.10; `Requires-Python`
+  de langgraph 1.3.3 ✔; releases del 2026-12-08 y 2026-12-10). La guía `migrate/langgraph-v1` aún dice 3.10: manda
+  `Requires-Python`. La migración a v1 pide `langchain-core>=1.0` y `langchain` para
+  `create_agent`; `create_supervisor` de `langgraph-supervisor` se migra aparte (`migrate/langgraph-v1`, commit
+  cff6e3d5cd, 2026-12-10).
 
 ## 2. Graph API
 
@@ -181,9 +184,15 @@ Un subgrafo es un grafo compilado usado como nodo.
 - **Vía principal**: `stream(..., stream_mode=[...], version="v2")` (LangGraph ≥ 1.1): cada parte es
   `{"type", "ns", "data"}` ✔. v1 sigue siendo el formato por defecto. Modos: `values`, `updates`, `messages` (tokens del
   LLM y metadata), `custom` (`get_stream_writer()`), `checkpoints`, `tasks`, `tools` (en el tipo público `StreamMode` desde 1.2.25; la tabla de la doc aún no lo lista), `debug`.
-- `stream_events(input, version="v3")` (LangGraph 1.2): proyecciones tipadas `stream.messages`, `.values`, `.output`,
-  `.subgraphs`, `.interrupts`. Desde el 2026-11-23 la doc **ya no lo recomienda** para apps nuevas (commit e8236f8db8),
-  y la 1.2.25 sigue emitiendo `LangChainBetaWarning: ... is experimental` ✔.
+- `stream_events` / `astream_events` con `version="v3"`: **deprecados** desde langgraph 1.3.3; una versión futura los
+  quita y el código emite "`stream_events(version="v3")` is deprecated. Use `stream()`" ✔. Migrar a `stream()` o
+  `invoke(version="v2")` según `migrate/event-streaming` (commit e2624ee397, 2026-12-11). Los ejemplos de la doc
+  (subgrafos, memoria, interrupts, HITL) ya usan `stream(..., version="v2")`: subgrafos con `subgraphs=True` y
+  `chunk["ns"]` como tupla (en Deep Agents, el segmento `tools:<id>` es el id de la tarea; el del tool call va en
+  `lc_subagent_tool_call_id`). Interrupts: con `invoke(..., version="v2")`, `result.interrupts`; en
+  `stream(version="v2")`, `chunk["interrupts"]` en chunks `values` o `chunk["data"]["__interrupt__"]` en chunks
+  `updates` (commit 302819b0d9). Canales propios: `get_stream_writer()` con `stream_mode="custom"` y `part["data"]`
+  (commit e2624ee397).
 
 ## 9. Despliegue
 
@@ -207,7 +216,7 @@ Compilar el grafo con `InMemorySaver` y probar nodos sueltos o el grafo con mode
 falsos `GenericFakeChatModel` y `FakeMessagesListChatModel` no implementan `bind_tools`, por eso `calculadora.py`
 define `ModeloFalso` ✔.
 
-## 11. Claude como modelo (langchain-anthropic 1.9.0)
+## 11. Claude como modelo (langchain-anthropic 1.9.1)
 
 - `ChatAnthropic(model="claude-opus-5-5", max_tokens=16000, timeout=120, max_retries=2)` o
   `init_chat_model("anthropic:claude-opus-5-5")`. La librería lee la key de `ANTHROPIC_API_KEY`; en el código, nunca
@@ -235,5 +244,11 @@ define `ModeloFalso` ✔.
   nodo, no reintentarlo a ciegas. Un `invoke` normal devuelve un `AIMessage` con `stop_reason="refusal"`; en agentes,
   `ModelRefusalMiddleware`.
   1.9.0 agrega `stream_chunk_timeout`.
+- Desde 1.9.1, contra la API de Anthropic (o el gateway de LangSmith) un stream que termina sin `stop_reason` lanza
+  `IncompleteStreamError` de `langchain_core.exceptions`, en vez de devolver una respuesta cortada como completa ✔
+  (código de `chat_models.py`). No se exige con `base_url` propio, `client`/`async_client` propio o una subclase con
+  cliente propio (un `http_client` propio sí la mantiene), salvo `require_finish_signal=True`. Es reintentable
+  (`is_retryable = True`): la `RetryPolicy` por defecto la reintenta ✔ y en `create_agent` lo hace
+  `ModelRetryMiddleware` (release langchain-anthropic==1.9.1, 2026-12-11).
 - **POR VERIFICAR**: ninguna llamada real a Claude se ejecutó (sin `ANTHROPIC_API_KEY`). Se verificó el payload que se
   enviaría y el código de `langchain-anthropic` en `master`, no la respuesta.

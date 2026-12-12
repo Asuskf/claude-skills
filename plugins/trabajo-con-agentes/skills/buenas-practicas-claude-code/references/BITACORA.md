@@ -25,4 +25,4 @@ Listó check_updates.py: ...
 
 ## Sin revisión en curso
 
-Última revisión cerrada: 2026-12-02, v2.1.335 (ver `REFINAMIENTOS.md`).
+Última revisión cerrada: 2026-12-12, v2.1.346, colmena de 4 lectores y dos jueces Opus (ver `REFINAMIENTOS.md`).

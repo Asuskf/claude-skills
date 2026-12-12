@@ -52,3 +52,12 @@ Base: `https://docs.langchain.com/oss/python/`.
 | https://platform.claude.com/docs/en/models/opus-5-5/migration-guide | Opus 5.5 migration guide | Sampling, `tool_choice` forzado, thinking, prefill | 2026-12-08 |
 | https://platform.claude.com/docs/en/models/fable-5-2/overview | Fable 5.2 overview | Sampling y `tool_choice` forzado dan 400 | 2026-12-08 |
 | https://platform.claude.com/docs/en/build-with-claude/structured-outputs | Structured outputs | `output_config.format` | 2026-12-08 |
+| https://github.com/langchain-ai/docs/commit/302819b0d9e75ed98b63b405219b5dfdc0c594ed | docs #8686 | Ejemplos de streaming, subgrafos, memoria, interrupts y HITL pasan a `stream(..., version="v2")` | 2026-12-12 |
+| https://github.com/langchain-ai/docs/commit/e2624ee39727efb69a70029b73c2801f8b56b52a | docs #8684 | `stream_events` v3 deprecado; página `migrate/event-streaming` | 2026-12-12 |
+| https://github.com/langchain-ai/docs/commit/2e68bee72d8621294cc2faf2753e6786adb92104 | docs #8685 | Canales propios con `get_stream_writer()` | 2026-12-12 |
+| https://github.com/langchain-ai/docs/commit/cff6e3d5cdf4e4aa05610f9b348d14f3db631ec7 | docs #8631 | Requisitos de la migración a v1 | 2026-12-12 |
+| https://github.com/langchain-ai/docs/commit/83b71f0579ae1e07fca3c471f3a22053b260af47 | docs, middleware built-in | `ToolSearchMiddleware` | 2026-12-12 |
+| https://github.com/langchain-ai/docs/commit/4cf60d7b0d3e739443d513f4bb5e6a0f178b9734 | docs, middleware built-in | `ModelFallbackMiddleware(fallback_on=...)` | 2026-12-12 |
+| https://github.com/langchain-ai/docs/commit/21659d735f0501fd8282bcffa693be684e52f939 | docs, deepagents overview | Caché de prompts solo con `ChatAnthropic` | 2026-12-12 |
+| https://github.com/langchain-ai/langgraph/releases | langgraph 1.3.0–1.3.3, checkpointsqlite 3.2.0 | Python 3.11, deprecación de v3, serialización | 2026-12-12 |
+| https://github.com/langchain-ai/langchain/releases | langchain 1.6.0, langchain-anthropic 1.9.1 | Tool search, `fallback_on`, señal de fin obligatoria | 2026-12-12 |

@@ -1,5 +1,5 @@
 {
- "version": "2.1.335",
+ "version": "2.1.346",
  "whats_new": [],
  "paginas": [
   "https://code.claude.com/docs/en/accessibility.md",
@@ -104,6 +104,7 @@
   "https://code.claude.com/docs/en/devcontainer.md",
   "https://code.claude.com/docs/en/env-vars.md",
   "https://code.claude.com/docs/en/errors.md",
+  "https://code.claude.com/docs/en/eval-builder.md",
   "https://code.claude.com/docs/en/fast-mode.md",
   "https://code.claude.com/docs/en/feature-availability.md",
   "https://code.claude.com/docs/en/features-overview.md",
@@ -186,7 +187,11 @@
   "https://code.claude.com/docs/en/quickstart.md",
   "https://code.claude.com/docs/en/remote-control.md",
   "https://code.claude.com/docs/en/routines.md",
+  "https://code.claude.com/docs/en/sandbox-admin-config.md",
   "https://code.claude.com/docs/en/sandbox-environments.md",
+  "https://code.claude.com/docs/en/sandbox-reference.md",
+  "https://code.claude.com/docs/en/sandbox-setup.md",
+  "https://code.claude.com/docs/en/sandbox-troubleshooting.md",
   "https://code.claude.com/docs/en/sandboxing.md",
   "https://code.claude.com/docs/en/scheduled-tasks.md",
   "https://code.claude.com/docs/en/security-guidance.md",
@@ -217,6 +222,9 @@
   "https://code.claude.com/docs/en/troubleshooting.md",
   "https://code.claude.com/docs/en/ultrareview.md",
   "https://code.claude.com/docs/en/voice-dictation.md",
+  "https://code.claude.com/docs/en/vs-code-guide.md",
+  "https://code.claude.com/docs/en/vs-code-settings.md",
+  "https://code.claude.com/docs/en/vs-code-troubleshooting.md",
   "https://code.claude.com/docs/en/vs-code.md",
   "https://code.claude.com/docs/en/web-quickstart.md",
   "https://code.claude.com/docs/en/workflows.md",
@@ -224,15 +232,14 @@
   "https://code.claude.com/docs/en/zero-data-retention.md"
  ],
  "claude.com/blog": [
-  "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock",
-  "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud",
-  "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
-  "https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents",
-  "https://claude.com/resources/articles/install-as-app",
-  "https://claude.com/resources/articles/kpmg-todd-lohr-on-ai-when-your-data-is-also-your-clients-data",
-  "https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws",
-  "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
-  "https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards"
+  "https://claude.com/resources/articles/async-tools",
+  "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+  "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+  "https://claude.com/resources/articles/explore-artifacts",
+  "https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition",
+  "https://claude.com/resources/articles/intuit-quickbooks-in-claude",
+  "https://claude.com/resources/articles/microsoft-purview-sensitivity-labels",
+  "https://claude.com/resources/articles/workload-authorization-grant"
  ],
  "anthropic engineering": [
   "https://www.anthropic.com/research/a-postmortem-of-three-recent-issues",
@@ -259,5 +266,5 @@
   "https://www.anthropic.com/research/redesigning-source-control",
   "https://www.anthropic.com/research/writing-tools-for-agents"
  ],
- "ultima_revision": "2026-12-02"
+ "ultima_revision": "2026-12-12"
 }
