@@ -6,6 +6,10 @@ commit en `main` se publica. Aquí se anotan los cambios que alguien que usa las
 ## [Sin publicar]
 
 ### Agregado
+- `agentes-llm:guardrails`: guardrails para agentes LLM en código propio. Cubre capas de control, deterministas o
+  basados en modelo, el middleware de LangChain (PII, aprobación humana, límites, middleware propio) y Guardrails AI
+  (`on_fail`, telemetría y la versión maliciosa 0.10.1). También explica por qué un GUARDRAILS.md es instrucción y
+  no imposición.
 - `agentes-llm:graph-engineering`: método para diseñar los grafos con que trabajan los agentes, sin atarse a un
   framework. Cubre cuándo un grafo y cuándo un loop, nodos, aristas y topologías, estado con dueño o reducer, topes,
   puertas humanas, observabilidad y grafo de conocimiento como memoria. Escrita con colmena de 5 lectores y jueces
