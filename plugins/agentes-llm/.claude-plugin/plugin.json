@@ -1,6 +1,6 @@
 {
   "name": "agentes-llm",
-  "description": "Agentes con LLM en código propio: LangGraph con Claude como modelo y el método de graph engineering (grafos de tareas y de conocimiento).",
+  "description": "Agentes con LLM en código propio: LangGraph con Claude como modelo, el método de graph engineering y guardrails.",
   "author": {
     "name": "Asuskf"
   },
