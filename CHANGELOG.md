@@ -6,6 +6,10 @@ commit en `main` se publica. Aquí se anotan los cambios que alguien que usa las
 ## [Sin publicar]
 
 ### Agregado
+- `agentes-llm:graph-engineering`: método para diseñar los grafos con que trabajan los agentes, sin atarse a un
+  framework. Cubre cuándo un grafo y cuándo un loop, nodos, aristas y topologías, estado con dueño o reducer, topes,
+  puertas humanas, observabilidad y grafo de conocimiento como memoria. Escrita con colmena de 5 lectores y jueces
+  Opus, a partir de docs de LangChain, posts de Anthropic y fuentes secundarias marcadas como tales.
 - Plugin `agentes-llm` con la skill `agentes-llm:langgraph`, que antes era skill de proyecto: grafos, estado y
   reducers, checkpointer, `interrupt`, timeouts por nodo, streaming v2, LangSmith Agent Server, trampas con Claude y
   cuándo elegir LangGraph frente a otros harnesses. Revisada contra langgraph 1.2.25 y langchain 1.5.2 con colmena de
@@ -23,6 +27,11 @@ commit en `main` se publica. Aquí se anotan los cambios que alguien que usa las
 ### Cambiado
 - `power-bi`: el lenguaje DAX pasa a `dax` y Power Query en general a `power-query`; `power-bi` conserva el modelo,
   calculation groups, DAX query view y su guía de Power Query para Power BI.
+- `trabajo-con-agentes:buenas-practicas-claude-code`: al día con Claude Code v2.1.346 (sandbox: qué no aísla y
+  cómo probarlo; credenciales; terminal de VS Code; `/eval-builder`; hooks en auto mode; códigos de salida de `-p`;
+  Claude Tag). Corrige: `disableRemoteControl` no es obsoleta, mantiene Remote Control apagado.
+- `agentes-llm:langgraph`: al día con langgraph 1.3.3 y langchain 1.6.0 (Python ≥3.11, `stream_events` v3
+  deprecado, `IncompleteStreamError`, middleware nuevo); ejemplos verificados de nuevo sin red.
 - `crear-subagentes` y `CONTRIBUTING.md`: el juez que valida una skill o un agente es Opus con esfuerzo alto, y un
   segundo juez Opus revisa lo corregido si hubo un hallazgo alto.
 - `buenas-practicas-claude-code`: refinada con Claude Code v2.1.331–v2.1.335. Se agregaron Claude Approvals, `/ship`,
