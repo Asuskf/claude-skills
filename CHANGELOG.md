@@ -6,6 +6,9 @@ commit en `main` se publica. Aquí se anotan los cambios que alguien que usa las
 ## [Sin publicar]
 
 ### Agregado
+- `agentes-llm:langsmith`: especialista en LangSmith. Cubre tracing y regiones, privacidad (ocultar y anonimizar),
+  sampling, serverless y flush, OpenTelemetry, Studio, evaluación offline y online, dashboards y reglas, claves,
+  retención, precios y Prompt Hub.
 - `agentes-llm:guardrails`: guardrails para agentes LLM en código propio. Cubre capas de control, deterministas o
   basados en modelo, el middleware de LangChain (PII, aprobación humana, límites, middleware propio) y Guardrails AI
   (`on_fail`, telemetría y la versión maliciosa 0.10.1). También explica por qué un GUARDRAILS.md es instrucción y
