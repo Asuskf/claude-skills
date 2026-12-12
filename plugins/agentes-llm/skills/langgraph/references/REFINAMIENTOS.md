@@ -36,3 +36,11 @@ Una entrada por revisión con cambios: fecha · qué cambió en la fuente (archi
   - `SKILL.md`: cinco casillas nuevas en la checklist de revisión, a pedido del usuario.
   - `fuentes.md`: `fault-tolerance`, `graph-api-nodes`, `graph-api-state`, `interrupts` y tres archivos de código.
   - Sin juez Opus: lo comprobado se ejecutó; `ejemplos/` sin cambios.
+- 2026-12-12 · Colmena de 5 lectores sobre 16 archivos de docs y releases (langgraph 1.3.3, checkpoint-sqlite 3.2.0,
+  langchain 1.6.0, langchain-anthropic 1.9.1) + juez Opus, esfuerzo alto (0 altos, 4 medios, 7 bajos, aplicados).
+  - `conceptos.md`: Python ≥3.11 desde langgraph 1.3.0; `stream_events` v3 deprecado → `stream()`/`invoke(version="v2")`
+    con dónde leer interrupts según el modo; `IncompleteStreamError` de langchain-anthropic 1.9.1 (reintentable, la
+    `RetryPolicy` por defecto la reintenta ✔).
+  - `cuando-langgraph.md`: `ToolSearchMiddleware(loading="native")`, `ModelFallbackMiddleware(fallback_on=...)`, límite
+    de `PIIMiddleware` con `stream()`, caché de Deep Agents (ChatAnthropic y Bedrock).
+  - `ejemplos/`: corren sin cambios; un checkpoint de sqlite 3.1.3 se reanuda con 3.2.0; `requirements.txt` al día.

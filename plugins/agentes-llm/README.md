@@ -2,7 +2,7 @@
 
 # Plugin `agentes-llm`
 
-LangGraph con Claude: grafos de agentes, checkpointer, interrupt y cuándo usarlo.
+LangGraph con Claude y método de graph engineering: grafos de agentes y de conocimiento, checkpointer, interrupt y cuándo usarlos.
 
 ## Instalación
 
@@ -15,6 +15,7 @@ LangGraph con Claude: grafos de agentes, checkpointer, interrupt y cuándo usarl
 
 | Skill | Qué hace | Fuentes | Última lectura |
 |---|---|---|---|
-| [`agentes-llm:langgraph`](skills/langgraph/README.md) | Especialista en LangGraph (LangChain) en Python con Claude como modelo. | 44 | 2026-12-08 |
+| [`agentes-llm:graph-engineering`](skills/graph-engineering/README.md) | Método para diseñar los grafos con que trabajan los agentes LLM, sin atarse a un framework. | 0 | 2026-12-12 |
+| [`agentes-llm:langgraph`](skills/langgraph/README.md) | Especialista en LangGraph (LangChain) en Python con Claude como modelo. | 53 | 2026-12-12 |
 
 Volver al [catálogo](../../README.md#catálogo).

@@ -76,6 +76,9 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
   - Después de editar `.claude/` (agentes, skills, comandos, hooks), abrir `/status`: lista los archivos de agente,
     skill, comando u output style rotos, los permisos ignorados y los matchers de hook que nunca coinciden.
     (fuente: https://code.claude.com/docs/en/changelog.md v2.1.327, 2026-11-20)
+  - Un frontmatter de más de 64 KB hace que la skill, el comando o el agente de un proyecto o plugin no cargue
+    (`/status` nombra el archivo). En Desktop, cloud y Remote Control, `background: false` evita que la skill corra
+    en segundo plano. (fuente: changelog v2.1.337 y v2.1.340, 2026-12-12)
 - **Output style**: define cómo responde Claude (rol, tono, longitud). Solo uno activo. [output-styles]
 - **Auto memory**: `MEMORY.md`, del que se cargan las primeras 200 líneas o 25 KB. [memory]
 - **Cuándo agregar cada cosa** [features-overview]:
@@ -111,6 +114,14 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
      Las reglas de revisión del equipo van en `REVIEW.md`, no en el prompt: `/code-review` local sigue el de la raíz en
      la rama por defecto (v2.1.333) y los de las carpetas por encima de cada cambio (v2.1.334). (fuente: changelog
      v2.1.333–v2.1.334, 2026-12-02)
+- **Medir el revisor**: `/eval-builder` corre `/code-review` sobre PRs viejos con bugs conocidos y mide recall (bugs
+  encontrados) y ruido (comentarios en PRs sanos). Usarlo antes de cambiar `REVIEW.md` o tras un bug que se coló:
+  al menos 20 PRs con bug y otros tantos sanos, correrlo dos veces para ver la varianza, con versión, modelo y set
+  fijos. El set queda en `.claude/code-review/eval/` y se puede commitear; `/eval-builder classifier <nombre>`
+  prueba clasificadores de Approvals. Beta; requiere v2.1.346+, suscripción (sin `ANTHROPIC_API_KEY`), telemetría y
+  clone completo, y consume uso; modelo de sesión distinto de Opus 5, Git Bash en Windows nativo, no en
+  organizaciones con HIPAA. (fuente:
+  https://code.claude.com/docs/en/eval-builder.md, 2026-12-12)
 - **Evidencia**: pedir siempre el comando ejecutado y su salida, o la captura. `/verify` construye y ejecuta la app.
 - **Revisión contra la spec**: "use a subagent to review the diff against SPEC.md ... report gaps that affect
   correctness and **skip style**". Sin el "skip style", el revisor sobre-señala.
@@ -127,6 +138,10 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
     usar `onFailure: "block"`. `ConfigChange` puede rechazar que se aflojen los settings en plena sesión y
     `allowManagedHooksOnly` deja correr solo los gestionados. (fuente:
     https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents, 2026-12-02)
+  - En auto mode, una aprobación que da el hook de una skill, comando o agente no cuenta; los de settings y plugins sí (v2.1.345), y las ediciones a
+    scripts de hooks `PreToolUse` y `PermissionRequest` pasan por el clasificador (v2.1.346). Con el sandbox activo y
+    detrás de un proxy corporativo, un hook HTTP necesita su host en `sandbox.network.allowedDomains` (v2.1.339); esa entrada también deja que
+    cualquier comando aislado envíe datos a ese host: host exacto, sin comodines. (fuente: changelog v2.1.339–v2.1.346, 2026-12-12)
 - **Permisos** en `settings.json`:
   `{"permissions":{"allow":["Bash(pnpm tsc --noEmit)"],"ask":["Bash(git push *)"],"deny":["Read(./.env)","Read(./secrets/**)"]}}`.
   - `deny` aplica en **todos** los modos, incluido bypass.
@@ -140,14 +155,41 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
     changelog v2.1.332, 2026-12-02)
 - **Límites de las reglas**:
   - `Read(./.env)` atrapa `cat .env`, pero no un script que abra el archivo.
-  - Un deny de `WebFetch(domain:)` no frena `curl` sin sandbox.
+  - Un deny de `WebFetch(domain:)` no frena `curl` sin sandbox; con el sandbox activo, sí se aplica a los comandos
+    aislados (no a los excluidos, a los reintentos fuera del sandbox, a los tecleados tras `!` ni cuando el sandbox no
+    arranca). Un `allow` de `WebFetch(domain:)` también abre ese host a los comandos aislados. (fuente: https://code.claude.com/docs/en/sandbox-reference.md, 2026-12-12)
+  - En el panel de chat de VS Code, Claude puede leer el terminal integrado (comandos y salida) y la lista de pestañas
+    (rutas). Los hooks de `Read` y el sandbox no filtran el texto del terminal; un `deny` de `Read` solo hace que
+    pregunte en Auto, Plan o Bypass. Para cerrarlo: `deny` (o `ask`) sobre
+    `mcp__claude-vscode__getTerminalCommands` y `mcp__claude-vscode__getOpenEditors`, y apagar Attach Selection y
+    Attach Open File, que llegan por otra vía. (fuente: https://code.claude.com/docs/en/vs-code-guide.md, 2026-12-12)
   - Para seguridad, usar **reglas y sandbox** juntos.
 - **Sandbox** (`/sandbox`):
   - Aísla la red y el sistema de archivos de Bash a nivel de sistema operativo (macOS, Linux, WSL2).
-  - El modo estricto (pestaña Overrides) quita el reintento fuera del sandbox. Va con `sandbox.failIfUnavailable: true`:
-    sin él, un sandbox que no arranca deja Bash sin aislar. En Windows nativo no hay sandbox (y con esa clave Claude
-    Code no arranca): usar WSL2. (fuente:
-    https://code.claude.com/docs/en/sandboxing.md, 2026-12-02)
+  - Aísla Bash, PowerShell y Monitor, pero la doc aclara que no es una frontera de seguridad: para acotar a Claude
+    Code en sí, usar un contenedor o una VM. (fuente: https://code.claude.com/docs/en/sandboxing.md, 2026-12-12)
+  - Modo estricto: pestaña Overrides o `sandbox.allowUnsandboxedCommands: false` (no cubre `excludedCommands` ni los comandos tecleados tras `!`). Va con
+    `sandbox.enabled` y `sandbox.failIfUnavailable: true`: sin él, si faltan dependencias (`bubblewrap`, `socat` en
+    Linux/WSL2) o el sandbox falla a mitad de sesión, Bash sigue sin aislar. En Windows nativo no hay sandbox (con las
+    dos claves Claude Code no arranca): usar WSL2. (fuente: https://code.claude.com/docs/en/sandboxing.md,
+    https://code.claude.com/docs/en/sandbox-troubleshooting.md, https://code.claude.com/docs/en/sandbox-admin-config.md, 2026-12-12)
+  - Red: `sandbox.network.strictAllowlist: true` rechaza los hosts fuera de la lista sin preguntar.
+    (fuente: https://code.claude.com/docs/en/sandbox-setup.md, 2026-12-12)
+  - Desde v2.1.341 el sandbox oculta a los comandos aislados los logins de SSH, nube, Okta, Vault, Terraform, GnuPG y
+    el token de Claude Code. No aplica en algunas sesiones de Claude Desktop, con
+    `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` en Linux/WSL2 ni a rutas con escritura (`allowWrite`, `--add-dir`). Siguen legibles las
+    credenciales de npm, GitHub CLI, Git por HTTPS, Docker y Kubernetes, las variables de entorno, el Keychain y
+    `~/.claude.json`; y la herramienta Read las lee si ninguna regla `deny` de `Read` lo impide. Denegar archivos y variables en `sandbox.credentials` (`files`
+    y `envVars` con `mode: "deny"`) y sumar un `deny` de `Read`. Para limitar
+    lecturas fuera del proyecto, `permissions.blockReadsOutsideWorkingDirectories: true`. (fuente:
+    https://code.claude.com/docs/en/sandbox-reference.md, changelog v2.1.341, 2026-12-12)
+  - Desde v2.1.345 auto mode revisa los comandos aislados: `sandbox.autoAllowBashIfSandboxed` ya no los aprueba
+    solo. Desde v2.1.346, en Linux usa el `bwrap` y `socat` del sistema (otras rutas solo con
+    `sandbox.bwrapPath`/`socatPath` gestionados), y en macOS y Linux deja Claude Code de solo lectura (el `npm ci`
+    que lo reinstala, correrlo uno mismo fuera de Claude Code, no excluirlo). (fuente: changelog v2.1.345–v2.1.346, 2026-12-12)
+  - Probarlo en modo manual: `touch ~/sandbox-probe` y `curl --noproxy '*' https://example.com` tienen que fallar;
+    si Claude pide repetirlos sin sandbox, responder que no.
+    (fuente: https://code.claude.com/docs/en/sandbox-setup.md, 2026-12-12)
   - `bypassPermissions` y `--dangerously-skip-permissions` solo dentro de un contenedor, VM o `srt`, nunca como root.
     [sandbox-environments]
 - **Dónde vive cada regla**:
@@ -159,6 +201,11 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
     confirmar con `/status`. En Windows, una política `HKLM` prevalece sobre `managed-settings.json` y un valor roto
     puede impedir el arranque: revisarlos antes de actualizar (v2.1.331). (fuente: post
     enterprise-guide-to-securing-coding-agents y changelog v2.1.331, 2026-12-02)
+  - Un valor inválido en `sandbox` gestionado ya no se ignora (cambio que rompe desde v2.1.283, documentado en
+    v2.1.345): puede restringir comandos o impedir el arranque; `claude doctor` lista la mayoría. Claves gestionadas
+    nuevas: `sandbox.allowManagedExcludedCommandsOnly` y `permissions.webFetchAllowRulesSkipAsk` (afloja: salta el
+    `ask` para los sitios con `allow`). Política
+    de ejemplo y verificación con `/status` ("Setting sources") en `sandbox-admin-config`. (fuente: changelog v2.1.345, 2026-12-12)
 - `permissions.denyInsteadOfPrompting`: si una llamada iba a quedar esperando un prompt de permiso, se deniega y el
   turno sigue. Sirve en terminal, subagentes y teammates para corridas sin supervisión. (fuente:
   https://code.claude.com/docs/en/changelog.md v2.1.319, 2026-11-06)
@@ -198,7 +245,8 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
   - `/branch` o `--fork-session` para bifurcar.
   - `/diff` para revisar antes del commit.
 - **Plan mode** (`Shift+Tab`, `/plan`): explora y propone sin editar. `Ctrl+G` edita el plan. Aprobar el plan y
-  ejecutar en auto o accept edits.
+  ejecutar en auto o accept edits. Desde v2.1.345 Claude propone plan solo cuando el enfoque no está claro: para
+  forzarlo, `/plan`. (fuente: changelog v2.1.345 y https://code.claude.com/docs/en/vs-code-guide.md, 2026-12-12)
 - **Compartir una sesión** (cloud o Remote Control): quien tiene el link ve prompts, archivos leídos, salidas de
   comandos y credenciales que hayan aparecido; en Remote Control, también páginas abiertas con Claude in Chrome.
   Releerla con las tool calls expandidas antes de compartir. El link sobrevive a archivar la sesión: se corta
@@ -218,6 +266,7 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
   - high/xhigh: bugs en código ajeno, tests intermitentes, cambios de esquema.
   - low: iterar rápido.
   - max: solo para problemas difíciles sin supervisión (en tareas comunes sobre-piensa).
+  - En la organización, `lockedEffortLevel` (managed) fija el effort. (fuente: changelog v2.1.340, 2026-12-12)
 - **Modelo**:
   - Sonnet en tareas rutinarias.
   - Haiku en subagentes simples (`model: haiku`).
@@ -226,6 +275,9 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
   - Bloquea `curl|bash`, deploys y migraciones a producción, force push sobre trabajo ajeno, envío de datos sensibles
     afuera y acciones inducidas por contenido leído.
   - Se pausa tras 3 bloqueos seguidos o 20 en total.
+  - Revisa más comandos Bash y PowerShell (v2.1.336) y, cuando su chequeo de seguridad no puede correr,
+    pregunta en más casos en vez de rechazar (v2.1.339).
+    (fuente: changelog v2.1.336 y v2.1.339, 2026-12-12)
   - Se ajusta con `autoMode.environment`/`allow`/`soft_deny`, **siempre con `"$defaults"`** y solo en
     `~/.claude/settings.json` (el clasificador ignora la configuración de proyecto). `/auto-mode-setup` redacta el
     environment.
@@ -233,6 +285,9 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
     importa va en `deny`.
   - No elimina el riesgo: exigir aprobación humana para lo irreversible (migraciones en producción, IAM, rotación de
     credenciales, infraestructura). (fuente: post enterprise-guide-to-securing-coding-agents, 2026-12-02)
+- **Accept edits** pregunta antes de cada `mv` (v2.1.340): en headless, segundo plano y tareas programadas hace
+  falta una regla `allow` (acotada a rutas, p. ej. `Bash(mv ./build/*)`) si el lote mueve archivos. Con sandbox, esa regla también
+  aprueba el reintento de `mv` fuera de él: en lotes sin supervisión, `sandbox.allowUnsandboxedCommands: false`. (fuente: changelog v2.1.340, 2026-12-12)
 - **Modo manual con muchos prompts**: `/fewer-permission-prompts` crea un allowlist de solo lectura.
 - **Costo**:
   - `/usage` desglosa por skill, subagente, plugin y MCP.
@@ -274,6 +329,11 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
     rechazaron acciones por no haber chequeo de seguridad disponible. Detrás de un LLM gateway, o con telemetría o
     feature flags apagados, auto mode pregunta o deniega lo que el servidor no puede revisar
     (`CLAUDE_CODE_AUTO_MODE_SERVER`). (fuente: changelog v2.1.319, 2026-11-06)
+    `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` quita ese código de salida: no usarlo en CI, porque esconde acciones
+    que nadie revisó (v2.1.337). Aparte, desde v2.1.346 con salida de texto o JSON sale con 1 si falla el prompt de
+    una skill o comando (p. ej. un `` !`cmd` ``). `claude -p` se detiene antes de seguir la sesión de otra cuenta o API key
+    (en despliegue); preferir `--allow-account-switch` por ejecución: `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` también
+    apaga el aviso interactivo (v2.1.341). (fuente: changelog v2.1.337–v2.1.346, 2026-12-12)
 - **Disparadores**:
   - `/loop 15m <prompt>`: dentro de la sesión. No dejarlo corriendo en una conversación larga. Desde v2.1.319 el
     `/loop` autorregulado termina cuando un turno acaba sin reprogramarse (antes dejaba una alarma de respaldo;
@@ -283,6 +343,9 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
     funcionando, v2.1.332), con disparadores de GitHub o de API; requiere login de claude.ai. Proteger `main` con una
     branch rule y vigilar las primeras corridas.
   - Tareas programadas de Desktop.
+  - Remote Control: desde v2.1.339 pregunta antes de activarse. `disableRemoteControl: true` lo mantiene apagado;
+    quitarlo solo si se quiere recuperar. Un admin puede forzarlo encendido, sin pregunta, con
+    `remoteControlAtStartup` gestionado. (fuente: changelog v2.1.339, 2026-12-12)
   - Channels: eventos empujados a la sesión.
 - **Paralelismo**:
   - Worktrees (`claude -w nombre`, `.worktreeinclude` solo para archivos pequeños).
@@ -292,6 +355,13 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
   - `/batch`: divide en 5 a 30 unidades, cada una con su worktree y su PR.
   - Cross-session messaging.
   - Una segunda sesión es el revisor independiente más barato.
+- **Claude Tag** (Slack, Team/Enterprise; sin ZDR, CMEK ni HIPAA): por defecto cualquiera del workspace lo etiqueta y
+  se une a hilos sin mención. Limitarlo a quien corresponda y activar "Only when @-mentioned". Arranca sin acceso
+  propio a sistemas externos: dar conectores por canal; la primera credencial que se guarda para un servicio vale en
+  todo Slack, y por defecto busca en canales públicos donde no está (un Owner puede limitarlo). Workload Authorization Grant (beta, en Claude Tag) da a cada
+  agente una credencial propia, corta y revocable. (fuente:
+  https://claude.com/resources/articles/claude-tag-generally-available-in-slack y
+  https://claude.com/resources/articles/workload-authorization-grant, 2026-12-12)
 - **CI**: GitHub Actions (`/install-github-app`, `@claude`) o GitLab, con OIDC, permisos mínimos y `--max-turns`.
   Code Review gestionado con `REVIEW.md`. [github-actions, code-review]
 - **PRs en GitHub** [ship-command, ship-command-troubleshooting, pr-steward*, claude-ship; 2026-12-02]:
@@ -340,3 +410,4 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
 | "think hard", "be thorough" | el control es effort; `ultrathink` vale para un turno |
 | "keep going", "don't be lazy" | causan sobre-trabajo; usar una comprobación, `/goal` o un hook `Stop`; "continue" si se corta |
 | Describir arquitectura o layout en CLAUDE.md | Claude lee el repo |
+| `/release-notes`, `claude login` / `claude logout` | `/release-notes` es alias de `/changelog`; `claude login` / `logout` ya no inician sesión y remiten a `claude auth login` / `logout` (changelog v2.1.345, 2026-12-12) |

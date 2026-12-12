@@ -59,14 +59,23 @@ Ambos son MIT (Claude Code en sí es propietario).
 | Límite de presupuesto | `--max-turns`, presupuesto de la sesión | `ModelCallLimitMiddleware`, `ToolCallLimitMiddleware` | `recursion_limit`, contador en el estado | acepta `middleware=` |
 | Contexto largo | compactación automática | `SummarizationMiddleware`, `ContextEditingMiddleware` | lo diseñas tú (reducer o nodo de resumen) | resumen y expulsión de resultados grandes |
 
-Middleware de `langchain.agents.middleware` (`langchain/middleware/built-in`, langchain 1.5.2): reintento de tools y de
+Middleware de `langchain.agents.middleware` (`langchain/middleware/built-in`, langchain 1.6.0): reintento de tools y de
 modelo, fallback, límites de llamadas, resumen, HITL, PII, to-do list, selector de tools, `ContextEditingMiddleware`,
 `ToolErrorMiddleware`, `ModelRefusalMiddleware`, `LLMToolEmulator`, `ShellToolMiddleware`,
-`ProviderToolSearchMiddleware`, `FilesystemFileSearchMiddleware`; en beta desde 1.5.0,
+`ProviderToolSearchMiddleware` (desde 1.6.0 la doc sugiere pasar a `ToolSearchMiddleware(loading="native")`, beta;
+sin fallback a búsqueda local),
+`FilesystemFileSearchMiddleware`; desde 1.6.0, `ModelFallbackMiddleware(fallback_on=...)` solo cambia de modelo ante
+las excepciones indicadas (commits 83b71f0579 y 4cf60d7b0d, 2026-12-12). En langchain 1.6.0,
+`PIIMiddleware(apply_to_output=True)` no redacta lo que ya emitió `stream()`, ni el `updates` del paso del modelo ni
+un snapshot `values`; cambiará cuando se publique langchain#41580 (commit 302819b0d9); en beta desde 1.5.0,
 `ModelRouterMiddleware` y `AutoModeMiddleware`. `RubricMiddleware` viene de `deepagents` (>=0.6.5), como
 `SubAgentMiddleware`. Sus parámetros no se probaron.
 
 En Deep Agents los subagentes se declaran con `create_deep_agent(..., subagents=[...])` (`deepagents/subagents`).
+La caché de prompts que Deep Agents activa por defecto aplica a instancias de `ChatAnthropic` y a modelos de
+Bedrock (Claude o Nova). Un `langsmith:anthropic/...` crea un `ChatOpenAI` y no se cachea por defecto: usar
+`anthropic:` con `LANGSMITH_GATEWAY`, o `prompt_cache_options={"mode": "implicit"}` (langchain-openai>=1.3.5)
+(`deepagents/overview`, commit 21659d735f).
 
 ## 6. Señales de que LangGraph es demasiado
 

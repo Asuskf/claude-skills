@@ -8,7 +8,7 @@
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`trabajo-con-agentes`](../../README.md) | 43 | 2026-12-02 |
+| [`trabajo-con-agentes`](../../README.md) | 49 | 2026-12-12 |
 
 ## Instalación
 

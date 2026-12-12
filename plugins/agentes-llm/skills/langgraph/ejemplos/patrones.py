@@ -4,7 +4,7 @@ interrupt con response_schema, time travel y RetryPolicy.
 Corre sin red ni API key, así que sirve como prueba de humo de la instalación:
     python patrones.py        # imprime "OK" por patrón y falla ruidosamente si algo cambió en la API
 
-Verificado el 2026-12-08 con langgraph 1.2.25 (Python 3.14). Cada bloque cita la página de docs.langchain.com
+Verificado el 2026-12-12 con langgraph 1.3.3 (Python 3.14). Cada bloque cita la página de docs.langchain.com
 de la que sale.
 """
 from __future__ import annotations
