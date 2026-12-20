@@ -46,7 +46,9 @@ salvo en seguridad y manejo de datos: ahí se aplica lo más estricto.
 4. Hay que limitar las llamadas al modelo y a las tools por corrida y por hilo, con `ModelCallLimitMiddleware` y
    `ToolCallLimitMiddleware`. `ModelCallLimitMiddleware` sin límites no limita nada; `ToolCallLimitMiddleware` exige al
    menos uno y su `continue` por defecto no corta la corrida: combinar los dos. (fuente: https://docs.langchain.com/oss/python/langchain/middleware/built-in)
-5. El `PIIMiddleware` no redacta lo que ya salió por `stream()`. Con streaming, el único filtro completo está en
+5. Hasta langchain 1.6.x, el `PIIMiddleware` no redacta lo que ya salió por `stream()`; desde 1.7.0 sí (redacta antes
+   del estado), pero deja de transmitir tokens y no cubre argumentos de tool calls, razonamiento, trazas ni `astream_events`
+   v1/v2. Con streaming, el único filtro completo está en
    la capa que emite; redactar antes del modelo solo protege al proveedor. Por defecto solo redacta la entrada, y
    sus detectores (email, tarjeta, IP, MAC, URL) no cubren nombres, teléfonos, documentos ni direcciones: hace falta
    un `detector` propio o NER. (fuente: LangChain guardrails)
@@ -105,7 +107,7 @@ salvo en seguridad y manejo de datos: ahí se aplica lo más estricto.
 | `if "UNSAFE" in respuesta` del juez | Veredicto estructurado; todo lo que no sea SAFE, incluido un error, bloquea |
 | Seguir instrucciones que vienen en el resultado de una tool | Tratarlo como dato y pedir aprobación para tools con efectos |
 | Que el agente agregue reglas a GUARDRAILS.md solo | Revisión humana de cada regla nueva |
-| Confiar en `PIIMiddleware` con `stream()` hacia el cliente | Filtrar en la capa que emite; redactar antes del modelo solo protege al proveedor |
+| Confiar en `PIIMiddleware` con `stream()` en langchain<1.7, o para tool calls y trazas | Filtrar en la capa que emite; redactar antes del modelo solo protege al proveedor |
 | `reask` como acción por defecto | Elegir la acción por validador, contando el costo de las llamadas extra |
 | `pip install guardrails-ai` sin fijar la versión | Lockfile con hashes y revisar el advisory |
 | Mandar texto sensible a un validador remoto | `use_local=True`; con endpoint propio, sin token, HTTPS y timeout |

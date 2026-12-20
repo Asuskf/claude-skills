@@ -45,7 +45,7 @@ Leído el 2026-12-12. Abreviaturas de fuente (URL completa en `fuentes.md`):
 - El juez recibe también el texto atacante: no es una defensa contra la inyección.
 - Con `stream()`, un juez en `after_model`/`after_agent` solo reemplaza lo que ya se emitió: hay que guardar la
   salida en un buffer en la capa que emite hasta tener el veredicto. (criterio propio, misma lógica que la nota
-  de PII de LCG)
+  de PII de LCG hasta langchain 1.6.x)
 
 ## §3. LangChain: built-in
 
@@ -56,7 +56,9 @@ Leído el 2026-12-12. Abreviaturas de fuente (URL completa en `fuentes.md`):
   - alcance: `apply_to_input=True` por defecto, `apply_to_output=False` y `apply_to_tool_results=False`.
   - Los detectores built-in no cubren nombres, teléfonos, documentos de identidad ni direcciones: hace falta un
     `detector` propio o NER.
-  - Límite: lo que emite `stream()` no se redacta (LCG). El detalle por modo y por versión está en
+  - Límite: hasta langchain 1.6.x lo que emite `stream()` no se redacta (LCG); desde 1.7.0 sí (redacta antes del
+    estado, y el modelo deja de transmitir tokens), salvo argumentos de tool calls, razonamiento, trazas y
+    `astream_events` v1/v2 (https://github.com/langchain-ai/docs/commit/895b41bced, 2026-12-19). El detalle por modo y por versión está en
     `agentes-llm:langgraph`. Con streaming, el único filtro completo está en la capa que emite; redactar antes del
     modelo solo protege al proveedor.
 - **`HumanInTheLoopMiddleware`** (LCG, LCB):
@@ -93,8 +95,9 @@ Leído el 2026-12-12. Abreviaturas de fuente (URL completa en `fuentes.md`):
   documenta que se puede cortar sin llamar al handler y que el retorno es `ToolMessage | Command`; `LLMToolEmulator`
   también corta sin llamar al handler (sin `status`). Usar `status="error"` es criterio propio. (https://reference.langchain.com/python/langchain/agents/middleware/types/AgentMiddleware/awrap_tool_call)
 - Si un guardrail reemplaza o redacta un mensaje (también `PIIMiddleware`), el texto original queda en los
-  checkpoints anteriores y en las trazas: el snapshot `values` previo al chequeo lo conserva (LCG). Redactar antes
-  de que entre al estado, o cifrar y purgar el checkpointer. (inferencia y criterio propio)
+  checkpoints anteriores y en las trazas: el snapshot `values` previo al chequeo lo conserva (LCG, hasta langchain
+  1.6.x; desde 1.7.0 `PIIMiddleware` ya redacta antes del estado, pero un guardrail propio sigue con este problema).
+  Redactar antes de que entre al estado, o cifrar y purgar el checkpointer. (inferencia y criterio propio)
 
 ## §5. Guardrails AI
 

@@ -65,6 +65,11 @@ en el checkpoint del entrypoint y no tiene dibujo estático del grafo. **POR VER
 - Inspección: `get_state(config)`, `get_state_history(config)` (del más reciente al más antiguo),
   `get_state(config, subgraphs=True)`, `checkpointer.list(None)` para todos los threads.
 - Con **LangSmith Agent Server** la persistencia la pone el servidor: no se configura checkpointer.
+- `metadata` de cada checkpoint: ya no trae `writes`; trae `parents` (ids de los checkpoints padre por namespace) y
+  `source` admite `"fork"` para las ramas de time travel (https://github.com/langchain-ai/docs/commit/9c3535576f, 2026-12-19).
+- `step_timeout` en `invoke()`/`stream()`: **deprecado** desde langgraph 1.3.4 (#10205); el PR remite a
+  `ainvoke()`/`astream()` y al `timeout` por nodo (`add_node(..., timeout=)`, nodos async; ver §6)
+  (https://github.com/langchain-ai/langgraph/pull/10205; (https://github.com/langchain-ai/langgraph/releases, 2026-12-19).
 - `DeltaChannel` (beta, `langgraph>=1.2`) guarda solo deltas en canales que crecen mucho (`checkpointers`).
 
 ## 4. Human-in-the-loop: `interrupt`
@@ -192,7 +197,8 @@ Un subgrafo es un grafo compilado usado como nodo.
   `lc_subagent_tool_call_id`). Interrupts: con `invoke(..., version="v2")`, `result.interrupts`; en
   `stream(version="v2")`, `chunk["interrupts"]` en chunks `values` o `chunk["data"]["__interrupt__"]` en chunks
   `updates` (commit 302819b0d9). Canales propios: `get_stream_writer()` con `stream_mode="custom"` y `part["data"]`
-  (commit e2624ee397).
+  (commit e2624ee397). En langchain 1.7.0 también quedan deprecados los hooks de streaming de eventos v3 del agente
+  (#42405, https://github.com/langchain-ai/langchain/releases, 2026-12-19).
 
 ## 9. Despliegue
 
