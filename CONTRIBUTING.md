@@ -15,8 +15,8 @@ Gracias por mejorar estas skills. Una skill buena es corta, verificable y cita l
 1. **Fuente en cada práctica.** Documentación oficial primero; blogs del fabricante después. Si algo no se pudo
    verificar, se marca `POR VERIFICAR`, no se adivina.
 2. **Citas textuales de menos de 15 palabras.** Se resume con palabras propias; no se copian páginas.
-3. **`SKILL.md` de menos de 200 líneas** y `description` de menos de 1000 caracteres. El detalle va en
-   `references/`.
+3. **`SKILL.md` de menos de 200 líneas** y `description` de menos de 1000 caracteres, sin `: ` ni ` #` si va sin
+   comillas (es YAML inválido y la skill puede cargar sin descripción). El detalle va en `references/`.
 4. **`name` igual a la carpeta.** El prefijo del plugin lo agrega Claude Code (`aws:aws-s3`).
 5. **Nada privado.** Ni secretos, ni nombres de clientes o empresas, ni rutas, brechas o decisiones de un proyecto.
    Eso va en el repo del proyecto, en `docs/skills/<skill>.md` (ver [docs/contexto-de-proyecto.md](docs/contexto-de-proyecto.md)).
@@ -50,6 +50,7 @@ En Claude Code, `/reload-plugins` toma tus cambios sin reinstalar. Para un solo 
 
 ```bash
 python -I scripts/validar.py     # valida y regenera el catálogo del README
+python -I scripts/gen_docs.py    # regenera el README de cada plugin y skill
 claude plugin validate .
 ```
 

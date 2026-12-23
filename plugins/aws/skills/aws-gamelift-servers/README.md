@@ -8,7 +8,7 @@ Especialista en Amazon GameLift Servers. Úsala al revisar, cambiar o depurar Ga
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`aws`](../../README.md) | 19 | 2026-11-27 |
+| [`aws`](../../README.md) | 20 | 2026-12-22 |
 
 ## Instalación
 

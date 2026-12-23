@@ -6,7 +6,8 @@ Base: `https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/` (abreviad
 
 ## 1. Contrato del contenedor (HTTP)
 
-- **Imagen ARM64.** El runtime solo ejecuta linux/arm64. Una imagen amd64 da `exec format error` o 424 al invocar.
+- **Imagen ARM64.** El runtime ejecuta linux/arm64 por omisión; V2 admite x86_64, pero el proveedor `aws` no expone el
+  argumento (2026-12-22). Una imagen de otra arquitectura da `exec format error` o 424 al invocar.
   (fuente: devguide/runtime-http-protocol-contract.html, devguide/runtime-troubleshooting.html)
 - **Escuchar en `0.0.0.0:8080`.** Es el puerto por omisión del protocolo HTTP; se puede cambiar con
   `protocolConfiguration.port` (rango 8000-12000) y la ruta con `protocolConfiguration.path`. El bloque
@@ -45,8 +46,12 @@ Base: `https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/` (abreviad
 Deriva de lo anterior; no es texto de AWS. Nombres de ejemplo.
 - Petición: `{"accion": "<accion>", "id_trabajo": str, ...}` con todos los campos `str`.
 - Respuesta 200: `{"estado": "ok", "id_trabajo": ..., "resultado_s3": ...}`.
-- Respuesta 4xx: entrada inválida (no reintentar; el despachador la manda directo a fallo definitivo o a log).
-- Respuesta 5xx: fallo transitorio (Bedrock, otro servicio); el despachador reporta `batchItemFailures`.
+- Entrada inválida: 200 con `{"estado": "error", "reintentable": false, ...}`; el despachador la manda directo a fallo
+  definitivo o a log.
+- Fallo transitorio (Bedrock, otro servicio): 200 con `{"estado": "error", "reintentable": true, ...}`; el despachador
+  reporta `batchItemFailures`.
+- No usar 4xx frente a 5xx para distinguirlos: los dos llegan al cliente como 424 `RuntimeClientError`. Un 424 es un
+  fallo no controlado: reintentar con tope y, si sigue, a la DLQ.
 - Idempotencia: `PutItem` condicional en la tabla de resultados por `id_trabajo`; si ya existe, responder `ok` sin
   recalcular.
 
@@ -116,7 +121,7 @@ Deriva de lo anterior; no es texto de AWS. Nombres de ejemplo.
   Es decir, **no** se activa solo al crear. Se arregla con `UpdateAgentRuntime` y `requireMMDSV2 = true`; las
   sesiones existentes no cambian. (fuente: devguide/runtime-troubleshooting.html,
   devguide/runtime-security-best-practices.html)
-- **Terraform no lo puede poner hoy.** El recurso del proveedor 6.74.0 (última versión, 2026-11-23) no tiene
+- **Terraform no lo puede poner hoy.** El recurso del proveedor 6.74.0 (2026-11-23; ya hay 6.75.0, sin comprobar) no tiene
   `metadata_configuration`, y `AWS::BedrockAgentCore::Runtime` de CloudFormation tampoco (así que `awscc` no es
   salida). (fuente: registry.terraform.io …/6.74.0/…/bedrockagentcore_agent_runtime,
   AWSCloudFormation/latest/TemplateReference/aws-resource-bedrockagentcore-runtime.html)

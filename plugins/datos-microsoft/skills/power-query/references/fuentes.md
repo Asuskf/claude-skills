@@ -15,7 +15,9 @@ menos de 15 palabras.
 | https://learn.microsoft.com/en-us/power-query/manage-connections | Manage connections | Desvincular frente a eliminar | 2026-12-02 |
 | https://learn.microsoft.com/en-us/power-query/connector-alternatives | Connectivity without an existing connector | Interfaz genérica o conector propio | 2026-12-02 |
 | https://learn.microsoft.com/en-us/power-query/connect-using-generic-interfaces | Connect using generic interfaces | ODBC, OLE DB, OData, Web, R | 2026-12-02 |
-| https://learn.microsoft.com/en-us/power-query/transition-to-adbc | Transition from ODBC to ADBC drivers | Conectores, Implementation, fechas | 2026-12-02 |
+| https://learn.microsoft.com/en-us/power-query/transition-to-adbc | Transition from ODBC to ADBC drivers | Conectores, Implementation, fechas (página del 2026-12-16) | 2026-12-22 |
+| https://learn.microsoft.com/en-us/powerquery-m/table-buffer | Table.Buffer | Impide plegar los pasos siguientes; `Table.StopFolding` | 2026-12-22 |
+| https://learn.microsoft.com/en-us/power-query/dataflows/connect-azure-data-lake-storage-for-dataflow | Connect Azure Data Lake Storage Gen2 for dataflow storage | Los existentes dejan de publicarse y refrescarse el 10 de abril de 2027 | 2026-12-22 |
 | https://learn.microsoft.com/en-us/power-query/power-query-online-limits | Power Query Online limits | Límites de edición, refresco y dataflows | 2026-12-02 |
 | https://learn.microsoft.com/en-us/power-query/common-issues | Common issues | Errores frecuentes y arreglos | 2026-12-02 |
 | https://learn.microsoft.com/en-us/power-query/install-sdk | Develop a connector using the Power Query SDK | Cuándo hace falta un conector propio | 2026-12-02 |

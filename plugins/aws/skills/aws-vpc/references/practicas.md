@@ -71,8 +71,8 @@ Cada práctica: regla, porqué y fuente. Resumen corto en `../SKILL.md`. Refinad
   - Un endpoint `com.amazonaws.<región>.cognito-idp` no sirve mientras exista el dominio. Cognito además bloquea
     `CreateUserPoolDomain` desde el endpoint.
   - Para validar JWT sin NAT: dejar que valide el autorizador JWT de API Gateway, o
-    empaquetar las claves públicas al desplegar. Si la descarga de JWKS pasa o no por el endpoint: **POR VERIFICAR**
-    (la guía no lo dice). Riesgo de confiar en claims reenviados: ver `power-bi` (cabecera `x-amzn-request-context`).
+    empaquetar las claves públicas al desplegar. El endpoint `cognito-idp` sí sirve `.well-known/jwks.json`, pero solo
+    si el pool no tiene dominio (guía leída el 2026-12-22). Riesgo de confiar en claims reenviados: ver `power-bi` (cabecera `x-amzn-request-context`).
 - **Power BI embebido (candidato, skill `power-bi`):** la Lambda pide el token a Entra ID y a la API REST de Power
   BI. No son servicios de AWS: no hay endpoint posible, solo NAT.
 - **Gateway de datos de Power BI (candidato):** una EC2 Windows en la subred privada que sale a Azure. También NAT.
@@ -129,8 +129,9 @@ Cada práctica: regla, porqué y fuente. Resumen corto en `../SKILL.md`. Refinad
   - Trampa de dependencias: si el módulo de red se crea antes que la base y la API, no conoce esos ARN. Opciones:
     patrones de ARN armados con cuenta, región y prefijo; o pasar la política como variable desde el entorno; o un
     `aws_vpc_endpoint_policy` aparte en el entorno, después de la API. Las tres evitan el ciclo.
-  - Complemento: en la política de recurso de cada secreto, condición `aws:SourceVpce` para que solo se lea por el
-    endpoint. Ojo: los secretos que leen Lambdas fuera de la VPC no pueden llevarla.
+  - Complemento, solo en secretos propios leídos únicamente desde la VPC: condición `aws:SourceVpce` en su política de
+    recurso. No en `rds!` ni en secretos que toque un servicio, una rotación, Terraform o una Lambda fuera de la VPC:
+    también los corta (`aws-secrets-manager` §4).
 - **En gateway endpoints** el `Principal` debe ser `*` y el rol se filtra con `aws:PrincipalArn` (§4).
 - Fuentes: https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-access.html ·
   https://docs.aws.amazon.com/secretsmanager/latest/userguide/vpc-endpoint-overview.html

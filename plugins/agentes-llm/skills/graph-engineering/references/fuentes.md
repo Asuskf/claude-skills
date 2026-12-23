@@ -16,6 +16,7 @@ fuente secundaria va marcado "(1 fuente)".
 | LC | https://docs.langchain.com/oss/python/learn · https://docs.langchain.com/oss/python/langgraph/graph-api · https://docs.langchain.com/oss/python/concepts/context · https://docs.langchain.com/oss/python/langchain/multi-agent · https://docs.langchain.com/oss/python/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE | LangChain docs | Unidad de trabajo, reducers, aristas, idempotencia, capas de contexto, cuándo no usar multiagente. "Graph engineering" no aparece en estas páginas. | Alta: documentación oficial | 2026-12-12 |
 | CJ | https://github.com/codejunkie99/graph-engineering | Graph engineering for AI agents (MIT, un commit, ~590★) | Pipeline de 9 etapas, esquema primero, evidencia, quality gate, aristas falsas, diamante, regla de parada, guardrails. | Baja a media: repo personal; sirve como checklist, no como evidencia | 2026-12-12 |
 | PV | https://github.com/PO-VINCENT/graph-engineering-playbook | Graph engineering playbook (MIT, 2 commits) | Prueba de valor, tamaños de ontología, fusión en capas, servir triples, ciclos que convergen. | Baja: repo personal, mismo enfoque que CJ (no se confirmó que derive de él) | 2026-12-12 |
+| L14 | https://raw.githubusercontent.com/walkinglabs/learn-harness-engineering/main/docs/en/lectures/lecture-14-graph-engineering/index.md | Learn Harness Engineering, lección 14 | Los cinco criterios y el "al menos tres". | Media: curso abierto | 2026-12-22 |
 
 ## Citadas y no usadas
 

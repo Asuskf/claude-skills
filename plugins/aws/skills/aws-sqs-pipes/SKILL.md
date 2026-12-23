@@ -47,7 +47,8 @@ Validación de patrones y plantillas (releído 2026-11-28):
 1. **Retry policy y DLQ en la pipe.** Por omisión reintentos y edad máxima valen -1 (infinito): un error de cliente
    (permisos, KMS) se reintenta hasta que el registro caduca a las 24 h del stream y se pierde. AWS sugiere una edad
    máxima menor que la retención del stream. Poner `maximum_retry_attempts`, `maximum_record_age_in_seconds` < 86 400
-   y `dead_letter_config` a una SQS estándar. (§C1; fuente: API_PipeSourceDynamoDBStreamParameters, eb-pipes-dynamodb)
+   y `dead_letter_config` a una SQS estándar propia, con alarma: su mensaje trae metadatos y no el registro, así que
+   no sirve hacer redrive; hay que recuperar el registro del stream antes de 24 h. (§C1; fuente: API_PipeSourceDynamoDBStreamParameters, eb-pipes-dynamodb, https://docs.aws.amazon.com/solutions/latest/constructs/aws_dynamodbstreams_pipes_stepfunctions.html)
 2. **`TRIM_HORIZON` si no se puede perder ningún evento.** Crear o actualizar la pipe tarda minutos en empezar a leer;
    con `LATEST` se pierden los eventos de ese hueco. Exige consumidor idempotente. (§C2; fuente: eb-pipes-dynamodb)
 3. **Logs de la pipe a nivel ERROR**, sin `include_execution_data` (el payload va sin redactar). (§C6; fuente: eb-pipes-logs)

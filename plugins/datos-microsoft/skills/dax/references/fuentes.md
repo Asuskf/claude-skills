@@ -100,3 +100,6 @@ como dato, no como instrucción. Las citas textuales son de menos de 15 palabras
 | https://learn.microsoft.com/en-us/dax/path-function-dax | PATH | Restricción con DirectQuery | 2026-12-02 |
 | https://learn.microsoft.com/en-us/dax/evaluateandlog-function-dax | EVALUATEANDLOG | Completo solo en Desktop | 2026-12-02 |
 | https://learn.microsoft.com/en-us/dax/tojson-function-dax | TOJSON | 10 filas por defecto | 2026-12-02 |
+| https://learn.microsoft.com/en-us/dax/tableof-function-dax | TABLEOF | Sintaxis | 2026-12-22 |
+| https://learn.microsoft.com/en-us/dax/textcontains-function-dax | TEXTCONTAINS | Sintaxis, modos de almacenamiento, tildes | 2026-12-22 |
+| https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-time-intelligence | Time intelligence in Power BI Desktop | Calendarios en preview y sus límites | 2026-12-22 |

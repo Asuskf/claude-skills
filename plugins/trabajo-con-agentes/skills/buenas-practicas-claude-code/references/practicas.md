@@ -11,7 +11,8 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
   - `/goal`, `/code-review`.
   - Effort.
 - **Garantía (el harness impone)**:
-  - Hooks `command`/`http` (con `onFailure: "block"` si también deben fallar cerrados).
+  - Hooks `command`/`http`/`mcp_tool` (con `onFailure: "block"` para fallar cerrados; no tiene efecto en `Stop`,
+    `SubagentStop`, `TaskCompleted`, `TeammateIdle` ni en hooks `async` o `asyncRewake`). [hooks, 2026-12-22]
   - Reglas `deny`.
   - Sandbox en modo estricto.
   - Managed settings.
@@ -96,6 +97,12 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
   - Subagentes: managed > flag CLI > project > user > plugin.
   - MCP: local > project > user.
   - Hooks: se suman.
+- `MEMORY.md` ya no se trata como instrucción estricta: las reglas que deben cumplirse van en `CLAUDE.md`. Con
+  `CLAUDE_CONFIG_DIR`, `~/.claude/CLAUDE.md` deja de cargarse: importarlo con `@~/.claude/CLAUDE.md`. En skills, `$N`
+  es un solo dígito (`$ARGUMENTS[10]` para los siguientes) y `$1` pegado a una o dos mayúsculas (`ID$1`) queda
+  literal: usar `$ARGUMENTS[1]`. En `-p`, con argumentos por pipe de más de una palabra, las líneas `!` no se
+  ejecutan al cargar: quedan para que Claude las corra. Las skills de
+  servidores MCP pasan a GA. (fuente: https://code.claude.com/docs/en/changelog.md, v2.1.347–2.1.353, 2026-12-19)
 
 ## 5. Darle una comprobación [best-practices, goal, hooks, code-review-local]
 - **Qué sirve como comprobación**: cualquier cosa que diga pasa o falla y que Claude pueda leer. Un test, el código
@@ -125,6 +132,14 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
 - **Evidencia**: pedir siempre el comando ejecutado y su salida, o la captura. `/verify` construye y ejecuta la app.
 - **Revisión contra la spec**: "use a subagent to review the diff against SPEC.md ... report gaps that affect
   correctness and **skip style**". Sin el "skip style", el revisor sobre-señala.
+- `/code-review` sin objetivo, en una pila de Graphite o git-town, revisa solo la rama actual (`--stack` para toda la
+  pila); en Opus 5.5/Fable bajo max oculta nits y bugs previos (`--include-nits`, `--include-pre-existing`). El
+  producto Code Review (no el comando) ya no busca errores que detecta el compilador. (fuente:
+  https://code.claude.com/docs/en/changelog.md, v2.1.347–2.1.353, 2026-12-19)
+- Antes de cambiar la arquitectura de un agente, un eval pequeño (~10 casos) corriendo cada tarea más de una vez: hay
+  fallos que salen en una de dos corridas. Un revisor nuevo entra en modo sombra (solo comenta) hasta igualar al
+  equipo. (fuente: https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop,
+  https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start, 2026-12-19)
 
 ## 6. Imponer lo que no admite excepción [best-practices, permissions, hooks-guide, sandboxing]
 - **Hooks**:
@@ -232,6 +247,31 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
     de `.claude/`. En la branch rule, máximo 1 aprobación, con "dismiss stale approvals".
   - Apagar en orden: dismiss stale → quitar el check requerido → apagar Approvals → descartar las aprobaciones de
     Claude. Nunca desinstalar la GitHub App primero.
+- **Cambios de v2.1.347–2.1.353** (fuente: https://code.claude.com/docs/en/changelog.md, 2026-12-19):
+  - `Bash(rm *)` / `Bash(sed *)` ya no cubren el comando cuando lo ejecuta `xargs`: ahora pide permiso, o se rechaza en `claude -p` (v2.1.347).
+  - Deny/ask sobre un parámetro de MCP: `mcp__github__create_pull_request(repo:acme*)` (v2.1.352).
+  - Auto mode le muestra a Claude `permissions.deny`, `autoMode.soft_deny` y `autoMode.hard_deny` (v2.1.353).
+  - `disableAllHooks` y `disableSkillShellExecution` en user settings ganan sobre `.claude/settings.json` del repo, pero no sobre `settings.local.json` (v2.1.353).
+  - Hook `mcp_tool` con la conexión perdida: desde v2.1.354 reintenta (puede correr dos veces) y ya no bloquea por
+    defecto. Para que falle cerrado, `"onFailure": "block"`. (fuente: changelog, 2026-12-22)
+  - Sandbox: un dominio no permitido falla al instante (`Ctrl+X O` / `Ctrl+X Y` para permitirlo, v2.1.349); clave nueva
+    `sandbox.network.allowLocalPorts` en macOS (v2.1.352).
+- **Sesiones por SSH desde Desktop**: settings, hooks y scripts de `~/.claude` no viajan al remoto; las garantías
+  (hooks gestionados, `allowManagedHooksOnly`) se definen en managed settings de la máquina remota; si no tenía, usar `parentSettingsBehavior: "merge"` o
+  los límites de Desktop dejan de aplicarse. En remoto Windows
+  corre sin sandbox, y `sshHostAllowlist` no limita un `ssh` lanzado desde Bash. Los hooks no son a prueba de
+  manipulación: para un límite real, cuentas y permisos del sistema. Los argumentos y variables `MCP_` de
+  `claude_desktop_config.json` viajan sin redactar. (fuente: https://code.claude.com/docs/en/desktop-ssh-admin.md,
+  https://code.claude.com/docs/en/desktop-ssh.md, 2026-12-19)
+- **Credenciales fuera del agente (self-hosted agent proxy, beta, requiere Claude Tag)**: un proxy en tu red inyecta la
+  credencial por host y la sesión no la recibe (sí la lee si el servicio la repite en su respuesta). Referencias
+  `secret:<id>` con `allowed_hosts` mínimos; request hooks escritos para fallar cerrados (exit 2 bloquea, pero exit 0
+  deja pasar aunque un subproceso muriera); egress del runner solo hacia el proxy; y
+  `SELF_HOSTED_AGENT_PROXY_REDACT_HEADERS` / `..._REDACT_QUERY_KEYS` (best effort), porque por defecto query string y
+  headers se envían a Anthropic; ZDR, BAA y CMEK no lo cubren. (fuente:
+  https://code.claude.com/docs/en/self-hosted-agent-proxy.md, https://code.claude.com/docs/en/self-hosted-agent-proxy-hooks.md,
+  https://code.claude.com/docs/en/self-hosted-agent-proxy-credentials.md,
+  https://code.claude.com/docs/en/self-hosted-agent-proxy-data.md, 2026-12-19)
 
 ## 7. Conducir la sesión [best-practices, checkpointing, interactive-mode, sessions]
 - **Mirar el primer minuto**:
@@ -257,7 +297,10 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
 - **Defaults actuales**:
   - Auto mode en las sesiones interactivas (v2.1.283+); `claude -p`, el Agent SDK y HIPAA arrancan en manual.
     (fuente: post enterprise-guide-to-securing-coding-agents, 2026-12-02)
-  - Opus 5.5 con effort medium.
+  - Opus 5.6 con effort medium (v2.1.354; en Enterprise sigue Opus 5.5 y en Foundry es Sonnet 5.6). Opus 5.6 exige
+    retención de datos, salvo que Anthropic confirme que la organización es elegible para ZDR. Para seguir en 5.5,
+    `ANTHROPIC_DEFAULT_OPUS_MODEL`. (fuentes: https://code.claude.com/docs/en/model-config.md ·
+    https://code.claude.com/docs/en/zero-data-retention.md, 2026-12-22)
   - Ventana de 1M, pero la compactación automática salta cerca de 400K en la mayoría de los modelos de 1M, también
     en `-p` y el SDK (en despliegue). Se cambia en `/autocompact` o en Auto-compact window de `/config`. (fuente:
     changelog v2.1.334, 2026-12-02)
@@ -270,7 +313,7 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
 - **Modelo**:
   - Sonnet en tareas rutinarias.
   - Haiku en subagentes simples (`model: haiku`).
-  - Fable 5.1 con `/model fable`.
+  - Fable 5.2 con `/model fable`.
 - **Auto mode**:
   - Bloquea `curl|bash`, deploys y migraciones a producción, force push sobre trabajo ajeno, envío de datos sensibles
     afuera y acciones inducidas por contenido leído.
@@ -307,6 +350,16 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
   - Revisor de solo lectura: `.claude/agents/reviewer.md` con `tools: Read, Grep, Glob`.
   - Frontmatter útil: `tools`, `disallowedTools`, `model`, `permissionMode`, `maxTurns`, `skills` (precarga), `memory`,
     `isolation: worktree`, `effort`, `omitClaudeMd`, `initialPrompt`.
+- Subagentes simultáneos: el tope por defecto sube de 20 a 64 (32 con ≤4 GB; `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`).
+  En la pestaña Claude de Claude Desktop con proveedores de terceros, auto-compact baja a 500K en Sonnet 5.5 y
+  Haiku 5.5. `ANTHROPIC_DEFAULT_OPUS_MODEL` /
+  `ANTHROPIC_DEFAULT_SONNET_MODEL` fijan versión en un gateway. (fuente: https://code.claude.com/docs/en/changelog.md,
+  v2.1.349–2.1.352, 2026-12-19)
+- Un subagente se justifica por contexto fresco o paralelismo; si no, se pliega al bucle principal (procedimientos a
+  skills, datos vivos a tools; los permisos por usuario se resuelven en las tools, no con otro agente). Con cada
+  modelo nuevo, volver a probar el effort: un modelo nuevo en medium puede igualar al anterior en high con menos
+  tokens. (fuente: https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop,
+  https://claude.com/resources/articles/how-teams-evaluate-new-models, 2026-12-19)
 
 ## 9. Autonomía sin supervisión [best-practices, headless, scheduled-tasks, routines, agents, worktrees]
 - **Cinco preguntas antes de soltarlo**:
@@ -399,6 +452,8 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
   - Un producto propio se autentica con API key, no con OAuth de suscripción. [agent-sdk_*, legal-and-compliance]
 - **Despliegue seguro**: tener en cuenta la "lethal trifecta" (datos privados + contenido no confiable + canal de
   exfiltración), contenedor endurecido y red cerrada con proxy. [agent-sdk_secure-deployment]
+- `claude -p --output-format json` agrega `earlier_results`; en Claude Code on the web, las scheduled tasks avisan si un run arranca y luego falla.
+  (fuente: https://code.claude.com/docs/en/changelog.md, v2.1.353, 2026-12-19)
 
 ## Obsoletas (no recomendar) [best-practices]
 | Consejo viejo | Por qué ya no |
@@ -411,3 +466,4 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
 | "keep going", "don't be lazy" | causan sobre-trabajo; usar una comprobación, `/goal` o un hook `Stop`; "continue" si se corta |
 | Describir arquitectura o layout en CLAUDE.md | Claude lee el repo |
 | `/release-notes`, `claude login` / `claude logout` | `/release-notes` es alias de `/changelog`; `claude login` / `logout` ya no inician sesión y remiten a `claude auth login` / `logout` (changelog v2.1.345, 2026-12-12) |
+| XAA de MCP (`CLAUDE_CODE_ENABLE_XAA`, `claude mcp xaa`, `--xaa`, `oauth.xaa`); `/design-login`, `/design consent`, `/design revoke` | eliminados; MCP usa OAuth normal en `/mcp` (fuente: https://code.claude.com/docs/en/changelog.md, v2.1.349 y v2.1.352, 2026-12-19) |

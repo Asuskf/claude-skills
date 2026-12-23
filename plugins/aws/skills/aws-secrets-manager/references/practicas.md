@@ -71,8 +71,12 @@ Opinión propia, apoyada en las dos fuentes de arriba.
   (https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_resource-policies.html)
 - `BatchGetSecretValue` y `ListSecrets` piden `Resource = "*"`; el límite real lo pone `GetSecretValue` por ARN.
   (https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_iam-policies.html)
-- Exigir CMK: deny de `CreateSecret`/`UpdateSecret` si `secretsmanager:KmsKeyArn` es la clave `aws/secretsmanager` o
-  es nulo. (misma fuente)
+- Exigir CMK: deny de `CreateSecret`/`UpdateSecret` si `secretsmanager:KmsKeyArn` es la clave `aws/secretsmanager`, y
+  otro deny, **solo de `CreateSecret`**, si es nulo. En `UpdateSecret` el deny por nulo bloquearía toda actualización
+  que no mande la clave. Por lo mismo, el primer deny va con `StringLike`, no con `StringLikeIfExists`: si la clave
+  falta, `IfExists` da verdadero y bloquea. Ojo: el ejemplo de AWS sí usa `StringLikeIfExists`. **POR VERIFICAR** si
+  `UpdateSecret` con `KmsKeyId=""`, que vuelve a la clave de AWS, envía `KmsKeyArn` y activa el deny. (misma fuente ·
+  https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html)
 - Política del endpoint de VPC: limitar `GetSecretValue` a los ARN que usa la VPC; la política por defecto da acceso
   total. La red del endpoint está en `aws-vpc`.
   (https://docs.aws.amazon.com/secretsmanager/latest/userguide/vpc-endpoint-overview.html)
@@ -122,10 +126,24 @@ Lección general (opinión apoyada en las fuentes de arriba):
   secreto. (https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotation-strategy.html)
 - Para claves compartidas entre dos partes (un encabezado secreto entre CDN y origen, una clave de API entre dos
   servicios) el equivalente a "alternados" es aceptar `AWSCURRENT` y `AWSPREVIOUS` en quien valida. Revocar un valor
-  filtrado exige dos rotaciones seguidas.
-- Orden seguro para rotar a mano una clave compartida: escribir el valor nuevo (`put-secret-value`); quien valida
-  acepta los dos en cuanto relee (≤ TTL de su caché); quien envía empieza a mandar el nuevo cuando lo relea. Por eso
-  ningún lado debe guardar el valor al arrancar.
+  filtrado exige dos rotaciones, con la espera del paso 5 entre ambas o aceptando un corte breve.
+- Orden para rotar a mano una clave compartida (deducción propia: AWS no lo documenta; probarlo antes):
+  1. Escribir el valor nuevo solo como pendiente (`put-secret-value --version-stages AWSPENDING`). Quien valida
+     acepta `AWSCURRENT`, `AWSPREVIOUS` y, si existe, `AWSPENDING`.
+  2. Esperar más que el TTL de caché de quien valida (300 s por defecto en la extensión).
+  3. Pasar quien envía al valor nuevo. CloudFront no relee el secreto: hay que actualizar la cabecera de origen y
+     esperar a que termine el despliegue.
+  4. Promover con `update-secret-version-stage`: mover `AWSCURRENT` a la versión nueva (`--move-to-version-id`)
+     indicando la que la tenía (`--remove-from-version-id`); sin ese dato, falla.
+  5. Esperar más que el TTL más largo, el de quien valida o el de quien envía, antes de otra rotación.
+
+  Promover antes del paso 3 deja un hueco: el valor viejo pasa a `AWSPREVIOUS`, pero la extensión cachea cada etiqueta
+  por separado (deducido; la página no lo dice). Quien valida puede tener ya el nuevo en `AWSCURRENT` y todavía el
+  antepenúltimo en `AWSPREVIOUS`, y rechaza el viejo hasta un TTL. Si quien envía lee `AWSCURRENT` y solo cambia al
+  promover, quien valida debe refrescar las tres etiquetas juntas, leyendo `AWSCURRENT` antes que `AWSPREVIOUS`: con
+  el SDK y caché propia, o con `SECRETS_MANAGER_TTL=0` en la extensión.
+  (https://docs.aws.amazon.com/lambda/latest/dg/with-secrets-manager.html ·
+  https://docs.aws.amazon.com/secretsmanager/latest/apireference/API_UpdateSecretVersionStage.html, 2026-12-22)
 - Etiquetas de versión: `AWSCURRENT` (lo que devuelve por defecto), `AWSPREVIOUS`, `AWSPENDING` (durante la rotación).
   Hasta 20 etiquetas; las versiones sin etiqueta se borran pasadas 100 y con más de 24 h.
   (https://docs.aws.amazon.com/secretsmanager/latest/userguide/whats-in-a-secret.html)
@@ -239,7 +257,8 @@ Terraform, o write-only (§13). Conviene una prueba que revise nombre, etiquetas
 `aws_ssm_parameter` `String` por entrada, con una `validation` que rechace componentes desconocidos.
 
 Para personas, el rol que crea secretos lleva un deny de `CreateSecret` si falta `aws:RequestTag/<visibilidad>` o si
-`secretsmanager:Name` no empieza por `<app>/<entorno>/` (§3).
+`secretsmanager:Name` no empieza por `<app>/<entorno>/` (§3). No aplicarlo al rol que crea clusters con
+`manage_master_user_password`: necesita `CreateSecret` y el secreto se llama `rds!…`.
 
 ## 13. Terraform y el estado
 

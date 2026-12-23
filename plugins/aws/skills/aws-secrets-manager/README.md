@@ -6,11 +6,11 @@
 
 Especialista en AWS Secrets Manager y en Parameter Store para valores no secretos. Úsala al crear, nombrar, etiquetar, rotar, leer o borrar un secreto (aws_secretsmanager_*, claves de API compartidas entre servicios, el rds! de Aurora o RDS), al decidir si un valor va en Secrets Manager o en Parameter Store, al diseñar una jerarquía de nombres por entorno y componente (interno / público) o al revisar quién lee qué secreto.
 
-Roles, políticas y CMK: aws-iam-kms-secrets.
+Roles, políticas y CMK van en aws-iam-kms-secrets.
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`aws`](../../README.md) | 44 | 2026-11-28 |
+| [`aws`](../../README.md) | 44 | 2026-12-22 |
 
 ## Instalación
 

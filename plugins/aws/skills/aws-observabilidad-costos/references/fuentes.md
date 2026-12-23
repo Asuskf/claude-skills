@@ -38,6 +38,8 @@ leyeron por la API del registry (`/v2/provider-docs`).
 | U30 | https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSBackup/current/us-east-1/index.json | Price List API, oferta AWSBackup (publicada 2026-11-25) | DynamoDB: caliente 0,10, frío 0,03 USD/GB-mes, restaurar 0,15/0,20 USD/GB, copia 0,04 USD/GB; Aurora solo en vault air-gapped. La página https://aws.amazon.com/backup/pricing/ no muestra la tabla | 2026-11-28 |
 | U31 | https://aws.amazon.com/about-aws/whats-new/2023/03/aws-cost-anomaly-detection-configured-cost-explorer-users | Cost Anomaly Detection configurado por defecto (2023-03-27) | Monitor de servicios + resumen diario (> 100 USD y > 40 %) en cuentas independientes o de administración | 2026-11-28 |
 | U32 | https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ce_anomaly_subscription | aws_ce_anomaly_monitor / aws_ce_anomaly_subscription | `monitor_type` DIMENSIONAL + `monitor_dimension` SERVICE; `frequency` DAILY/IMMEDIATE/WEEKLY; `threshold_expression`. Leído del repo hashicorp/terraform-provider-aws (website/docs), de donde sale el registry | 2026-11-28 |
+| U33 | https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/SupportedMetricsForResourceTagsForTelemetry.html | Supported metrics for resource tags | Espacio de nombres `AWS/EventBridge/Pipes` | 2026-12-22 |
+| U34 | https://docs.aws.amazon.com/sns/latest/dg/sns-key-management.html | Managing SNS encryption keys | `events.amazonaws.com` no admite `aws:SourceAccount` en la política de clave | 2026-12-22 |
 
 Releídas el 2026-11-28: U1 (completa, en dos tramos; valores de Lambda, HTTP API, SQS y SNS sin cambios; GameLift,
 Pipes y ACU de Aurora siguen fuera), U8 (la sentencia de clave para Budgets sigue sin texto) y U18 (detalle de RDS y

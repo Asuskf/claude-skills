@@ -57,3 +57,6 @@ En `practicas.md` cada página se nombra entre corchetes; su URL es `https://cod
 | https://code.claude.com/docs/en/eval-builder.md | eval-builder | Medir recall y ruido de `/code-review` (§5) | 2026-12-12 |
 | https://claude.com/resources/articles/claude-tag-generally-available-in-slack | Claude Tag GA | Defaults y límites de Claude Tag (§9) | 2026-12-12 |
 | https://claude.com/resources/articles/workload-authorization-grant | Workload Authorization Grant | Credencial propia y revocable por agente (§9) | 2026-12-12 |
+| https://code.claude.com/docs/en/changelog.md | changelog v2.1.354 | Hook `mcp_tool` reintenta y ya no bloquea por defecto (§6); solo se leyó esto | 2026-12-22 |
+| https://code.claude.com/docs/en/hooks.md | hooks | Dónde no tiene efecto `onFailure: "block"` (§1) | 2026-12-22 |
+| https://code.claude.com/docs/en/model-config.md | model-config | Modelo por defecto por plan y proveedor (§8) | 2026-12-22 |

@@ -47,8 +47,9 @@ def main():
     if not previo:
         print("Sin estado previo: leer el sitio completo y luego --marcar.")
     else:
-        cambios = ([f"NUEVO: {RAW}{p}" for p in sorted(actual.keys() - previo.keys())]
-                   + [f"MODIFICADO: {RAW}{p}" for p in sorted(p for p in actual.keys() & previo.keys() if actual[p] != previo[p])]
+        # El SHA va a la bitácora: distingue lo ya leído de un cambio posterior del mismo archivo.
+        cambios = ([f"NUEVO: {RAW}{p} @{actual[p][:7]}" for p in sorted(actual.keys() - previo.keys())]
+                   + [f"MODIFICADO: {RAW}{p} @{actual[p][:7]}" for p in sorted(p for p in actual.keys() & previo.keys() if actual[p] != previo[p])]
                    + [f"ELIMINADO: {p}" for p in sorted(previo.keys() - actual.keys())])
         print("\n".join(cambios) or "Sin novedades.")
     if "--marcar" in args:

@@ -86,9 +86,9 @@ cabecera de origen y su rotación en `aws-secrets-manager`; el bucket web en `aw
 | Coincidencia de texto | 2 (exacta, prefijo, sufijo) o 10 (contiene); +10 por transformación | WAF/waf-rule-statement-type-string-match.html |
 | Inspección de cuerpo en CloudFront | 16 KB por defecto, hasta 64 KB | WAF/web-acl-setting-body-inspection-limit.html |
 | Precio WAF hasta 2027-01-31 | 5 USD/ACL/mes + 1 USD/regla/mes + 0,60 USD/millón; +0,20 USD/millón por cada 500 WCU sobre 1 500 | https://aws.amazon.com/waf/pricing/ |
-| Precio WAF desde 2027-02-01 | Sin cargo por ACL, regla, WCU ni cuerpo; sigue 0,60 USD/millón | misma |
-| Ejemplo: 1 ACL + 5 reglas | ≈ 10 USD/mes fijos + peticiones; desde febrero 2027 solo peticiones | cálculo con las filas anteriores |
-| Bot Control Common | 10 USD/ACL/mes + 1 USD/millón tras 10 M gratis | https://aws.amazon.com/waf/pricing/ |
+| Precio WAF desde 2027-02-01 | Sin cargo por ACL, regla, WCU ni cuerpo; 0,01 USD/h por recurso asociado (≈ 7,30 USD/mes) + 0,60 USD/millón; grupos premium +5 USD/millón (leído el 2026-12-22) | misma |
+| Ejemplo: 1 ACL + 5 reglas | ≈ 10 USD/mes fijos + peticiones; desde febrero 2027 ≈ 7,30 USD/mes por recurso + peticiones | cálculo con las filas anteriores |
+| Bot Control Common | Hasta 2027-01-31: 10 USD/ACL/mes + 1 USD/millón tras 10 M gratis; después, incluido en la tarifa base | https://aws.amazon.com/waf/pricing/ |
 | CSP en una response headers policy | 1 783 caracteres | CF/understanding-response-headers-policies.html |
 | PriceClass_100 | EE. UU., México, Canadá, Europa, Israel, Türkiye; **sin Sudamérica** | https://aws.amazon.com/cloudfront/pricing/pay-as-you-go/ |
 | CloudFront pago por uso | Gratis: 1 TB y 10 M peticiones al mes; luego ≈ 0,085 USD/GB (EE. UU./Europa), 0,110 (Sudamérica) | misma |

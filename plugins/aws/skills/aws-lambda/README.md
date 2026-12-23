@@ -8,7 +8,7 @@ Especialista en AWS Lambda. Úsala al revisar, cambiar o depurar funciones Lambd
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`aws`](../../README.md) | 54 | 2029-04-30 |
+| [`aws`](../../README.md) | 54 | 2026-11-27 |
 
 ## Instalación
 

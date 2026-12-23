@@ -23,6 +23,7 @@ salidas de la VPC en `aws-vpc`; nombres y rotación de secretos en `aws-secrets-
 
 Código
 1. Crea clientes SDK y conexiones fuera del handler y reutilízalos; no guardes datos de usuario en el entorno.
+   Excepción: con Aurora a mínimo 0 ACU, cierra la conexión en cada invocación o la base no pausa (`aws-aurora-serverless` §2.4).
    (fuente: https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html)
 2. Empaqueta el SDK que usa el código (boto3, `@aws-sdk/*`); el del runtime cambia sin aviso.
    (fuente: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)

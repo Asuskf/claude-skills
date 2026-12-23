@@ -4,13 +4,13 @@
 
 **DAX**
 
-Especialista en el lenguaje DAX (Power BI, Analysis Services, Fabric, Power Pivot). Cárgala antes de escribir o corregir cualquier fórmula DAX, aunque sea una medida corta: trae trampas que la memoria no cubre. Úsala para escribir, revisar, depurar u optimizar medidas, columnas y tablas calculadas, consultas DAX (DEFINE, EVALUATE) y funciones definidas por el usuario. Cubre contextos de fila y filtro, CALCULATE y sus modificadores, iteradores, funciones de ventana, inteligencia de tiempo clásica o por calendario, BLANK y errores.
+Especialista en el lenguaje DAX (Power BI, Analysis Services, Fabric, Power Pivot). Cárgala antes de escribir o corregir cualquier fórmula DAX, aunque sea una medida corta; trae trampas que la memoria no cubre. Úsala para escribir, revisar, depurar u optimizar medidas, columnas y tablas calculadas, consultas DAX (DEFINE, EVALUATE) y funciones definidas por el usuario. Cubre contextos de fila y filtro, CALCULATE y sus modificadores, iteradores, funciones de ventana, inteligencia de tiempo clásica o por calendario, BLANK y errores.
 
 El modelo (estrella, relaciones, RLS), los modos de almacenamiento y la herramienta DAX query view están en `power-bi`.
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`datos-microsoft`](../../README.md) | 93 | 2026-12-02 |
+| [`datos-microsoft`](../../README.md) | 96 | 2026-12-22 |
 
 ## Instalación
 

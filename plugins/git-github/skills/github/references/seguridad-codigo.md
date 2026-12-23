@@ -31,8 +31,7 @@ Si no está decidida la visibilidad de cada repo: pregúntala antes de proponer 
    bloques del mismo ecosistema no pueden solapar directorios.
    (fuente: https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference)
 5. **Saber qué cubre cada ecosistema.** Terraform: version updates sí, **security updates no**; soporta módulos del
-   Registry o de Git público y proveedores. Docker y docker-compose: version updates sí, security updates no (la
-   tabla se leyó mal; confirmar). npm, pip, uv y github-actions: ambos.
+   Registry o de Git público y proveedores. Docker y docker-compose: version updates sí, security updates no. npm, pip, uv y github-actions: ambos.
    (fuente: https://docs.github.com/en/code-security/dependabot/ecosystems-supported-by-dependabot/supported-ecosystems-and-repositories)
 6. **Agrupar para no ahogarse en PR.** `groups` con `patterns`, `exclude-patterns`, `dependency-type`
    (`production`/`development`, solo npm, pip y otros), `update-types` (`patch`, `minor`, `major`) y `applies-to`
@@ -137,9 +136,10 @@ Si no está decidida la visibilidad de cada repo: pregúntala antes de proponer 
 
 ### Política, reporte privado y advisories
 
-29. **`SECURITY.md` con versiones soportadas y cómo reportar.** Se crea desde Security > Security policy. Ubicación
-    válida (raíz, `docs/`, `.github/`) y default de organización vía repo `.github`: **POR VERIFICAR** (la página leída
-    no lo dice). (fuente: https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository)
+29. **`SECURITY.md` con versiones soportadas y cómo reportar.** Se crea desde Security > Security policy. Ubicación:
+    `.github/`, raíz o `docs/`; el default de la organización sale de un repo público `.github` y vale también en
+    privados. (fuente: https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository,
+    https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file)
 30. **Private vulnerability reporting en repos públicos.** Botón "Report a vulnerability" en Advisories; formulario
     propio en `.github/VULNERABILITY_REPORT.yml`; se puede exigir CWE y limitar reportes por día. Lo activan owners y
     admins. En privados: **POR VERIFICAR**.

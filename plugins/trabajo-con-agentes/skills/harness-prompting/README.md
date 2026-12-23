@@ -4,7 +4,7 @@
 
 **Harness prompting**
 
->
+Mejora prompts y la forma de trabajar con Claude Code aplicando Harness Engineering: diagnóstico por capas, definición de "hecho" verificable, alcance WIP=1, feature lists, handoff entre sesiones, maker/checker, /goal y loops, grafos. Se mantiene al día sola, revisando cambios en el sitio Learn Harness Engineering (walkinglabs) y refinando sus referencias. Úsala al escribir o revisar un prompt o un encargo a un agente, al planear una sesión o una tarea larga o multisesión, al preparar trabajo autónomo (/goal, /loop, subagentes, workflows), al cerrar una sesión o pedir un handoff, cuando el agente "dice que terminó y no", se dispersa o pierde el hilo entre sesiones, o cuando pidan "mejora este prompt", "¿cómo le pido esto a Claude?", "arma el goal", "prompt de revisor", "handoff" o "actualiza harness-prompting".
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|

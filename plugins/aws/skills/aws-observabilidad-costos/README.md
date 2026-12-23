@@ -4,11 +4,11 @@
 
 **AWS observabilidad y costos**
 
-Especialista en observabilidad y control de costos en AWS. Úsala al agregar o revisar alarmas de CloudWatch (Lambda, API, SQS, Pipe, DynamoDB, Aurora, GameLift), el tema SNS de alertas, su cifrado KMS y sus correos, la retención de logs, AWS Budgets (general y por grupo), la facturación por producto (etiqueta de costo, Cost Category, split charge), Cost Anomaly Detection o el plan de AWS Backup (vault, Vault Lock, copia entre regiones, DynamoDB y Aurora). Frases que la disparan "agrega una alarma", "no me llegan las alertas", "la alarma no avisa", "treat_missing_data", "alias/aws/sns", "el presupuesto no notifica", "cuánto cuesta esto", "presupuesto por grupo", "activar la etiqueta de costo", "Cost Category en una cuenta miembro", "anomalías de costo", "retención de logs", "respaldo diario", "vault lock", "Backup continuo de Aurora", "copia de backups a otra región", "revisa el módulo de observabilidad".
+Especialista en observabilidad y control de costos en AWS. Úsala al agregar o revisar alarmas de CloudWatch (Lambda, API, SQS, Pipe, DynamoDB, Aurora, GameLift), el tema SNS de alertas, su cifrado KMS y sus correos, la retención de logs, AWS Budgets (general y por grupo), la facturación por producto (etiqueta de costo, Cost Category, split charge), Cost Anomaly Detection o el plan de AWS Backup (vault, Vault Lock, copia entre regiones, DynamoDB y Aurora).
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`aws`](../../README.md) | 0 | 2026-11-28 |
+| [`aws`](../../README.md) | 34 | 2026-12-22 |
 
 ## Instalación
 
@@ -21,12 +21,28 @@ Especialista en observabilidad y control de costos en AWS. Úsala al agregar o r
 
 Claude la carga sola cuando el pedido coincide con su descripción. Frases que la disparan:
 
-- (ver la `description` en `SKILL.md`)
+- "agrega una alarma"
+- "no me llegan las alertas"
+- "la alarma no avisa"
+- "treat_missing_data"
+- "alias/aws/sns"
+- "el presupuesto no notifica"
+- "cuánto cuesta esto"
+- "presupuesto por grupo"
+- "activar la etiqueta de costo"
+- "Cost Category en una cuenta miembro"
+- "anomalías de costo"
+- "retención de logs"
+- "respaldo diario"
+- "vault lock"
+- "Backup continuo de Aurora"
+- "copia de backups a otra región"
+- "revisa el módulo de observabilidad"
 
 Para forzarla:
 
 ```text
-/aws:aws-observabilidad-costos <tu pedido>
+/aws:aws-observabilidad-costos agrega una alarma
 ```
 
 ## Qué contiene

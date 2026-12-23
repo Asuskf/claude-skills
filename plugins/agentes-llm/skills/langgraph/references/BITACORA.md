@@ -25,4 +25,4 @@ Listó check_updates.py: ...
 
 ## Sin revisión en curso
 
-Última cerrada: 2026-12-12, langgraph 1.3.3 y langchain 1.6.0, colmena de 5 lectores y juez Opus (ver `REFINAMIENTOS.md`).
+Última cerrada: 2026-12-19, langgraph 1.3.5 y langchain 1.7.0, colmena de 4 lectores y juez Opus (ver `REFINAMIENTOS.md`).

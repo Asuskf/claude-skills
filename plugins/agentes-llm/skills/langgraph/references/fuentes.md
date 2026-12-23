@@ -59,5 +59,13 @@ Base: `https://docs.langchain.com/oss/python/`.
 | https://github.com/langchain-ai/docs/commit/83b71f0579ae1e07fca3c471f3a22053b260af47 | docs, middleware built-in | `ToolSearchMiddleware` | 2026-12-12 |
 | https://github.com/langchain-ai/docs/commit/4cf60d7b0d3e739443d513f4bb5e6a0f178b9734 | docs, middleware built-in | `ModelFallbackMiddleware(fallback_on=...)` | 2026-12-12 |
 | https://github.com/langchain-ai/docs/commit/21659d735f0501fd8282bcffa693be684e52f939 | docs, deepagents overview | Caché de prompts solo con `ChatAnthropic` | 2026-12-12 |
-| https://github.com/langchain-ai/langgraph/releases | langgraph 1.3.0–1.3.3, checkpointsqlite 3.2.0 | Python 3.11, deprecación de v3, serialización | 2026-12-12 |
-| https://github.com/langchain-ai/langchain/releases | langchain 1.6.0, langchain-anthropic 1.9.1 | Tool search, `fallback_on`, señal de fin obligatoria | 2026-12-12 |
+| https://github.com/langchain-ai/docs/commit/895b41bced4eb27072976a279054afa1a775ba53 | docs, middleware built-in | `PIIMiddleware` redacta antes del estado desde langchain 1.7.0 | 2026-12-19 |
+| https://github.com/langchain-ai/docs/commit/8cce8587d9e592bd7a7be7620f77f9e8e9fd7321 | docs, deepagents overview | Caché con `langsmith:anthropic/...` en Python (deepagents>=0.7.50) | 2026-12-19 |
+| https://github.com/langchain-ai/docs/commit/9c3535576fac6d1df8196ad04a24d293ed9aafa0 | docs, checkpointers/add-memory | metadata: `parents` en vez de `writes`, `source="fork"` | 2026-12-19 |
+| https://github.com/langchain-ai/langgraph/pull/10205 | langgraph 1.3.4 | `step_timeout` deprecado; usar `ainvoke`/`astream` o `timeout` por nodo | 2026-12-19 |
+| https://github.com/langchain-ai/langgraph/releases | langgraph 1.3.0–1.3.5, checkpointsqlite 3.2.0 | Python 3.11, deprecación de v3, serialización, `step_timeout` | 2026-12-19 |
+| https://github.com/langchain-ai/langchain/releases | langchain 1.6.0–1.7.0, langchain-anthropic 1.9.1 | Tool search, `fallback_on`, PII antes del estado, hooks v3 deprecados | 2026-12-19 |
+| https://docs.langchain.com/oss/python/langgraph/graph-api.md | Graph API | `recursion_limit` por defecto y dónde va | 2026-12-22 |
+| https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off | Turn off thinking | Haiku 5.5 acepta `disabled` con effort `high` o menor | 2026-12-22 |
+| https://raw.githubusercontent.com/walkinglabs/learn-harness-engineering/main/docs/en/lectures/lecture-14-graph-engineering/index.md | Lección 14: Graph Engineering | Los cinco criterios y el "al menos tres" | 2026-12-22 |
+| https://duckdb.org/docs/2.0/operations_manual/securing_duckdb/overview.html | Securing DuckDB | `read_csv` y `read_text` leen archivos locales; `enable_external_access = false` lo corta | 2026-12-22 |

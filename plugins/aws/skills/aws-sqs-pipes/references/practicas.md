@@ -68,6 +68,10 @@ Cada práctica: regla, porqué y fuente. Leídas el 2026-11-20; releídas el 202
 ### C1. Retry policy finita y DLQ
 - Regla: fijar `maximum_retry_attempts`, `maximum_record_age_in_seconds` menor que la retención del stream (24 h) y
   `dead_letter_config` (SQS estándar o SNS; FIFO no). El rol necesita `sqs:SendMessage` sobre la DLQ.
+- **Ojo:** el mensaje de esta DLQ trae metadatos (shard, ARN del stream), no el registro: no sirve hacer redrive a la
+  cola. Hay que leer el registro del stream antes de 24 h o reconstruirlo desde la tabla. Usa una DLQ distinta de la de
+  la cola, con alarma propia. (fuente, un patrón de AWS Solutions; la guía de Pipes no detalla el mensaje:
+  https://docs.aws.amazon.com/solutions/latest/constructs/aws_dynamodbstreams_pipes_stepfunctions.html, 2026-12-22)
 - Porqué: por defecto ambos valen -1 (infinito). Rangos: reintentos -1 a 10 000; edad -1 a 604 800 s. Los errores
   del cliente (permisos, recurso ausente) se reintentan hasta caducar en el origen. La página del origen DynamoDB lo
   recomienda: entrega a SQS al menos una vez y sugiere una edad máxima menor que la retención del stream. Ante 4xx casi continuos la pipe puede deshabilitarse sola (`StateReason`). Un registro

@@ -8,7 +8,7 @@ Especialista en Amazon Bedrock AgentCore Runtime y Amazon ECR. Úsala al revisar
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`aws`](../../README.md) | 29 | 2026-11-27 |
+| [`aws`](../../README.md) | 31 | 2026-12-22 |
 
 ## Instalación
 

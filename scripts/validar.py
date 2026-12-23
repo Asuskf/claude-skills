@@ -6,7 +6,7 @@
 Reglas (ver CONTRIBUTING.md):
 - Cada plugin de `.claude-plugin/marketplace.json` existe en `plugins/<nombre>/` con `.claude-plugin/plugin.json`.
 - Cada skill vive en `plugins/<plugin>/skills/<skill>/SKILL.md`, con frontmatter `name` igual a la carpeta y una
-  `description` de menos de 1000 caracteres.
+  `description` de menos de 1000 caracteres; sin ': ' ni ' #' en valores sin comillas (YAML inválido).
 - SKILL.md de menos de 200 líneas; el detalle va en `references/`.
 - Si la skill tiene `references/`, incluye `fuentes.md` (de dónde sale cada práctica).
 - Ningún archivo contiene marcadores de contenido privado de un proyecto (ver PRIVADO).
@@ -39,15 +39,43 @@ LIMITE_DESC = 1000
 
 
 def frontmatter(texto: str) -> dict[str, str]:
+    r"""Campos del frontmatter; une los valores de varias líneas (`description: >`).
+
+    >>> frontmatter("---\nname: x\ndescription: >\n  Hace algo.\n  Úsala ya.\n---\n")
+    {'name': 'x', 'description': 'Hace algo. Úsala ya.'}
+    """
     m = re.match(r"---\r?\n(.*?)\r?\n---", texto, re.S)
-    if not m:
-        return {}
     campos: dict[str, str] = {}
-    for linea in m.group(1).splitlines():
-        if ":" in linea and not linea.startswith((" ", "\t")):
-            k, v = linea.split(":", 1)
-            campos[k.strip()] = v.strip().strip('"')
+    clave = ""
+    for linea in (m.group(1).splitlines() if m else []):
+        if linea.startswith((" ", "\t")):
+            if clave:
+                campos[clave] = f"{campos[clave]} {linea.strip()}".strip()
+        elif ":" in linea:
+            clave, valor = (parte.strip() for parte in linea.split(":", 1))
+            campos[clave] = "" if valor in {">", ">-", "|", "|-"} else valor.strip('"')
     return campos
+
+
+def primera_frase(desc: str) -> str:
+    """Lo que hace la skill, sin la lista de disparadores; "p. ej." no termina la frase.
+
+    >>> primera_frase("Cubre bases (p. ej. Aurora) y colas. Se dispara con x.")
+    'Cubre bases (p. ej. Aurora) y colas.'
+    """
+    return re.split(r"(?<=\.)(?<!p\. ej\.)\s(?=[A-ZÁÉÍÓÚ¿])", desc, maxsplit=1)[0]
+
+
+def yaml_ambiguo(texto: str) -> bool:
+    r"""True si un valor sin comillas lleva ': ' o ' #': es YAML inválido o cortado, y la skill puede cargar sin campos.
+
+    >>> yaml_ambiguo("---\ndescription: Spark a fondo: otra skill\n---\n")
+    True
+    >>> yaml_ambiguo("---\ndescription: >\n  Spark a fondo: otra skill\n---\nnota: a: b\n")
+    False
+    """
+    cabecera = re.split(r"\r?\n---", texto, maxsplit=1)[0]
+    return bool(re.search(r"^[\w-]+: (?![\"'>|\[{]).*(?:: | #)", cabecera, re.M))
 
 
 def main() -> int:
@@ -77,6 +105,8 @@ def main() -> int:
             desc = fm.get("description", "")
             if fm.get("name") != skill.name:
                 errores.append(f"{nombre}/{skill.name}: name '{fm.get('name')}' distinto de la carpeta")
+            if yaml_ambiguo(texto):
+                errores.append(f"{nombre}/{skill.name}: valor sin comillas con ': ' o ' #' en el frontmatter (YAML inválido)")
             if not desc or len(desc) >= LIMITE_DESC:
                 errores.append(f"{nombre}/{skill.name}: description vacía o de {len(desc)} caracteres")
             if len(texto.splitlines()) >= LIMITE_LINEAS:
@@ -90,8 +120,7 @@ def main() -> int:
                     for n, linea in enumerate(f.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
                         if PRIVADO.search(linea):
                             errores.append(f"{f.relative_to(RAIZ)}:{n}: contenido privado de un proyecto")
-            # Primera frase de la description: lo que hace, sin la lista de disparadores.
-            resumen = re.split(r"(?<=\.)\s", desc, maxsplit=1)[0].replace("|", "\\|")
+            resumen = primera_frase(desc).replace("|", "\\|")
             filas.append(f"| [`{nombre}:{skill.name}`](plugins/{nombre}/skills/{skill.name}/SKILL.md) | {resumen} |")
             total += 1
     catalogo = "\n".join([INICIO, f"\n{total} skills en {len(market['plugins'])} plugins.", *filas, "", FIN])

@@ -8,7 +8,7 @@ Especialista en la cadena stream de DynamoDB → EventBridge Pipe con filtro →
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`aws`](../../README.md) | 35 | 2026-11-28 |
+| [`aws`](../../README.md) | 36 | 2026-12-22 |
 
 ## Instalación
 

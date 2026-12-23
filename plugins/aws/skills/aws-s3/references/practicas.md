@@ -133,7 +133,8 @@ Cada práctica: regla, porqué y fuente. Leídas el 2026-11-20; precios revisado
   exista una configuración de lifecycle, no qué expira. Si se añade versionado a un
   bucket que ya expiraba objetos, hay que añadir expiración de no actuales para mantener el borrado permanente.
 - **Comportamiento:** en buckets versionados, `Expiration` solo crea un delete marker sobre la versión actual. Una
-  política de bucket no frena al lifecycle. Un objeto recibe una acción por día; borrar gana a transicionar.
+  política de bucket no frena al lifecycle. Un objeto recibe una acción por día; el borrado permanente gana a
+  transicionar, pero transicionar gana a crear un delete marker.
   Las reglas aplican también a objetos ya existentes. No se cobra el tiempo tras la fecha de expiración.
 - **Mínimos:** expirar antes de 30 d en Standard-IA/One Zone-IA, 90 d en Glacier Flexible o 180 d en Deep Archive
   cobra el mínimo.
@@ -204,8 +205,10 @@ Cada práctica: regla, porqué y fuente. Leídas el 2026-11-20; precios revisado
 - Destino en la misma región y cuenta, con SSE-S3 (no KMS), sin Object Lock ni retención por defecto, sin Requester
   Pays, distinto del origen (si no, bucle). Permiso vía política a `logging.s3.amazonaws.com`; con ACL apagadas no
   sirven *target grants*.
-- Alternativa: entregar los server access logs a CloudWatch Logs en vez de a un bucket (página `sal-cw-enabling`;
-  detalle y precio **POR VERIFICAR**).
+- Alternativa: entregarlos a un log group de la misma región (`put-delivery-source` con `S3_SERVER_ACCESS_LOGS`,
+  `put-delivery-destination`, `create-delivery`; permiso `s3:AllowVendedLogDeliveryForResource`). Admite KMS; tarda
+  15-20 min en propagarse y no trae histórico. Se paga la ingesta de CloudWatch Logs.
+  (https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-cw-enabling.html, 2026-12-22)
 - Data events de CloudTrail: 0,10 USD por 100 000 eventos entregados (https://aws.amazon.com/cloudtrail/pricing/).
 - Fuente: https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-server-access-logging.html
 

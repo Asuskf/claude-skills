@@ -87,6 +87,9 @@ no leída completa).
 | https://learn.microsoft.com/en-us/fabric/admin/service-admin-portal-developer | Developer admin settings | Defaults: SP llaman APIs encendido; SP crean workspaces apagado | 2026-11-27 |
 | https://learn.microsoft.com/en-us/fabric/admin/service-admin-portal-export-sharing | Export and sharing tenant settings | Defaults explícitos solo de algunos ajustes; Publish to web y External data sharing sin default escrito | 2026-11-27 |
 | https://learn.microsoft.com/en-us/fabric/admin/service-admin-portal-onelake | OneLake tenant settings | Sin default escrito para apps externas; SAS de usuario delegado ≤ 1 h | 2026-11-27 |
+| https://learn.microsoft.com/en-us/fabric/enterprise/on-demand-billing | On-demand billing (F0, preview) | Sin CU aprovisionadas, tope de gasto, cuándo usarla | 2026-12-22 |
+| https://learn.microsoft.com/en-us/fabric/enterprise/on-demand-billing-meters-multipliers | On-demand meters and multipliers | Multiplicadores de 1 a 3× (Power BI, 3×) | 2026-12-22 |
+| https://learn.microsoft.com/en-us/power-bi/developer/embedded/embedded-capacity | Capacity and SKUs in embedded analytics | Trial F4 o F64 según asignación | 2026-12-22 |
 
 ## Resueltos en el refinamiento
 

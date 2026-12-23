@@ -60,6 +60,7 @@
 | https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/v6.74.0/website/docs/r/gamelift_build.html.markdown | aws_gamelift_build 6.74.0 | Sigue sin `server_sdk_version` | 2026-11-27 |
 | https://raw.githubusercontent.com/hashicorp/terraform-provider-awscc/main/docs/resources/gamelift_fleet.md | awscc_gamelift_fleet | `locations[].location_capacity`, `scaling_policies`, `apply_capacity`; primer nivel deprecado | 2026-11-27 |
 | https://raw.githubusercontent.com/hashicorp/terraform-provider-awscc/main/docs/resources/gamelift_build.md | awscc_gamelift_build | `server_sdk_version` opcional | 2026-11-27 |
+| https://docs.aws.amazon.com/gameliftservers/latest/developerguide/ddos-protection-player-gateway.html | DDoS protection with player gateway | Solo para tráfico UDP | 2026-12-22 |
 
 Revisión 2026-11-27 (refinamiento): se releyeron cuotas (sin cambios; se suman EBS 50 GB y 1 000 builds),
 api-limits-common, fleets-capacity-limits y monitoring-cloudwatch (`PercentAvailableGameSessions` solo `Average`).

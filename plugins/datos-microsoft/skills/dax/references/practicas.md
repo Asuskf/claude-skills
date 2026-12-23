@@ -203,6 +203,9 @@ año fiscal desde el 1 de julio; fuente: `dax-sample-model`).
 - Hay dos formas: **clásica** (recibe una columna de fechas) y **basada en calendario** (recibe una referencia de
   calendario). Dan resultados distintos en bisiestos: 29 feb 2008 menos un año da 1 mar 2007 con calendario y
   28 feb 2007 en la clásica. (fuente: `dateadd-function-dax`, `sameperiodlastyear-function-dax`)
+- Los calendarios siguen en preview: activar *Enhanced DAX Time Intelligence* en Desktop. No van con conexión en vivo ni
+  modelos compuestos, no se crean en el servicio y sus funciones no se anidan. (fuente:
+  https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-time-intelligence, 2026-12-22)
 - Las funciones de semana (DATESWTD, TOTALWTD, STARTOFWEEK, ENDOFWEEK, NEXTWEEK, PREVIOUSWEEK, OPENINGBALANCEWEEK,
   CLOSINGBALANCEWEEK) solo funcionan con calendario; llegaron en septiembre de 2025. (fuente: `dateswtd-function-dax`,
   `new-dax-functions`)
@@ -353,8 +356,10 @@ DATESYTD, TOTALYTD, PARALLELPERIOD, SAMEPERIODLASTYEAR, DATESINPERIOD, DATESWTD)
 | ene. 2024 | FIRST, LAST, NEXT, PREVIOUS (solo visual calculations) |
 | 2023 | MATCHBY, RANK, ROWNUMBER, LINEST, LINESTX |
 
-La página no da estado preview o GA de ninguna. TEXTCONTAINS, TEXTSIMILARITY y TABLEOF no se leyeron:
-**POR VERIFICAR** su sintaxis antes de usarlas.
+La página no da estado preview o GA de ninguna. `TABLEOF(<columna, medida o calendario>)` devuelve una referencia de
+tabla. `TEXTCONTAINS(<columna>, <texto>[, TEXTMATCHING|FUZZYMATCHING|PHRASEMATCHING])` va con Import, Dual o Direct Lake y
+no ignora tildes. (fuente: `tableof-function-dax`, `textcontains-function-dax`, 2026-12-22) TEXTSIMILARITY no se leyó:
+**POR VERIFICAR** su sintaxis antes de usarla.
 
 ## 13. Contradicciones y huecos (POR VERIFICAR)
 

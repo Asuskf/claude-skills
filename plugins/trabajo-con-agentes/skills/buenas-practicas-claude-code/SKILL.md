@@ -33,6 +33,8 @@ python -I "${CLAUDE_SKILL_DIR}/scripts/check_updates.py" --si-toca
 - Si no imprime nada, la última revisión tiene menos de 7 días: pasar al paso 2.
 - Con `actualizar` como argumento, o si el usuario lo pide, correrlo sin `--si-toca`.
 - Si lista novedades, hacer el paso 1 antes de responder. Si no hay novedades, correr `--marcar` y seguir.
+- Si falla, decirlo, seguir con lo local y no correr `--marcar`. Un `AVISO` se le cuenta al usuario: esa fuente conserva
+  su última base y las demás sí se marcan.
 
 ## Paso 1: refinar con lo nuevo
 
@@ -73,8 +75,10 @@ ahí.
    con evidencia (cita de la fuente), no una aprobación: afirmación sin respaldo, fuente mal citada, práctica que
    debilita garantías, contradicción con otra sección. Se corrige o se descarta cada hallazgo, y el veredicto queda
    en la bitácora. Si se corrigió un hallazgo alto, un segundo juez Opus nuevo revisa el diff final.
-5. Registrar el cambio en `references/REFINAMIENTOS.md` (fecha, versión, qué cambió y por qué) y
-   `check_updates.py --marcar` para guardar el estado. Cerrar la bitácora: "sin revisión en curso".
+5. Registrar el cambio en `references/REFINAMIENTOS.md` (fecha, versión, qué cambió y por qué). Antes de `--marcar`,
+   correr el script sin flags: si lista algo que no está en la bitácora, leerlo primero. Después,
+   `check_updates.py --marcar` para guardar el estado; lo que su salida liste de más también se lee. Cerrar la
+   bitácora: "sin revisión en curso".
 6. Decirle al usuario en 2 o 3 líneas qué se refinó.
 
 **Seguridad del auto-refinado** (no negociable):

@@ -82,14 +82,15 @@ Formato: regla · porqué · fuente. Esquema Terraform: proveedor AWS 6.73.0 (`t
 - **`data_deletion_policy`:** `DELETE` (defecto) borra los vectores al borrar KB o data source; `RETAIN` los deja.
   (fuente: s3/s3-vectors-bedrock-kb.html)
 - **Archivos dentro del límite de archivos y MB por archivo** que se rastrean. La guía remite a las cuotas de KB en
-  la General Reference (`general/latest/gr/bedrock.html`); valor POR VERIFICAR allí o en Service Quotas.
-  (fuente: br/s3-data-source-connector.html, br/quotas.html)
+  la General Reference: 5 000 000 archivos y 100 GB por job, 50 MB por archivo de texto, 1 job a la vez por KB. (fuente:
+  https://docs.aws.amazon.com/general/latest/gr/bedrock.html, 2026-12-22; br/s3-data-source-connector.html, br/quotas.html)
 - **Managed Knowledge Base (alternativa recomendada por AWS).** Bedrock gestiona almacén, ingesta, embeddings y
   reranking con modelos propios "at no extra cost"; búsqueda híbrida y agéntica; 7 conectores; chunking por defecto o
   fixed-size. Si se trae embedding propio debe ser float32 de 1 024 dimensiones (Titan v2 encaja). La
-  Customer-managed deja elegir y gestionar el vector store. Pasar de una a otra es decisión de arquitectura: precio
-  de la Managed, recurso Terraform y regiones son POR VERIFICAR (kb-managed-regions, kb-managed-quotas no leídas).
-  (fuente: br/kb-build-managed.html, br/s3-data-source-connector.html)
+  Customer-managed deja elegir y gestionar el vector store. Pasar de una a otra es decisión de arquitectura. La
+  Managed cuesta 5,00 USD/GB-mes y 1,00 USD/1 000 Retrieve, y está en us-east-1 y us-west-2, entre otras (2026-12-22);
+  recurso Terraform POR VERIFICAR. (fuente: https://aws.amazon.com/bedrock/pricing/, br/kb-managed-regions.html,
+  br/kb-build-managed.html, br/s3-data-source-connector.html)
 
 ## 5. Consulta (Retrieve) y reranking
 
@@ -104,7 +105,8 @@ Formato: regla · porqué · fuente. Esquema Terraform: proveedor AWS 6.73.0 (`t
   us-east-1). Cohere exige `aws-marketplace:ViewSubscriptions` y `Subscribe`. (fuente: br/rerank.html,
   br/rerank-supported.html, br/rerank-prereq.html)
 - **Permisos de rerank en Retrieve:** el que llama necesita `bedrock:Retrieve`; el rol de servicio de la KB,
-  `bedrock:Rerank` y `bedrock:InvokeModel` del reranker. (fuente: br/rerank-prereq.html)
+  `bedrock:Rerank` y `bedrock:InvokeModel` del reranker. En `RetrieveAndGenerate`, esos dos también los necesita quien
+  llama. (fuente: br/rerank-prereq.html)
 
 ## 6. Modelos, IDs y cross-Region inference
 
@@ -126,6 +128,10 @@ Formato: regla · porqué · fuente. Esquema Terraform: proveedor AWS 6.73.0 (`t
   `foundation-model/anthropic.*` lo cubre. Opus 5.5 piensa siempre (adaptive thinking; effort por defecto medium);
   Sonnet 5.5, effort por defecto high. Elegir y medir costo es decisión del equipo. (fuente:
   br/model-card-anthropic-claude-opus-5-5.html, br/model-card-anthropic-claude-sonnet-5-5.html)
+- **Opus 5.6 y Sonnet 5.6** (lanzados 2026-12-21, EOL no antes de 2027-12-21): `us.anthropic.claude-opus-5-6` y
+  `us.anthropic.claude-sonnet-5-6`; burndown 10x; `temperature` 1.0 o `top_p` 0.99, o ninguno; admiten batch. Opus 5.6 exige retención
+  `aws_review` (hasta 30 días) salvo ZDR: revisarlo si hay datos personales. (fuente:
+  br/model-card-anthropic-claude-opus-5-6.html, br/model-card-anthropic-claude-sonnet-5-6.html, 2026-12-22)
 - **Pedir aumento de cuota no sirve para modelos Legacy.** (fuente: br/quotas-runtime.html)
 - **Geográfico vs global:** geográfico (`us.`) mantiene datos en la geografía; global ruta a cualquier región
   comercial y cuesta ≈ 10 % menos. Sin costo extra por enrutar; el precio es el de la región origen. CloudTrail
@@ -148,9 +154,10 @@ Formato: regla · porqué · fuente. Esquema Terraform: proveedor AWS 6.73.0 (`t
   br/conversation-inference.html, model cards de Opus 5.5 y Sonnet 5.5)
 - **Permisos:** Converse = `bedrock:InvokeModel`; ConverseStream = `bedrock:InvokeModelWithResponseStream`. (fuente:
   br/conversation-inference.html)
-- **Salida estructurada** de un juez (JSON con una puntuación por criterio): usar `toolConfig` o structured outputs y
-  validar con esquema; revisar `stopReason` (`max_tokens` = respuesta cortada). (fuente: br/conversation-inference.html,
-  br/batch-inference.html)
+- **Salida estructurada** de un juez (JSON con una puntuación por criterio): usar structured outputs y validar
+  con esquema; en Opus y Sonnet 5.5 y 5.6 no se puede forzar una tool (`tool_choice` solo `auto` o `none`). Revisar
+  `stopReason` (`max_tokens` = respuesta cortada). (fuente: br/conversation-inference.html, br/batch-inference.html,
+  br/model-card-anthropic-claude-opus-5-5.html, 2026-12-22)
 - **El campo `name` de un documento admite prompt injection;** usar nombres neutros. La entrada del usuario también
   es no confiable. (fuente: br/conversation-inference.html)
 
@@ -163,9 +170,8 @@ Formato: regla · porqué · fuente. Esquema Terraform: proveedor AWS 6.73.0 (`t
 - **Valores por defecto de TPM/RPM:** no hay una cifra fija que copiar: AWS puede asignar a la cuenta menos que el
   default según región, antigüedad o historial. Leer el valor aplicado en Service Quotas (Amazon Bedrock) de la
   cuenta antes de fijar la concurrencia de quien llama. (fuente: br/quotas.html)
-- **Burndown de salida:** 1 token de salida consume 5 de cuota en Claude ≤ 4.7 (Opus 4.5, Sonnet 4.5), 10 en Opus 5.5,
-  Opus 5 y Sonnet 5, 15 en Claude 4.8. Sonnet 5.5 no aparece en la lista: POR VERIFICAR en su model card o Service
-  Quotas. Al empezar se descuenta `entrada + max_tokens`; al final, `InputTokenCount + CacheWriteInputTokenCount +
+- **Burndown de salida:** 1 token de salida consume 5 de cuota en Claude ≤ 4.7 (Opus 4.5, Sonnet 4.5), 10 en Opus y
+  Sonnet 5, 5.5 y 5.6, 15 en Claude 4.8 (5.5 y 5.6, según su model card, 2026-12-22). Al empezar se descuenta `entrada + max_tokens`; al final, `InputTokenCount + CacheWriteInputTokenCount +
   OutputTokenCount × burndown`. Las lecturas de caché no cuentan. Solo se factura lo usado. (fuente:
   br/quotas-token-burndown.html)
 - **Embeddings se limitan por RPM**, no TPM: la duración de la ingesta de un corpus depende de la RPM de Titan v2.
@@ -209,9 +215,8 @@ Formato: regla · porqué · fuente. Esquema Terraform: proveedor AWS 6.73.0 (`t
 - Asíncrono: JSONL en S3, salida en S3; formato InvokeModel o Converse. Con Converse no admite tool calling (usar
   InvokeModel nativo). Eventos de estado por EventBridge. Uso típico: reprocesar un histórico (p. ej. si cambia una
   rúbrica), no para peticiones en vivo. (fuente: br/batch-inference.html)
-- **Disponibilidad por modelo:** la model card de Opus 5.5 y Sonnet 5.5 no marca Batch entre sus service tiers. Con
-  ellos, el plan de reprocesado masivo debe usar on-demand con concurrencia baja o confirmar Batch en otro modelo.
-  (fuente: model cards de Opus 5.5 y Sonnet 5.5)
+- **Disponibilidad por modelo:** Opus 5.5 y Sonnet 5.5 no admiten batch; Opus 5.6 y Sonnet 5.6 sí. Con los 5.5, el
+  reprocesado masivo va on-demand con concurrencia baja. (fuente: model cards de Opus y Sonnet 5.5 y 5.6, 2026-12-22)
 - **Descuento y cuotas de batch** por modelo: POR VERIFICAR en la página de precios.
 
 ## 11. Guardrails

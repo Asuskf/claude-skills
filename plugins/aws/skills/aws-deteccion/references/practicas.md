@@ -76,10 +76,11 @@ Config.1, Terraform): 2026-11-28. Cómo aplica a un proyecto concreto va en su `
   La página ofrece dos salidas: `RecursiveLogging = false` en el trail o entregar a un bucket de otra cuenta.
   En Terraform el argumento es `recursive_logging` de `aws_cloudtrail`; vale `true` si no se declara (doc del
   proveedor, leída el 2026-11-28; comprobar que la versión fijada en el lock lo tenga).
-- Aviso de la página (releído el 2026-11-28): desde el 21-12-2026 los trails que ya registran data events de S3
-  reciben dos tipos nuevos, eventos de lifecycle y fallos de autenticación, a la tarifa normal de data events.
-  Para no pagarlos hay que excluirlos antes de esa fecha con un selector sobre `eventSource` (sintaxis exacta:
-  **POR VERIFICAR** en la sección de exclusión de la misma guía).
+- Aviso de la página (releído el 2026-12-22; la fecha pasó del 21-12-2026 al 18-01-2027): los trails que ya registran
+  data events de S3 recibirán dos tipos nuevos, eventos de lifecycle y fallos de autenticación, a la tarifa normal.
+  Para no pagarlos, antes de esa fecha: `eventSource` `NotEquals` [`s3lifecycle.amazonaws.com`,
+  `s3-authn-errors.amazonaws.com`] (`not_equals` en `field_selector`). Los selectores básicos no pueden filtrarlo.
+  (https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-s3-data-events-governance.html)
 - Auditoría frente a detección: los data events responden "quién descargó qué objeto". GuardDuty S3 Protection
   (G4) detecta abuso sin data events, pero no deja ese registro por objeto. Se complementan; no se reemplazan.
 - Fuente: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html
@@ -151,7 +152,8 @@ Config.1, Terraform): 2026-11-28. Cómo aplica a un proyecto concreto va en su `
 - Regla EventBridge en el bus `default`: `source = ["aws.guardduty"]`, `detail-type = ["GuardDuty Finding"]` y,
   si se quiere, filtro de `detail.severity` (media, alta y crítica empiezan en 4).
 - Destino: el tema SNS de alertas. Su política debe permitir `sns:Publish` a
-  `events.amazonaws.com` con `aws:SourceArn` de la regla.
+  `events.amazonaws.com`. Si además se puede acotar con `aws:SourceArn` de la regla es **POR VERIFICAR**: los ejemplos
+  de EventBridge van sin `Condition`; probar que la alerta llega.
 - Cifrado del tema (2026-11-28): un tema con `alias/aws/sns` no sirve. Para que un
   servicio publique en un tema cifrado, SNS pide una clave gestionada por el cliente que dé
   `kms:GenerateDataKey*` y `kms:Decrypt` al principal del servicio. En la política de KMS no se admiten

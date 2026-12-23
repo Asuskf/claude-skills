@@ -18,7 +18,7 @@ Fabric es SaaS: se configura en el servicio y por API, no con el Terraform de AW
 |---|---|
 | `references/practicas.md` | Vayas a diseñar o revisar una pieza concreta: trae cada regla con su porqué y su URL, por secciones (capacidad y costo, OneLake y AWS, ingesta, almacenamiento y consumo, seguridad, CI/CD) |
 | `references/fuentes.md` | Quieras saber qué página se leyó y cuándo, o qué sigue POR VERIFICAR |
-| skill `power-bi` | Toques el modelo semántico, DAX, el embed en una app propia (RLS en el embed token), licencias de lectores o Copilot en informes |
+| skill `power-bi` | Toques el modelo semántico, el embed en una app propia (RLS en el embed token), licencias de lectores o Copilot en informes; las fórmulas DAX, en `dax` |
 | skill `azure-synapse` | Alguien proponga Synapse o migrar un dedicated SQL pool a Fabric Warehouse (Migration Assistant, tipos, métodos) |
 | skills `aws-s3`, `aws-dynamodb`, `aws-aurora-serverless`, `aws-iam-kms-secrets` | Prepares el lado AWS: bucket y KMS, export de DynamoDB a S3, slot de replicación y pausa de Aurora, rol IAM con OIDC |
 
@@ -98,7 +98,8 @@ Precios de lista en USD, East US (la región natural frente a `us-east-1`); otra
 
 | Dato | Valor | Fuente |
 |---|---|---|
-| SKU F | F2 = 2 CU … F8192 = 8192 CU; Trial = 64 CU por 60 días | licenses |
+| SKU F | F2 = 2 CU … F8192 = 8192 CU; Trial = F4 o F64 según asignación, 60 días (`licenses` solo dice 64) | licenses, https://learn.microsoft.com/en-us/power-bi/developer/embedded/embedded-capacity |
+| F0 (preview, 2026-12-22) | Sin CU aprovisionadas, pago por consumo. Multiplicador de 1 a 3× (3× en Power BI, Graph, Dataflow Gen1 y casi todo Real-Time Intelligence), sin smoothing, mirroring de pago; el tope de gasto no es un corte estricto y, sin configurarlo, es toda la cuota | https://learn.microsoft.com/en-us/fabric/enterprise/on-demand-billing · https://learn.microsoft.com/en-us/fabric/enterprise/on-demand-billing-meters-multipliers |
 | CU-hora pago por uso | 0,18 USD (= 0,00005 USD por CU-segundo, ejemplo de East US 2) | prices.azure.com, onelake-consumption |
 | F2 encendida 24/7 | ≈ 263 USD/mes (cálculo: 2 CU × 0,18 × 730 h) | — |
 | Reserva de 1 año | la API da 938 USD por CU con unidad "1 Hour"; lectura como USD por CU-año (≈ 40 % menos): **POR VERIFICAR** | prices.azure.com |
@@ -121,7 +122,8 @@ Precios de lista en USD, East US (la región natural frente a `us-east-1`); otra
 
 ## Antipatrones y errores frecuentes
 
-- Comprar F64 "por si acaso" → empezar con F2 o Trial y subir según la Capacity Metrics app.
+- Comprar F64 "por si acaso" → empezar con Trial, F0 (preview; Microsoft la sugiere tras la Trial) o F2, y subir según
+  la Capacity Metrics app.
 - Capacidad encendida 24/7 para un tablero semanal → horario de pausa/reanudación por API.
 - Access key de usuario IAM cuando cabe el rol por OIDC, o rol con `s3:*`, sobre todos los buckets o sin `:sub` →
   rol de solo lectura acotado a bucket y prefijo, trust con `:sub` y `:aud`.

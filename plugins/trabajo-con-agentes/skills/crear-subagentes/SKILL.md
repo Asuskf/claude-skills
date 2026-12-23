@@ -1,6 +1,6 @@
 ---
 name: crear-subagentes
-description: Diseña, escribe, revisa y prueba subagentes de Claude Code (.claude/agents/*.md) y decide si conviene un subagente, una skill, un fork, un agent team, un Workflow o el Agent SDK. Aplica una metodología para skills y agentes: lectores en paralelo que leen fuentes, un revisor independiente que contrasta, y el agente principal que saca la conclusión. Úsala al crear o editar un archivo de .claude/agents/, al escribir el brief que se le pasa a un subagente, al elegir tools, model, permissionMode, maxTurns, memory o isolation, al armar un orquestador con trabajadores o un par generador/evaluador, o al ver por qué un subagente no se dispara o gasta demasiado. Se dispara con "crea un subagente", "agente revisor", "agente de solo lectura", "orquestador y subagentes", "colmena de agentes", "multiagente", "agent teams", "subagentes en paralelo", "el subagente no se invoca", "frontmatter del agente", "Agent SDK", "AgentDefinition".
+description: Diseña, escribe, revisa y prueba subagentes de Claude Code (.claude/agents/*.md) y decide si conviene un subagente, una skill, un fork, un agent team, un Workflow o el Agent SDK. Aplica una metodología para skills y agentes (lectores en paralelo que leen fuentes, un revisor independiente que contrasta, y el agente principal que saca la conclusión). Úsala al crear o editar un archivo de .claude/agents/, al escribir el brief que se le pasa a un subagente, al elegir tools, model, permissionMode, maxTurns, memory o isolation, al armar un orquestador con trabajadores o un par generador/evaluador, o al ver por qué un subagente no se dispara o gasta demasiado. Se dispara con "crea un subagente", "agente revisor", "agente de solo lectura", "orquestador y subagentes", "colmena de agentes", "multiagente", "agent teams", "subagentes en paralelo", "el subagente no se invoca", "frontmatter del agente", "Agent SDK", "AgentDefinition".
 ---
 
 # Crear subagentes
@@ -110,7 +110,8 @@ Campos que más importan aquí (lista completa y trampas en practicas §4):
 - `skills`: precarga skills completas (máx. 32), p. ej. la skill de un lenguaje en un revisor de ese lenguaje.
 - `hooks`: viven solo mientras el agente corre, y en un agente de proyecto solo si se aceptó la confianza de la
   carpeta. Los `PreToolUse` de `.claude/settings.json` también se disparan dentro de los subagentes; un hook
-  con matcher `Bash` no ve `Read`.
+  con matcher `Bash` no ve `Read`. En un agente distribuido por un plugin se ignoran `hooks`, `permissionMode`,
+  `mcpServers` e `initialPrompt`: el hook va en `hooks/hooks.json` del plugin.
 - Invocar: Claude elige por `description`; a mano, "usa el subagente X" o `@agent-<nombre>`. La suma de todas las
   descripciones de agentes no debe pasar de ~15 000 tokens (da aviso).
 

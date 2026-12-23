@@ -41,7 +41,7 @@ Leído el 2026-12-12 en docs.langchain.com (salvo que se indique otra fuente). L
   referencia del SDK Python)
 - Consultas: `async for run in client.runs.query(project_ids=[...], is_root=True, min_start_time=...)`. Sin
   `min_start_time` solo mira las últimas 24 h, y requiere backend ≥0.16.0. `list_runs()` está deprecado (se quita
-  después del 2027-01-31); un self-hosted viejo todavía lo necesita. (README en PyPI para las 24 h; código del SDK
+  después del 2027-02-15); un self-hosted viejo todavía lo necesita. (README en PyPI para las 24 h; código del SDK
   para el backend ≥0.16.0 y la deprecación)
 - Reintentos y timeouts, que dependen del cliente:
   - el `Client` de tracing hace 3 reintentos (408, 425, 429, 500, 502, 503, 504) con timeout de 10 s de conexión y
@@ -142,10 +142,10 @@ Leído el 2026-12-12 en docs.langchain.com (salvo que se indique otra fuente). L
 - LLM-as-judge: las correcciones humanas entran como few-shot. Con el tier flex de OpenAI se espera hasta 10
   minutos y no hay reintento. (llm-as-judge)
 - `LANGSMITH_TEST_CACHE` (carpeta con escritura) cachea las llamadas en CI. (experiment-configuration) Es un
-  cassette de vcrpy: graba requests y respuestas, filtra solo `authorization` y `Set-Cookie`, y **no** `x-api-key`
-  (la clave de Anthropic). Además guarda prompts y respuestas con PII. El SDK recomienda commitearla: no hacerlo
-  sin revisar. Va en `.gitignore`, o se limpian cabeceras y PII y se pasa gitleaks antes del commit. (código del
-  SDK, `utils.py` y `testing/_internal.py`)
+  cassette de vcrpy: graba requests y respuestas. Borra todas las cabeceras del request (también `x-api-key`), pero
+  guarda los cuerpos (prompts y respuestas con PII) y las cabeceras de la respuesta, que no filtra. El SDK recomienda commitearla: no hacerlo sin revisar. Va en
+  `.gitignore`, o se limpia la PII y se pasa gitleaks antes del commit. (código del SDK v0.18.2, `utils.py` y
+  `testing/_internal.py`, 2026-12-22)
 - Agentes: evaluar la respuesta final, la trayectoria (qué tools llamó y en qué orden) o un paso (si eligió la
   tool correcta y si los argumentos son válidos). (evaluation-types)
 - Annotation queues: de un run o pairwise, con varios revisores; lo revisado se exporta al dataset.

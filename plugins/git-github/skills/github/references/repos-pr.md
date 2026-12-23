@@ -57,8 +57,11 @@ Leído el 2026-11-21. Lo que no se vio en la fuente lleva **POR VERIFICAR**.
     Apps y Dependabot. Las listas de bypass solo existen en repos de organización. (fuente: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository)
 14. **Protección clásica: marcar "no permitir la omisión".** Por defecto los admins no quedan sujetos a la regla.
     (fuente: https://docs.github.com/es/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
-15. **Ruleset de push para archivos peligrosos** (`*.tfstate`, `*.tfplan`, `.env`, `*.pem`): bloquear ruta, extensión
-    o tamaño en cada push. Solo aplica a repos privados o internos y a toda su red de forks. Complementa al
+15. **Ruleset de push para archivos peligrosos** (`**/*.tfstate`, `**/*.tfplan`, `**/.env` y `**/*.pem` en "Restrict
+    file paths"): bloquear ruta, extensión o tamaño en cada push. `*` no cruza `/`: sin `**/`, un archivo en una
+    subcarpeta pasa (la doc usa `fnmatch` con `FNM_PATHNAME`; probarlo también con carpetas ocultas, como
+    `.terraform/`). `**/.env` no cubre `.env.local`: listar cada variante, porque `**/.env.*` bloquea también
+    `.env.example`. Solo aplica a repos privados o internos y a toda su red de forks. Complementa al
     `.gitignore`, que no impide un `git add -f`. (fuente: https://docs.github.com/es/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets,
     https://docs.github.com/es/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)
 16. **Rulesets como código:** se importan desde JSON, lo que permite versionar la configuración y aplicarla igual en
@@ -148,8 +151,9 @@ Leído el 2026-11-21. Lo que no se vio en la fuente lleva **POR VERIFICAR**.
 
 - **Plan de GitHub.** En Free, protección de ramas, CODEOWNERS y entornos con revisores solo van en repos públicos.
   Pro/Team los dan en privados, pero los revisores requeridos y el wait timer de entornos privados aparecen como
-  Enterprise. Los rulesets se documentan para Team y Enterprise. Para repos privados la aprobación de
-  `prod` en GitHub exige **POR VERIFICAR** el plan exacto en la página de precios. Si un repo pasa de público a
+  Enterprise. Los rulesets de repo van en públicos con Free, y en públicos y privados con Pro, Team y Enterprise Cloud;
+  los de organización, con Team y Enterprise. Para repos privados la aprobación de `prod` en GitHub exige Enterprise
+  Cloud. Si un repo pasa de público a
   privado sin plan, las reglas de entornos se ignoran. (fuentes: githubs-plans, manage-environments, about-rulesets)
 - **Commit sin firmar heredado de la base** bloquea el squash aunque GitHub firme el commit final. Arreglarlo exige
   reescribir y hacer force push, que el propio ruleset bloquea: hace falta bypass. (fuente: about-protected-branches,

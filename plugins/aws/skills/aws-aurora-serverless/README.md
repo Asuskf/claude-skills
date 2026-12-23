@@ -8,7 +8,7 @@ Revisar, cambiar o depurar una base Aurora Serverless v2 PostgreSQL en Terraform
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`aws`](../../README.md) | 25 | 2026-11-27 |
+| [`aws`](../../README.md) | 26 | 2026-12-22 |
 
 ## Instalación
 

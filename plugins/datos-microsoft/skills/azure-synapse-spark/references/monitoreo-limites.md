@@ -40,9 +40,11 @@ Leído el 2026-11-26; M4, M7 y M8 ampliados el 2026-11-27. Diagnostic settings d
   `.auth` AccessKey o SAS. Secreto **solo** en Key Vault: `.secret.keyVault` + `.secretName` + `.linkedService`. El
   Step 2 del ejemplo oficial pone `.secret <storage-access-key>` literal: no copiarlo (ver
   `seguridad-datos-externos.md` S3b, ejemplo 5).
-- Salida JSON Lines por `<workspace>.<pool>.<livyId>`. Filtros por evento, logger y métrica. Event Hubs se menciona sin
-  detalle: **POR VERIFICAR**.
-- Fuente: https://learn.microsoft.com/en-us/azure/synapse-analytics/spark/azure-synapse-diagnostic-emitters-azure-storage
+- Salida JSON Lines por `<workspace>.<pool>.<livyId>`. Filtros por evento, logger y métrica.
+- Event Hubs: `.type AzureEventHub`; cadena de conexión con `EntityPath`, desde Key Vault (`.secret.keyVault` +
+  `.secret.keyVault.secretName`; en pipelines, también `.linkedService`).
+- Fuente: https://learn.microsoft.com/en-us/azure/synapse-analytics/spark/azure-synapse-diagnostic-emitters-azure-storage ·
+  https://learn.microsoft.com/en-us/azure/synapse-analytics/spark/azure-synapse-diagnostic-emitters-azure-eventhub (2026-12-22)
 
 ## M5. Límites de concurrencia y API
 - 50 jobs simultáneos y 200 en cola por pool; 250 activos por pool y 1 000 por workspace. Payload Livy 100 kB.
@@ -87,8 +89,13 @@ Leído el 2026-11-26; M4, M7 y M8 ampliados el 2026-11-27. Diagnostic settings d
     está soportada en notebooks; los linked services se reemplazan por librerías de Spark.
   - Sin workspace packages: van a environments (ver `msft-fabric`, práctica "Entornos"). Sin .NET para Spark (C#):
     reescribir en Python o Scala. Sin Hive Metastore externo.
-  - Fabric Runtime 1.3 = Spark 3.5 con **Delta 3.1**; Synapse 3.5 trae Delta 3.2.1. Probar la lectura de las tablas
-    en el destino antes de cortar.
+  - Fabric Runtime 2.0 es GA y la default (Spark 4.1, Delta 4.2, Scala 2.13, Python 3.13, Java 21). La 1.3 (Spark 3.5,
+    Delta 3.2) tiene el fin de soporte anunciado; la página comparativa aún dice Delta 3.1. Synapse 3.5 trae Delta
+    3.2.1. Migrar a 2.0, recompilar los jars y probar la lectura de las tablas antes de cortar: 2.0 activa deletion
+    vectors por defecto en tablas nuevas (comprobar los lectores que no son Spark) y quita paquetes preinstalados.
+    (fuente: https://learn.microsoft.com/en-us/fabric/data-engineering/runtime ·
+    https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-2-0-migration-guide ·
+    https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-2-0, 2026-12-22)
   - Fabric tiene high concurrency, V-Order y scheduling propio; Synapse no. Defaults de V-Order y optimize write:
     ver `delta-metastore.md` C2 (las páginas de Fabric se contradicen).
 - Fuentes: https://learn.microsoft.com/en-us/fabric/data-engineering/comparison-between-fabric-and-azure-synapse-spark ·

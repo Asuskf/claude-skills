@@ -4,11 +4,11 @@
 
 **aws-deteccion: CloudTrail, GuardDuty y Security Hub CSPM**
 
-Revisar, cambiar o auditar la detección de una cuenta AWS en Terraform - CloudTrail multirregión y su bucket, GuardDuty con sus planes (S3, RDS, Lambda) y Security Hub CSPM con FSBP, que necesita AWS Config. Úsala al tocar el trail, su bucket o su CMK, al declarar planes de GuardDuty por entorno, al llevar hallazgos a EventBridge y SNS, al encender Security Hub o Config, al decidir qué controles FSBP se aceptan o se desactivan, o al estimar el costo de detección. Frases que la disparan - "endurecer la detección", "cifra el trail con KMS", "activa RDS Protection", "apaga GuardDuty en dev", "manda los hallazgos de GuardDuty por correo", "no llegan las alertas de GuardDuty", "por qué Security Hub no da hallazgos", "Config.1 en FAILED", "CloudTrail.5", "falla CloudTrail.2", "data events de S3", "cuánto cuesta GuardDuty", "cuánto cuesta Security Hub", "FSBP".
+Revisar, cambiar o auditar la detección de una cuenta AWS en Terraform - CloudTrail multirregión y su bucket, GuardDuty con sus planes (S3, RDS, Lambda) y Security Hub CSPM con FSBP, que necesita AWS Config. Úsala al tocar el trail, su bucket o su CMK, al declarar planes de GuardDuty por entorno, al llevar hallazgos a EventBridge y SNS, al encender Security Hub o Config, al decidir qué controles FSBP se aceptan o se desactivan, o al estimar el costo de detección.
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`aws`](../../README.md) | 35 | 2026-11-28 |
+| [`aws`](../../README.md) | 56 | 2026-12-22 |
 
 ## Instalación
 
@@ -21,12 +21,25 @@ Revisar, cambiar o auditar la detección de una cuenta AWS en Terraform - CloudT
 
 Claude la carga sola cuando el pedido coincide con su descripción. Frases que la disparan:
 
-- (ver la `description` en `SKILL.md`)
+- "endurecer la detección"
+- "cifra el trail con KMS"
+- "activa RDS Protection"
+- "apaga GuardDuty en dev"
+- "manda los hallazgos de GuardDuty por correo"
+- "no llegan las alertas de GuardDuty"
+- "por qué Security Hub no da hallazgos"
+- "Config.1 en FAILED"
+- "CloudTrail.5"
+- "falla CloudTrail.2"
+- "data events de S3"
+- "cuánto cuesta GuardDuty"
+- "cuánto cuesta Security Hub"
+- "FSBP"
 
 Para forzarla:
 
 ```text
-/aws:aws-deteccion <tu pedido>
+/aws:aws-deteccion endurecer la detección
 ```
 
 ## Qué contiene

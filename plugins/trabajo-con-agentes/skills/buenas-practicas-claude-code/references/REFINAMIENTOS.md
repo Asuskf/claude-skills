@@ -29,3 +29,10 @@ Una entrada por revisión con cambios: fecha · versión vista → nueva · qué
   §8: `lockedEffortLevel`, auto mode, `mv` en accept edits. §9: códigos de salida de `-p`, cambio de cuenta, Remote
   Control (`disableRemoteControl` lo mantiene apagado: el juez corrigió una fila que pedía quitarlo), Claude Tag y
   WAG. Obsoletas: `/release-notes`, `claude login`. Fuentes: changelog, sandbox-*, vs-code-guide, eval-builder.
+- 2026-12-19 · v2.1.346 → v2.1.353 · Colmena de 4 lectores (changelog; desktop-ssh; self-hosted agent proxy; posts de
+  subagentes, evals, SDLC y Block) + juez Opus, esfuerzo alto (0 altos, 15 medios/bajos, todos aplicados). §4:
+  `MEMORY.md` no estricto, `CLAUDE_CONFIG_DIR`, `$N` en skills, `!` en `-p`, skills de MCP en GA. §5: `/code-review`
+  en pilas, nits ocultos, eval pequeño repetido, revisor en sombra. §6: `xargs`, parámetros MCP, deny visibles en auto
+  mode, `disableAllHooks` de usuario, sandbox, SSH desde Desktop, agent proxy. §8: 64 subagentes, auto-compact en
+  Desktop, `ANTHROPIC_DEFAULT_*`, cuándo plegar subagentes, re-probar effort. §9: `earlier_results`. Obsoletas: XAA y
+  `/design-*`. Fuentes: changelog, desktop-ssh*, self-hosted-agent-proxy*, posts de claude.com.

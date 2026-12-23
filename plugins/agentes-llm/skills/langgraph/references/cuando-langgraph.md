@@ -5,8 +5,10 @@ repo, Claude Code ya es un harness completo; LangGraph entra cuando el agente es
 
 ## 1. ¿Hace falta un grafo? (regla 3 de 5)
 
-Criterio propio de esta skill (no de la doc oficial). Pasa de loop único (o maker/checker) a grafo **solo si se
-cumplen al menos 3**:
+No sale de la doc de LangGraph, sino de la lección 14 de Learn Harness Engineering ("try at least three before you
+start"); tomarlo como requisito es criterio de esta skill. (fuente:
+https://raw.githubusercontent.com/walkinglabs/learn-harness-engineering/main/docs/en/lectures/lecture-14-graph-engineering/index.md,
+2026-12-22) Pasa de loop único (o maker/checker) a grafo **solo si se cumplen al menos 3**:
 1. Hay trabajo paralelizable.
 2. Hay ramas o rollback.
 3. El estado intermedio es valioso: reanudar, auditar, time travel.
@@ -59,23 +61,27 @@ Ambos son MIT (Claude Code en sí es propietario).
 | Límite de presupuesto | `--max-turns`, presupuesto de la sesión | `ModelCallLimitMiddleware`, `ToolCallLimitMiddleware` | `recursion_limit`, contador en el estado | acepta `middleware=` |
 | Contexto largo | compactación automática | `SummarizationMiddleware`, `ContextEditingMiddleware` | lo diseñas tú (reducer o nodo de resumen) | resumen y expulsión de resultados grandes |
 
-Middleware de `langchain.agents.middleware` (`langchain/middleware/built-in`, langchain 1.6.0): reintento de tools y de
+Middleware de `langchain.agents.middleware` (`langchain/middleware/built-in`, langchain 1.7.0): reintento de tools y de
 modelo, fallback, límites de llamadas, resumen, HITL, PII, to-do list, selector de tools, `ContextEditingMiddleware`,
 `ToolErrorMiddleware`, `ModelRefusalMiddleware`, `LLMToolEmulator`, `ShellToolMiddleware`,
 `ProviderToolSearchMiddleware` (desde 1.6.0 la doc sugiere pasar a `ToolSearchMiddleware(loading="native")`, beta;
 sin fallback a búsqueda local),
 `FilesystemFileSearchMiddleware`; desde 1.6.0, `ModelFallbackMiddleware(fallback_on=...)` solo cambia de modelo ante
-las excepciones indicadas (commits 83b71f0579 y 4cf60d7b0d, 2026-12-12). En langchain 1.6.0,
-`PIIMiddleware(apply_to_output=True)` no redacta lo que ya emitió `stream()`, ni el `updates` del paso del modelo ni
-un snapshot `values`; cambiará cuando se publique langchain#41580 (commit 302819b0d9); en beta desde 1.5.0,
+las excepciones indicadas (commits 83b71f0579 y 4cf60d7b0d, 2026-12-12). Hasta langchain 1.6.x,
+`PIIMiddleware(apply_to_output=True)` no redacta lo que ya emitió `stream()`, ni el `updates` del paso del modelo, ni
+un snapshot `values`, ni el checkpoint guardado tras la llamada al modelo (commit 302819b0d9). Desde langchain 1.7.0 (langchain#41580) redacta antes de escribir en el
+estado, así que `stream()` y los checkpoints ya salen redactados; a cambio, el modelo deja de transmitir tokens (en
+`messages` llega un solo mensaje), no revisa argumentos de tool calls ni razonamiento, y las trazas y
+`astream_events` v1/v2 conservan el texto original (https://github.com/langchain-ai/docs/commit/895b41bced, 2026-12-19); en beta desde 1.5.0,
 `ModelRouterMiddleware` y `AutoModeMiddleware`. `RubricMiddleware` viene de `deepagents` (>=0.6.5), como
 `SubAgentMiddleware`. Sus parámetros no se probaron.
 
 En Deep Agents los subagentes se declaran con `create_deep_agent(..., subagents=[...])` (`deepagents/subagents`).
 La caché de prompts que Deep Agents activa por defecto aplica a instancias de `ChatAnthropic` y a modelos de
-Bedrock (Claude o Nova). Un `langsmith:anthropic/...` crea un `ChatOpenAI` y no se cachea por defecto: usar
-`anthropic:` con `LANGSMITH_GATEWAY`, o `prompt_cache_options={"mode": "implicit"}` (langchain-openai>=1.3.5)
-(`deepagents/overview`, commit 21659d735f).
+Bedrock (Claude o Nova). Un `langsmith:anthropic/...` crea un `ChatOpenAI`: en Python, con `deepagents>=0.7.50` y
+`langchain-openai>=1.8.10`, sí se cachea en el endpoint Responses de `gateway.smith.langchain.com`; con versiones
+anteriores, en JS o en LangChain sin Deep Agents no: usar `anthropic:` con `LANGSMITH_GATEWAY`, o en Python
+`prompt_cache_options={"mode": "implicit"}` (langchain-openai>=1.3.5) (`deepagents/overview`, commit 21659d735f; https://github.com/langchain-ai/docs/commit/8cce8587d9, 2026-12-19).
 
 ## 6. Señales de que LangGraph es demasiado
 

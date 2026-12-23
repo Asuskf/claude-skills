@@ -146,8 +146,10 @@ reunido en §13.
 
 ### 5.2 Multi-plataforma
 - `--platform linux/amd64,linux/arm64` produce un índice multi-plataforma, que necesita un image store con manifest
-  lists: el containerd image store (por defecto desde Engine 29.0 y en Docker Desktop) o un builder
-  `docker-container` (`docker buildx create --driver docker-container`) con `--push`. (build/building/multi-platform/, reference/cli/docker/buildx/build/)
+  lists: el containerd image store o un builder `docker-container` (`docker buildx create --driver docker-container`)
+  con `--push`. El containerd image store es el de Docker Desktop y, desde Engine 29.0, el de las instalaciones nuevas;
+  un daemon actualizado sigue con overlay2 hasta activar `"features": {"containerd-snapshotter": true}`.
+  (build/building/multi-platform/, reference/cli/docker/buildx/build/, engine/storage/containerd/)
 - Tres estrategias: QEMU (sin tocar el Dockerfile, lento), nodos nativos (`docker buildx create --append`) y
   cross-compilación. La doc prefiere las dos últimas. (build/building/multi-platform/)
 - Cross-compilación: `FROM --platform=$BUILDPLATFORM golang:alpine AS build`, `ARG TARGETOS TARGETARCH`,
@@ -288,7 +290,8 @@ reunido en §13.
 
 ## §9 Daemon (`dockerd`) y seguridad del host
 - `daemon.json` en `/etc/docker/daemon.json` (Linux). Defaults: `log-driver` json-file, `data-root` /var/lib/docker,
-  seccomp builtin, `iptables` true, `ip` (IP de publicación) 0.0.0.0, storage overlay2. (reference/cli/dockerd/)
+  seccomp builtin, `iptables` true, `ip` (IP de publicación) 0.0.0.0. Almacenamiento: containerd en instalaciones nuevas desde
+  29.0, overlay2 en daemons actualizados (§5.2). (reference/cli/dockerd/)
 - `log-opts` van como strings: `"max-file": "3"`. (engine/logging/configure/)
 - `insecure-registries` solo para pruebas. (reference/cli/dockerd/)
 - Quien controla el daemon es root en el host: el grupo `docker` da privilegios de root y el acceso al socket
@@ -332,15 +335,21 @@ reunido en §13.
   `DOCKER_API_VERSION` desactiva la negociación. (reference/api/engine/)
 - `sbx` (Docker Sandboxes) es otra CLI, para entornos aislados de agentes de IA. (reference/cli/sbx/)
 
-## §13 POR VERIFICAR
-- **TCP sin TLS**: `engine/security/` dice que exponer la API por HTTP sin TLS no está permitido (el daemon no
-  arranca), mientras `reference/cli/dockerd/` describe `-H tcp://` como sin cifrar por defecto. Depende de la versión.
-- **`mode` de secretos en Compose**: la página de build dice 0444 por defecto; la de container-spec (leída en resumen)
-  sugiere que `uid`, `gid` y `mode` solo aplican a secretos de origen `environment`.
-- **`version:` en compose.yaml**: no aparece en las páginas leídas; no se afirma nada.
-- **Precedencia de `.env`** frente al shell y a `--env-file` en Compose: no documentada en lo leído.
-- **Cadena `DOCKER-USER`** para filtrar puertos publicados: no aparece en el tramo leído de la página de firewall.
-- **Rotación exacta del driver `local`**: su página no se leyó.
+## §13 Dudas resueltas y POR VERIFICAR
+
+Resueltas el 2026-12-22:
+- **TCP sin TLS**: deprecado desde v26.0; desde v27.0 el daemon no arranca con `--tls=false` o `--tlsverify=false` y TCP
+  remoto. (engine/deprecated/)
+- **`uid`, `gid` y `mode` de secretos en Compose**: solo aplican con origen `environment`; con `file` se ignoran sin
+  aviso. (reference/compose-file/container-spec/)
+- **`version:` en compose.yaml**: es obsoleto, solo informativo, y da aviso. (reference/compose-file/version-and-name/)
+- **Interpolación en Compose**: shell > `--env-file` > `.env` del proyecto.
+  (compose/how-tos/environment-variables/variable-interpolation/)
+- **Cadena `DOCKER-USER`**: corre antes que las reglas de Docker; tras DNAT, el puerto original se filtra con
+  `conntrack --ctorigdstport`. (engine/network/firewall-iptables/)
+- **Driver `local`**: 20 MB × 5 archivos, comprimidos. (engine/logging/drivers/local/)
+
+POR VERIFICAR:
 - **`deploy.resources` fuera de Swarm**: la página de deploy no lo aclara.
 - **AppArmor con `--privileged` y perfil explícito**: la doc dice que un privilegiado sin perfil explícito usa
   `unconfined`, pero en la sección de la plantilla propia (Engine 29.8+); no está claro para versiones anteriores.

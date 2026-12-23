@@ -10,7 +10,7 @@ ECR y CodeBuild van en las skills `aws`; GitHub Actions en `github`.
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`contenedores`](../../README.md) | 69 | 2026-12-03 |
+| [`contenedores`](../../README.md) | 75 | 2026-12-22 |
 
 ## Instalación
 

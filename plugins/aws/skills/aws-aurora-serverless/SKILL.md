@@ -62,7 +62,7 @@ TLS (practicas §4)
 
 Conexión desde Lambda (practicas §5)
 - AWS recomienda RDS Proxy para muchas conexiones cortas, pero el proxy **impide la pausa** y se cobra por ACU-hora.
-  Con mínimo 0, conexión directa con pool chico y reintentos (fuentes: services-rds · auto-pause).
+  Con mínimo 0, conexión directa, cerrada al terminar cada invocación, y reintentos (§2.4; fuentes: services-rds · auto-pause).
 - Data API: HTTP sin VPC ni pool, despierta al writer, respuesta máx. 1 MiB, solo `scram-sha-256` en PG ≥ 14. Exige
   reescribir el adaptador de base de datos de la app (fuente:
   https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.limitations.html).
@@ -91,7 +91,7 @@ Monitoreo (practicas §8)
 
 | Dato | Valor | Fuente |
 |---|---|---|
-| Versiones PG 16 con soporte (2026-11-27) | 16.8 LTS (hasta 28 feb 2029), 16.9-16.15; **16.6 no figura** | release-calendar |
+| Versiones PG 16 con soporte (2026-12-22) | 16.8 LTS (hasta 28 feb 2029), 16.10, 16.11, 16.13-16.15; 16.9 solo hasta 31 dic 2026; **16.6 y 16.12 no figuran** | release-calendar |
 | Rango ACU | 0-256 desde PG 16.3; 0-384 desde 16.14 y plataforma 4 | how-it-works |
 | 1 ACU | ≈ 2 GiB RAM + CPU y red | how-it-works |
 | `seconds_until_auto_pause` | 300 (mín. y defecto) a 86 400 | auto-pause |
@@ -120,8 +120,8 @@ Monitoreo (practicas §8)
   timeout ≥ 30 s y reintentos, y la migración fuera del camino crítico o tolerante a la espera.
 - Dejar un `psql` o un IDE conectado: la base nunca pausa. En su lugar, cierra la sesión y mira
   `ServerlessDatabaseCapacity`.
-- Añadir RDS Proxy "por buenas prácticas" con mínimo 0: anula la pausa. En su lugar, pool chico y concurrencia
-  reservada en la Lambda.
+- Añadir RDS Proxy "por buenas prácticas" con mínimo 0: anula la pausa. En su lugar, conexión directa
+  cerrada en cada invocación y concurrencia reservada en la Lambda.
 - Subir `max_connections` u otros parámetros de memoria a mano: la instancia no baja de capacidad. En su lugar, sube
   el máximo de ACU.
 - Bajar `max_capacity` sin revisar la carga: Aurora revierte el cambio. En su lugar, mira `ACUUtilization` antes.

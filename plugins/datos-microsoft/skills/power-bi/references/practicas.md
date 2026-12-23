@@ -62,12 +62,13 @@ rendimiento). Lo de cada área va aparte: `dax-modelado.md`, `power-query.md`, `
 - Fuente: https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data
 
 ### B2. Refresco incremental bien filtrado
-- Regla: parámetros `RangeStart`/`RangeEnd` (Date/Time), `=` en uno solo de los dos filtros; la consulta debe
-  plegarse. Para claves `yyyymmdd`, convertir los parámetros a entero dentro de la consulta.
+- Regla: parámetros `RangeStart`/`RangeEnd` (Date/Time), `=` en uno solo de los dos filtros; el filtro
+  debe llegar al origen, plegado o dentro del SQL nativo (con datos en tiempo real debe plegar). Para claves `yyyymmdd`, convertir los parámetros a entero dentro de la consulta.
 - Porqué: con `=` en ambos una fila cae en dos particiones. Los borrados físicos no se detectan; solo borrado lógico.
 - Aplica cuando los hechos (p. ej. `Ventas`) tienen fecha de pedido: particionar por ella y detectar cambios con una columna de auditoría
   distinta de la de partición.
-- Fuente: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-configure
+- Fuente: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-configure ·
+  https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview
 
 ## C. Conectar con datos en AWS
 

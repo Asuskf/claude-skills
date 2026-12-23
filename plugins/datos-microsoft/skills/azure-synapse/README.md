@@ -4,11 +4,11 @@
 
 **Azure Synapse Analytics**
 
-Especialista en Azure Synapse Analytics. Úsala para decidir si Synapse sirve o si conviene Microsoft Fabric para analizar fuera de AWS datos que viven en S3, Aurora PostgreSQL o DynamoDB, y para revisar un diseño Synapse - dedicated SQL pool (DWU, pausa, distribución, columnstore, workload management), serverless SQL pool (OPENROWSET, CETAS, costo por TB), pipelines y data flows, copia desde S3, managed VNet, DEP, trusted services, cifrado (CMK, TDE), RBAC, monitoreo, CI/CD y migración a Fabric. Spark a fondo: azure-synapse-spark.
+Especialista en Azure Synapse Analytics. Úsala para decidir si Synapse sirve o si conviene Microsoft Fabric para analizar fuera de AWS datos que viven en S3, Aurora PostgreSQL o DynamoDB, y para revisar un diseño Synapse - dedicated SQL pool (DWU, pausa, distribución, columnstore, workload management), serverless SQL pool (OPENROWSET, CETAS, costo por TB), pipelines y data flows, copia desde S3, managed VNet, DEP, trusted services, cifrado (CMK, TDE), RBAC, monitoreo, CI/CD y migración a Fabric. Spark a fondo en azure-synapse-spark.
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`datos-microsoft`](../../README.md) | 21 | 2026-11-27 |
+| [`datos-microsoft`](../../README.md) | 49 | 2026-12-22 |
 
 ## Instalación
 

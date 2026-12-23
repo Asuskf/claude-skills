@@ -1,5 +1,7 @@
 # DAX y modelado avanzado: Power BI
 
+El lenguaje DAX vive en la skill `dax`; si algo difiere, manda `dax`.
+
 Cada práctica: regla, porqué, cómo aplicaría y fuente. Leídas el 2026-11-26. "Aplica cuando…" ilustra la práctica
 con un modelo de ventas multi-tenant de referencia:
 
@@ -218,10 +220,8 @@ Lo de modos de almacenamiento (Import, DirectQuery, Dual, Direct Lake) sigue en 
   mismo código puede dar otro resultado). Sin recursión, sin sobrecarga, sin tipo de retorno explícito, no se ocultan
   ni van en carpetas. **OLS no se transfiere**: una UDF que llama a una medida protegida no queda protegida; no
   revelar objetos protegidos en su nombre ni en su descripción.
-- Trampa: el ejemplo de conversión de moneda de la página está mal formado (código pegado en una línea): no copiarlo;
-  partir del ejemplo simple `AddTax([Total Sales])` y validar en DAX query view.
-- Estado: la página dice disponibilidad general desde la versión de junio de 2026 de Desktop y el servicio.
-  **POR VERIFICAR** contra las notas de versión antes de depender de ello.
+- Estado: GA en Desktop y el servicio desde junio de 2026 (compatibilidad 1702 o más); ver `dax` §8. Validar siempre
+  en DAX query view.
 - Fuente: https://learn.microsoft.com/en-us/dax/best-practices/dax-user-defined-functions
 
 ## Q. DAX query view y optimización

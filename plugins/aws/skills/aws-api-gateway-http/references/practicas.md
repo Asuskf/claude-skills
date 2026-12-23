@@ -15,20 +15,22 @@ Base de las URLs: `https://docs.aws.amazon.com/apigateway/latest/developerguide/
   https://github.com/awslabs/aws-lambda-web-adapter)
 
 ## 2. Proteger el origen: que solo CloudFront llegue a la API
-- **Regla:** cerrar el endpoint `execute-api` o exigir una prueba de que la petición viene de CloudFront.
+- **Regla:** exigir siempre una prueba de que la petición viene de CloudFront (opción B) y, si hay dominio propio,
+  cerrar además el endpoint `execute-api` (opción A).
 - **Porqué:** una HTTP API no admite WAF ni resource policies. Su endpoint por defecto es público. Quien conozca el
   `api-id` salta el WAF, el rate limit y las cabeceras de seguridad de CloudFront.
 - **Cómo:**
   - Opción A: dominio propio regional para la API (certificado ACM en la región de la API, solo TLS 1.2),
     usarlo como origen de CloudFront y desactivar el endpoint por defecto. Con `auto_deploy` no hace falta
-    redesplegar. Afecta a todos los stages.
+    redesplegar. Afecta a todos los stages. No basta sola: el dominio propio también es público y salta el WAF.
   - Opción B: cabecera personalizada con un secreto que CloudFront añade al origen; el backend o un autorizador
     Lambda rechaza lo que no la trae. Rotar el secreto. No se puede usar `Host`, `X-Amz-*`, `X-Edge-*`, etc.
   - En Terraform: `disable_execute_api_endpoint = true` en `aws_apigatewayv2_api` (verificado el 2026-11-21 en
     la doc del proveedor en github.com/hashicorp/terraform-provider-aws).
 - **Opción B en la práctica:** la ruta greedy la exige con un autorizador Lambda (ver §18); una ruta JWT no puede
   llevar un segundo autorizador, así que su Lambda valida la cabecera en el handler. El valor sale de Secrets
-  Manager y el validador acepta `AWSCURRENT` y `AWSPREVIOUS` para rotar sin corte.
+  Manager y el validador acepta `AWSCURRENT` y `AWSPREVIOUS`; para rotar sin rechazos, también `AWSPENDING` (orden
+  de pasos en `aws-secrets-manager`, practicas §6).
 - Lo que la opción B no cierra: el `execute-api` sigue respondiendo (401/403). Esas peticiones pasan por el stage
   sin WAF delante; si cuentan contra el throttle del stage es **POR VERIFICAR** (la doc no lo dice).
 - (fuentes: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-disable-default-endpoint.html ·

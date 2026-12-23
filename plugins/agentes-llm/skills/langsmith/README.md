@@ -10,7 +10,7 @@ La API de LangGraph va en `langgraph`; guardrails, en `guardrails`.
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`agentes-llm`](../../README.md) | 4 | 2026-12-12 |
+| [`agentes-llm`](../../README.md) | 6 | 2026-12-22 |
 
 ## Instalación
 

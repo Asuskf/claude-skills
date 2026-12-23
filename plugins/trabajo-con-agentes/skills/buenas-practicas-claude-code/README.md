@@ -4,11 +4,11 @@
 
 **Buenas prácticas de Claude Code**
 
->
+Buenas prácticas oficiales de Claude Code, que se mantienen al día solas. Revisa el changelog, el "What's new", el índice de docs y los blogs de Claude/Anthropic, y refina sus propias referencias con lo nuevo. Úsala al diseñar o revisar un CLAUDE.md, rules, skills, subagentes, hooks, permisos, sandbox o MCP; al preparar una sesión o una corrida autónoma (headless, /loop, tareas programadas, CI, Agent SDK); al decidir modelo, effort o costo; al escribir material formativo sobre Claude Code; o cuando pidan "buenas prácticas", "¿estoy usando bien Claude Code?", "revisa mi setup", "¿qué hay de nuevo en Claude Code?" o "actualiza las buenas prácticas".
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`trabajo-con-agentes`](../../README.md) | 49 | 2026-12-12 |
+| [`trabajo-con-agentes`](../../README.md) | 52 | 2026-12-22 |
 
 ## Instalación
 

@@ -71,8 +71,8 @@ WebFetch pasa la página por un resumidor, así que las cifras marcadas POR VERI
   cercano al directorio de trabajo) > `~/.claude/agents/` > plugin. Las carpetas se recorren recursivamente; la
   identidad es `name`.
 - Recarga: `.claude/agents/` y `~/.claude/agents/` se vigilan; los cambios valen en segundos. Hay que reiniciar con
-  `--add-dir` o `--disable-slash-commands`. `/agents` ya no tiene asistente: se le pide a Claude o se edita el archivo
-  (POR VERIFICAR: un segundo lector no lo encontró).
+  `--add-dir` o `--disable-slash-commands`. `/agents` ya no tiene asistente, solo muestra un recordatorio: se le
+  pide a Claude o se edita el archivo.
 - Campos:
   - `tools`: lista permitida (coma o lista YAML). Sin el campo hereda todo. `disallowedTools` se aplica antes; si
     ninguna herramienta de `tools` existe, falla con "zero tools".
@@ -108,8 +108,8 @@ WebFetch pasa la página por un resumidor, así que las cifras marcadas POR VERI
 - Herramientas: las del padre y las MCP, menos AskUserQuestion, EnterPlanMode/ExitPlanMode, Workflow y otras.
 - Integrados: **Explore** (busca, sin Edit/Write; niveles quick, medium, very thorough), **Plan**, **general-purpose**
   (todas las herramientas) y otros (`claude-code-guide`, `web-fetch`, `statusline-setup`).
-- Anidamiento hasta 3 niveles (`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`); concurrencia ≥ 20
-  (`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`; la cifra viene de [SDK-S], POR VERIFICAR en [S]).
+- Anidamiento hasta 3 niveles (`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`); concurrencia 64 por
+  defecto (32 con 4 GB de memoria o menos) desde v2.1.349 (`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`).
 - Desde la conversación principal van en segundo plano por defecto; los permisos que piden aparecen en la sesión
   principal. Ctrl+B manda una tarea al fondo.
 - **Fork**: hereda toda la conversación y comparte caché; no puede crear otro fork; se bloquea con `Agent(fork)`.

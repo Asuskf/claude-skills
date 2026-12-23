@@ -10,7 +10,7 @@ El modelo y los modos de Power BI están en `power-bi`; DAX en `dax`; costos de 
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`datos-microsoft`](../../README.md) | 72 | 2026-12-02 |
+| [`datos-microsoft`](../../README.md) | 74 | 2026-12-22 |
 
 ## Instalación
 

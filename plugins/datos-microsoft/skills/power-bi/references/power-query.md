@@ -1,5 +1,7 @@
 # Power Query / M: Power BI
 
+Lo general de Power Query y M vive en la skill `power-query`; si algo difiere, manda `power-query`.
+
 Cada práctica: regla, porqué, cómo aplicaría y fuente. Leídas el 2026-11-26. Origen candidato de los ejemplos: vistas de solo lectura en Aurora PostgreSQL, por gateway (ver
 `practicas.md` C1-C5). El conector PostgreSQL y el refresco incremental siguen en `practicas.md` (C5 y B2).
 
@@ -18,7 +20,8 @@ Cada práctica: regla, porqué, cómo aplicaría y fuente. Leídas el 2026-11-26
 - Porqué: el plegado solo ocurre después del paso de acceso a datos; un paso que no pliega rompe el plegado de los
   siguientes (los anteriores siguen plegados). En el ejemplo oficial con 3,6 M de filas: sin plegado 361 s, parcial
   184 s, completo 31 s. Orígenes sin motor (CSV, Excel) no pliegan.
-- Obligatorio: en DirectQuery y Dual la consulta **debe** plegar; el refresco incremental también.
+- Obligatorio: en DirectQuery y Dual la consulta **debe** plegar. En el refresco incremental, el filtro por
+  `RangeStart`/`RangeEnd` debe llegar al origen, plegado o dentro del SQL nativo (P4).
 - Aplica cuando el origen es PostgreSQL (pliega): filtrar por `tenant_id` y por fecha antes de cualquier columna
   personalizada.
 - Fuente: https://learn.microsoft.com/en-us/power-query/query-folding-basics ·
@@ -35,12 +38,18 @@ Cada práctica: regla, porqué, cómo aplicaría y fuente. Leídas el 2026-11-26
 
 ### P4. SQL nativo solo con parámetros y cuenta de solo lectura
 - Regla: si un paso no pliega, preferir una vista en el origen; si hace falta SQL nativo, `Value.NativeQuery` con
-  parámetros, nunca concatenando texto. Dejar activa la aprobación de consultas nativas.
+  parámetros, nunca concatenando texto que venga de fuera (el ejemplo oficial de refresco incremental sí concatena
+  `RangeStart` y `RangeEnd`, ya convertidos). Dejar activa la aprobación de consultas nativas.
 - Porqué: cualquier sentencia válida se ejecuta. En DirectQuery el SQL nativo debe ser un `SELECT` sin CTE ni
-  procedimientos; el refresco incremental **no** puede usar SQL nativo. Después del SQL nativo, nada pliega.
+  procedimientos. Sin `[EnableFolding = true]`, nada pliega después del SQL nativo; PostgreSQL y otros conectores lo
+  admiten (skill `power-query`, §4.2). El refresco incremental admite SQL nativo si `RangeStart` y `RangeEnd` van dentro
+  de la consulta; con datos en tiempo real (DirectQuery) debe plegar. Ojo: la guía `power-query-folding` dice que
+  no puede. Las dos páginas se contradicen; aquí se sigue la de refresco incremental porque trae un ejemplo completo.
+  Comprobarlo con la traza del origen.
 - Aplica cuando el origen es Aurora PostgreSQL: lógica en vistas (`analytics.v_ventas`), usuario `pbi_lectura` sin permisos de escritura
   (consultas parametrizadas, nunca SQL concatenado).
-- Fuente: https://learn.microsoft.com/en-us/power-bi/guidance/power-query-folding ·
+- Fuente: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview (2026-12-22) ·
+  https://learn.microsoft.com/en-us/power-bi/guidance/power-query-folding ·
   https://learn.microsoft.com/en-us/power-query/security-best-practices-power-query
 
 ## R. Parámetros y reutilización

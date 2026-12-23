@@ -62,8 +62,8 @@ salvo en seguridad y manejo de datos: ahí se aplica lo más estricto.
    https://docs.langchain.com/langsmith/evaluation)
 9. Repetir los experimentos (`num_repetitions`), porque el LLM varía. Fijar en CI la versión del dataset con
    `client.list_examples(dataset_name=..., as_of="<tag>")`. `LANGSMITH_TEST_CACHE` evita pagar dos veces, pero su
-   carpeta graba requests y respuestas: filtra `authorization` pero no `x-api-key` (la clave de Anthropic), y guarda
-   prompts con PII. Ponerla en `.gitignore`, o limpiarla y pasar gitleaks antes de commitear. (fuente:
+   carpeta graba requests y respuestas: borra todas las cabeceras del request, pero guarda los cuerpos, con prompts y
+   PII. Ponerla en `.gitignore`, o limpiarla y pasar gitleaks antes de commitear. (fuente:
    https://docs.langchain.com/langsmith/experiment-configuration, evaluation-concepts; código del SDK)
 10. Calibrar el LLM-as-judge con correcciones humanas (few-shot) y revisar sus fallos con annotation queues. (fuente:
     https://docs.langchain.com/langsmith/llm-as-judge)
@@ -87,7 +87,7 @@ salvo en seguridad y manejo de datos: ahí se aplica lo más estricto.
 
 | Qué | Valor | Fuente |
 |---|---|---|
-| SDK `langsmith` | 0.16.12 (leído el 2026-12-12) | https://pypi.org/project/langsmith/ |
+| SDK `langsmith` | 0.18.2 (2026-12-21), Python ≥3.11 | https://pypi.org/project/langsmith/ |
 | `langgraph-cli` para Studio | Python ≥3.11 | https://docs.langchain.com/langsmith/cli |
 | Retención Cloud | base 14 días; extendida 180 (Enterprise elige 30, 60, 90, 120, 150 o 180) | usage-and-billing |
 | Retención BYOC / self-hosted | 14 / 400 días (self-hosted configurable) | usage-and-billing |

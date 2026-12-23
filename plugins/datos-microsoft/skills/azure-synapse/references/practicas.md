@@ -29,19 +29,21 @@ práctica al llevar datos de AWS a Microsoft.
 ### A3. Trusted services: verificar antes de depender de ellos
 - Regla: no diseñar el acceso a Storage/Key Vault apoyado solo en la excepción de firewall "Allow trusted Microsoft
   services". Para Spark y pipelines, managed private endpoints (exigen managed VNet al crear el workspace). Para
-  serverless, resource instance rule con identidad del usuario.
-- Qué se sabe (revisado el 2026-11-27): un aviso titulado "Transition your Azure Synapse Analytics workspaces to
-  private links before 1 August 2026" circula en hilos de Microsoft Q&A, que no son fuente válida del encargo. Ninguna
-  página de Learn de Synapse lo recoge: managed-private-endpoints (actualizada 2025-09-09) no tiene aviso, y
-  storage-access-control (2026-05-03) aún pide "Allow trusted Microsoft services" para managed identity. Un sitio de
-  terceros habla de aplazamiento a 2027. Fecha y alcance: **POR VERIFICAR** en Azure Service Health de la suscripción.
+  serverless, resource instance rule con identidad del usuario; si esa regla seguirá valiendo tras el 1 de junio de
+  2027 es **POR VERIFICAR** (la FAQ solo nombra managed VNet y managed private endpoints).
+- Qué se sabe (revisado el 2026-12-22): una FAQ de Dataverse en Learn recoge el cambio, que pasó del 1 de agosto de
+  2026 al 1 de junio de 2027. Un ajuste del workspace permite conservar el comportamiento actual (opt-in); sin él,
+  Storage y Key Vault con firewall exigen managed VNet y managed private endpoints. Las páginas propias de Synapse
+  siguen sin mencionarlo: storage-access-control aún pide "Allow trusted Microsoft services" para managed identity.
+  Confirmar el alcance en Azure Service Health de la suscripción.
 - Porqué de la regla: el único camino documentado con managed identity hacia Storage con firewall es justo el que
   afecta el aviso. Los SQL pools (dedicated y serverless) están fuera de la managed VNet; los dos managed private
   endpoints automáticos apuntan hacia los pools, no desde ellos hacia Storage. SAS y service principal no sirven con
   firewall. No confundir con el modo Legacy de ADF (retiro en ago 2027), que es otro producto.
 - Fuente: https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/develop-storage-files-storage-access-control ·
   https://learn.microsoft.com/en-us/azure/synapse-analytics/security/synapse-workspace-managed-private-endpoints ·
-  https://learn.microsoft.com/en-us/azure/data-factory/modern-trusted-service
+  https://learn.microsoft.com/en-us/azure/data-factory/modern-trusted-service ·
+  https://learn.microsoft.com/en-us/power-apps/maker/data-platform/azure-synapse-link-transition-faq
 
 ## B. Migración a Fabric
 
@@ -139,9 +141,11 @@ práctica al llevar datos de AWS a Microsoft.
 ### D2. Tablas externas
 - Regla: native external tables; Hadoop solo para ORC/RC o en dedicated.
 - Porqué: native en serverless lee CSV, Parquet y Delta, con pushdown de filtros (texto con collation
-  `Latin1_General_100_BIN2_UTF8`). En dedicated, native solo Parquet. CETAS solo en serverless. No crear external
+  `Latin1_General_100_BIN2_UTF8`). En dedicated, native solo Parquet. CETAS sobre tablas native solo en
+  serverless; en dedicated, CETAS usa tablas Hadoop (`TYPE = HADOOP`), como en B4. No crear external
   tables sobre Delta particionado: usar vistas particionadas. Los archivos no deben cambiar durante la consulta.
-- Fuente: https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/develop-tables-external-tables
+- Fuente: https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/develop-tables-external-tables ·
+  https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/develop-tables-cetas (2026-12-22)
 
 ### D3. Costo
 - Regla: Parquet particionado, columnas explícitas, CETAS para joins repetidos, límite con

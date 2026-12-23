@@ -37,7 +37,7 @@ arquitectura. No requiere LangChain, aunque los ejemplos lo usan para modelos y 
 | `Command` | `return Command(update={...}, goto="b")` y tipo `Command[Literal["b","c"]]` | Actualiza y enruta en un solo return. Para enrutar sin actualizar, mejor arista condicional ✔ |
 | Compilar | `builder.compile(checkpointer=..., store=...)` | Solo valida que haya arista desde `START` y que las aristas unan nodos existentes: **un nodo sin arista de entrada compila sin aviso** y corre solo si un `Send` o un `Command(goto)` lo invoca; si nadie lo hace, es código muerto (`graph-api`, 2026-12-07) |
 | Ejecutar | `invoke`, `stream`, `ainvoke`… | `config={"configurable": {"thread_id": "..."}}` |
-| Límite | `recursion_limit` en el config | Ciclos sin salida terminan en `GRAPH_RECURSION_LIMIT` |
+| Límite | `recursion_limit` en el config | El límite por defecto es 10.007 super-steps (desde 1.1.4): un ciclo con LLM puede hacer miles de llamadas antes de cortarse con `GRAPH_RECURSION_LIMIT`. Fijarlo siempre, en el nivel superior del config, no dentro de `configurable` (`graph-api`, 2026-12-22) |
 | Dibujar | `graph.get_graph().draw_mermaid()` | `draw_mermaid_png()` necesita red o dependencias extra; `NodeStyles` recibe CSS completo (`"fill:#ffdfba"`) |
 
 **Functional API** (`functional-api`): `@entrypoint` y `@task` dan persistencia, `interrupt` y reintentos sin un grafo
@@ -65,6 +65,11 @@ en el checkpoint del entrypoint y no tiene dibujo estático del grafo. **POR VER
 - Inspección: `get_state(config)`, `get_state_history(config)` (del más reciente al más antiguo),
   `get_state(config, subgraphs=True)`, `checkpointer.list(None)` para todos los threads.
 - Con **LangSmith Agent Server** la persistencia la pone el servidor: no se configura checkpointer.
+- `metadata` de cada checkpoint: ya no trae `writes`; trae `parents` (ids de los checkpoints padre por namespace) y
+  `source` admite `"fork"` para las ramas de time travel (https://github.com/langchain-ai/docs/commit/9c3535576f, 2026-12-19).
+- `step_timeout` en `invoke()`/`stream()`: **deprecado** desde langgraph 1.3.4 (#10205); el PR remite a
+  `ainvoke()`/`astream()` y al `timeout` por nodo (`add_node(..., timeout=)`, nodos async; ver §6)
+  (https://github.com/langchain-ai/langgraph/pull/10205; (https://github.com/langchain-ai/langgraph/releases, 2026-12-19).
 - `DeltaChannel` (beta, `langgraph>=1.2`) guarda solo deltas en canales que crecen mucho (`checkpointers`).
 
 ## 4. Human-in-the-loop: `interrupt`
@@ -192,7 +197,8 @@ Un subgrafo es un grafo compilado usado como nodo.
   `lc_subagent_tool_call_id`). Interrupts: con `invoke(..., version="v2")`, `result.interrupts`; en
   `stream(version="v2")`, `chunk["interrupts"]` en chunks `values` o `chunk["data"]["__interrupt__"]` en chunks
   `updates` (commit 302819b0d9). Canales propios: `get_stream_writer()` con `stream_mode="custom"` y `part["data"]`
-  (commit e2624ee397).
+  (commit e2624ee397). En langchain 1.7.0 también quedan deprecados los hooks de streaming de eventos v3 del agente
+  (#42405, https://github.com/langchain-ai/langchain/releases, 2026-12-19).
 
 ## 9. Despliegue
 
@@ -239,7 +245,8 @@ define `ModeloFalso` ✔.
 - **Thinking**: Opus 5.5, Fable 5.2 y Mythos 5.2 piensan siempre (adaptativo); `thinking={"type": "disabled"}` o un
   presupuesto manual dan 400 (con Fable, Mythos y Sonnet 5.5, y en Opus 5.5 con presupuesto manual o `disabled` con effort xhigh o max, la
   librería lo frena antes con `ValueError`). Sonnet 5.5
-  tampoco admite `disabled` y usa `{"type": "between_tools"}`. Para Haiku 5.5 la guía pide dejar `thinking` sin definir o adaptive; **POR VERIFICAR** si acepta `disabled`. En Opus 5.5 y Haiku 5.5, terminar `messages` con un `AIMessage` (prefill) da 400.
+  tampoco admite `disabled` y usa `{"type": "between_tools"}`. Haiku 5.5 acepta `disabled`. Ambos, solo con effort
+  `high` o menor (https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off, 2026-12-22). En Opus 5.5 y Haiku 5.5, terminar `messages` con un `AIMessage` (prefill) da 400.
 - Desde 1.7.11, en `with_structured_output` (tool no forzada) un rechazo lanza `ModelRefusalError`: capturarlo en el
   nodo, no reintentarlo a ciegas. Un `invoke` normal devuelve un `AIMessage` con `stop_reason="refusal"`; en agentes,
   `ModelRefusalMiddleware`.

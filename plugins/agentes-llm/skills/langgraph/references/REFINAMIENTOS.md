@@ -44,3 +44,11 @@ Una entrada por revisión con cambios: fecha · qué cambió en la fuente (archi
   - `cuando-langgraph.md`: `ToolSearchMiddleware(loading="native")`, `ModelFallbackMiddleware(fallback_on=...)`, límite
     de `PIIMiddleware` con `stream()`, caché de Deep Agents (ChatAnthropic y Bedrock).
   - `ejemplos/`: corren sin cambios; un checkpoint de sqlite 3.1.3 se reanuda con 3.2.0; `requirements.txt` al día.
+- 2026-12-19 · Colmena de 4 lectores sobre 10 archivos de docs y releases (langgraph 1.3.5, langchain 1.7.0,
+  deepagents 0.7.53) + juez Opus, esfuerzo alto (0 altos, 2 medios, 7 bajos, aplicados).
+  - `cuando-langgraph.md`: `PIIMiddleware` redacta antes del estado desde langchain 1.7.0 (sin streaming de tokens;
+    no cubre tool calls, razonamiento, trazas ni `astream_events` v1/v2); caché de `langsmith:anthropic/...` en Python
+    con deepagents>=0.7.50 y langchain-openai>=1.8.10. También se matizó la skill `guardrails`.
+  - `conceptos.md`: metadata de checkpoint con `parents` y `source="fork"`; `step_timeout` deprecado en 1.3.4 (usar
+    `ainvoke`/`astream` o `timeout` por nodo); hooks de eventos v3 del agente deprecados en langchain 1.7.0.
+  - `ejemplos/`: corren offline sin cambios ni deprecaciones; `requirements.txt` a langgraph 1.3.5 y langchain 1.7.0.

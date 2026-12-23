@@ -1,6 +1,6 @@
 ---
 name: dax
-description: Especialista en el lenguaje DAX (Power BI, Analysis Services, Fabric, Power Pivot). Cárgala antes de escribir o corregir cualquier fórmula DAX, aunque sea una medida corta: trae trampas que la memoria no cubre. Úsala para escribir, revisar, depurar u optimizar medidas, columnas y tablas calculadas, consultas DAX (DEFINE, EVALUATE) y funciones definidas por el usuario. Cubre contextos de fila y filtro, CALCULATE y sus modificadores, iteradores, funciones de ventana, inteligencia de tiempo clásica o por calendario, BLANK y errores. Se dispara con "DAX", "escribe esta medida", "CALCULATE", "ALL o REMOVEFILTERS", "KEEPFILTERS", "SUMMARIZECOLUMNS", "el total no cuadra", "año contra año", "TOTALYTD", "SAMEPERIODLASTYEAR", "OFFSET", "WINDOW", "RANK", "EVALUATE", "UDF de DAX", "SELECTEDVALUE", "DIVIDE", "may have duplicate rows, which isn't allowed". El modelo (estrella, relaciones, RLS), los modos de almacenamiento y la herramienta DAX query view están en `power-bi`.
+description: Especialista en el lenguaje DAX (Power BI, Analysis Services, Fabric, Power Pivot). Cárgala antes de escribir o corregir cualquier fórmula DAX, aunque sea una medida corta; trae trampas que la memoria no cubre. Úsala para escribir, revisar, depurar u optimizar medidas, columnas y tablas calculadas, consultas DAX (DEFINE, EVALUATE) y funciones definidas por el usuario. Cubre contextos de fila y filtro, CALCULATE y sus modificadores, iteradores, funciones de ventana, inteligencia de tiempo clásica o por calendario, BLANK y errores. Se dispara con "DAX", "escribe esta medida", "CALCULATE", "ALL o REMOVEFILTERS", "KEEPFILTERS", "SUMMARIZECOLUMNS", "el total no cuadra", "año contra año", "TOTALYTD", "SAMEPERIODLASTYEAR", "OFFSET", "WINDOW", "RANK", "EVALUATE", "UDF de DAX", "SELECTEDVALUE", "DIVIDE", "may have duplicate rows, which isn't allowed". El modelo (estrella, relaciones, RLS), los modos de almacenamiento y la herramienta DAX query view están en `power-bi`.
 ---
 
 # DAX
@@ -66,8 +66,8 @@ Nunca dar por buena una medida sin haberla ejecutado o sin decir que no se ejecu
 11. **SWITCH(TRUE(), ...)** en lugar de IF anidados; el orden de las condiciones importa. Todas las ramas de SWITCH
     deben ser del mismo tipo, mientras IF puede devolver tipos mezclados: un IF así da error al pasarlo a SWITCH.
     (fuente: `switch-function-dax`, `if-function-dax`)
-12. **Tiempo**: tabla de fechas marcada y fechas contiguas; las funciones de semana solo funcionan con calendario.
-    (fuente: `time-intelligence-functions-dax`, `dateadd-function-dax`, `dateswtd-function-dax`)
+12. **Tiempo**: tabla de fechas marcada y fechas contiguas; las funciones de semana solo funcionan con calendario,
+    que sigue en preview y tiene límites (§6). (fuente: `time-intelligence-functions-dax`, `dateadd-function-dax`, `dateswtd-function-dax`)
 
 ## Elegir la función
 

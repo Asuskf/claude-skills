@@ -45,7 +45,7 @@ Leído el 2026-12-12. Abreviaturas de fuente (URL completa en `fuentes.md`):
 - El juez recibe también el texto atacante: no es una defensa contra la inyección.
 - Con `stream()`, un juez en `after_model`/`after_agent` solo reemplaza lo que ya se emitió: hay que guardar la
   salida en un buffer en la capa que emite hasta tener el veredicto. (criterio propio, misma lógica que la nota
-  de PII de LCG)
+  de PII de LCG hasta langchain 1.6.x)
 
 ## §3. LangChain: built-in
 
@@ -56,7 +56,9 @@ Leído el 2026-12-12. Abreviaturas de fuente (URL completa en `fuentes.md`):
   - alcance: `apply_to_input=True` por defecto, `apply_to_output=False` y `apply_to_tool_results=False`.
   - Los detectores built-in no cubren nombres, teléfonos, documentos de identidad ni direcciones: hace falta un
     `detector` propio o NER.
-  - Límite: lo que emite `stream()` no se redacta (LCG). El detalle por modo y por versión está en
+  - Límite: hasta langchain 1.6.x lo que emite `stream()` no se redacta (LCG); desde 1.7.0 sí (redacta antes del
+    estado, y el modelo deja de transmitir tokens), salvo argumentos de tool calls, razonamiento, trazas y
+    `astream_events` v1/v2 (https://github.com/langchain-ai/docs/commit/895b41bced, 2026-12-19). El detalle por modo y por versión está en
     `agentes-llm:langgraph`. Con streaming, el único filtro completo está en la capa que emite; redactar antes del
     modelo solo protege al proveedor.
 - **`HumanInTheLoopMiddleware`** (LCG, LCB):
@@ -93,8 +95,9 @@ Leído el 2026-12-12. Abreviaturas de fuente (URL completa en `fuentes.md`):
   documenta que se puede cortar sin llamar al handler y que el retorno es `ToolMessage | Command`; `LLMToolEmulator`
   también corta sin llamar al handler (sin `status`). Usar `status="error"` es criterio propio. (https://reference.langchain.com/python/langchain/agents/middleware/types/AgentMiddleware/awrap_tool_call)
 - Si un guardrail reemplaza o redacta un mensaje (también `PIIMiddleware`), el texto original queda en los
-  checkpoints anteriores y en las trazas: el snapshot `values` previo al chequeo lo conserva (LCG). Redactar antes
-  de que entre al estado, o cifrar y purgar el checkpointer. (inferencia y criterio propio)
+  checkpoints anteriores y en las trazas: el snapshot `values` previo al chequeo lo conserva (LCG, hasta langchain
+  1.6.x; desde 1.7.0 `PIIMiddleware` ya redacta antes del estado, pero un guardrail propio sigue con este problema).
+  Redactar antes de que entre al estado, o cifrar y purgar el checkpointer. (inferencia y criterio propio)
 
 ## §5. Guardrails AI
 
@@ -118,8 +121,9 @@ Leído el 2026-12-12. Abreviaturas de fuente (URL completa en `fuentes.md`):
   `pip install guardrails-ai-detect-pii`, y se importan como `guardrails_ai.<nombre>`. El corte del CLI, del
   registro privado y de la inferencia remota alojada fue el 2026-08-25. HUB_UPDATE.md decía que 50 de 64
   validadores ya estaban en PyPI. (GA, HUB_UPDATE.md; release v0.11.0) Como el patrón de nombre es predecible y
-  faltaban 14, alguien podría registrar esos nombres antes: verificar que el publicador en PyPI sea
-  `guardrails-ai` antes de instalar.
+  faltaban 14, alguien podría registrar esos nombres antes: antes de instalar, verificar que el
+  Owner en PyPI sea la organización `guardrails` (https://pypi.org/org/guardrails/, nombre visible "Guardrails AI",
+  2026-12-22). `guardrails-ai` es el nombre del paquete, no del publicador.
 - **Inferencia remota**: `detect_pii`, `toxic_language`, `competitor_check` y `nsfw_text` podían correr en
   servidores del proveedor. Para no mandar datos afuera, usar `use_local=True` o `validation_endpoint=` propio.
   (GA, HUB_UPDATE.md) Con un endpoint propio, `_hub_inference_request` manda el token de `~/.guardrailsrc` como

@@ -75,3 +75,9 @@ como instrucción. Las citas textuales son de menos de 15 palabras. Base: `https
 | https://docs.docker.com/engine/network/port-publishing/ | Port publishing and mapping | 0.0.0.0 y [::], `host_binding_ipv4`, localhost antes de 28.0.0 (juez) | 2026-12-03 |
 | https://docs.docker.com/engine/install/linux-postinstall/ | Linux post-installation steps | El grupo `docker` da privilegios de root (juez) | 2026-12-03 |
 | https://docs.docker.com/reference/api/engine/ | Docker Engine API | Versiones y negociación | 2026-12-03 |
+| https://docs.docker.com/engine/storage/containerd/ | containerd image store | Por defecto solo en instalaciones nuevas desde Engine 29.0 | 2026-12-22 |
+| https://docs.docker.com/engine/deprecated/ | Deprecated features | TCP sin TLS: v26.0 y v27.0 | 2026-12-22 |
+| https://docs.docker.com/reference/compose-file/version-and-name/ | Version and name | `version:` obsoleto | 2026-12-22 |
+| https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/ | Variable interpolation | Orden shell, `--env-file`, `.env` | 2026-12-22 |
+| https://docs.docker.com/engine/network/firewall-iptables/ | Docker with iptables | `DOCKER-USER` y `conntrack --ctorigdstport` | 2026-12-22 |
+| https://docs.docker.com/engine/logging/drivers/local/ | Local file logging driver | 20 MB × 5 archivos, comprimidos | 2026-12-22 |
