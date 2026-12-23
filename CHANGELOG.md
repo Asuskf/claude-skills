@@ -37,6 +37,9 @@ commit en `main` se publica. Aquí se anotan los cambios que alguien que usa las
   de la documentación oficial, con colmena de lectores y jueces Opus.
 
 ### Cambiado
+- Las cuatro skills que se actualizan solas (`langgraph`, `buenas-practicas-claude-code`, `harness-prompting` y
+  `harness2`) responden primero y ofrecen refinar después. Antes, si había novedades, una pregunta corta esperaba a los
+  lectores y al juez. Con `actualizar` refinan de inmediato, como antes.
 - Auditoría de las 36 skills con Opus 5.6 (2026-12-22): en vez de comprobar que cada frase tuviera fuente, los revisores
   intentaron refutar las afirmaciones más caras y buscaron contradicciones entre skills. Lo que cambia un diseño:
   - `aws-bedrock-agentcore`: un fallo controlado responde HTTP 200 con `estado` y `reintentable`; todo 4xx/5xx llega como

@@ -38,7 +38,9 @@ python -I "${CLAUDE_SKILL_DIR}/scripts/check_updates.py" --si-toca
 ```
 - Si no imprime nada, la última revisión tiene menos de 7 días: seguir.
 - Con `actualizar`, correrlo sin `--si-toca`.
-- Si lista archivos cambiados, hacer el paso 1 antes de responder.
+- Si lista archivos cambiados: con `actualizar`, hacer el paso 1. Si no, responder primero con lo local, avisar de que
+  hay cambios sin revisar y ofrecer el paso 1, sin correr `--marcar`. Si un cambio toca lo que se pregunta, leer antes
+  solo esa fuente.
 - Si dice "Sin novedades.", correr `--marcar` y seguir.
 - Si falla, decirlo, seguir con lo local y no correr `--marcar`.
 
