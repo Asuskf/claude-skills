@@ -4,11 +4,11 @@
 
 **Crear subagentes**
 
-Diseña, escribe, revisa y prueba subagentes de Claude Code (.claude/agents/*.md) y decide si conviene un subagente, una skill, un fork, un agent team, un Workflow o el Agent SDK. Aplica una metodología para skills y agentes: lectores en paralelo que leen fuentes, un revisor independiente que contrasta, y el agente principal que saca la conclusión. Úsala al crear o editar un archivo de .claude/agents/, al escribir el brief que se le pasa a un subagente, al elegir tools, model, permissionMode, maxTurns, memory o isolation, al armar un orquestador con trabajadores o un par generador/evaluador, o al ver por qué un subagente no se dispara o gasta demasiado.
+Diseña, escribe, revisa y prueba subagentes de Claude Code (.claude/agents/*.md) y decide si conviene un subagente, una skill, un fork, un agent team, un Workflow o el Agent SDK. Aplica una metodología para skills y agentes (lectores en paralelo que leen fuentes, un revisor independiente que contrasta, y el agente principal que saca la conclusión). Úsala al crear o editar un archivo de .claude/agents/, al escribir el brief que se le pasa a un subagente, al elegir tools, model, permissionMode, maxTurns, memory o isolation, al armar un orquestador con trabajadores o un par generador/evaluador, o al ver por qué un subagente no se dispara o gasta demasiado.
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`trabajo-con-agentes`](../../README.md) | 0 | 2026-12-02 |
+| [`trabajo-con-agentes`](../../README.md) | 10 | 2026-12-22 |
 
 ## Instalación
 

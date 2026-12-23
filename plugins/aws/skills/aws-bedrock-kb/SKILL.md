@@ -54,8 +54,9 @@ cómo lo usa ese proyecto, sus reglas, su checklist propio y sus brechas. Lo del
 **Consulta**
 - `Retrieve` devuelve 5 resultados por defecto (`numberOfResults`). Con S3 Vectors solo hay búsqueda semántica (no
   híbrida) y no hay filtros `startsWith`/`stringContains`. (fuente: kb-test-config.html, s3-vectors-bedrock-kb.html)
-- Reranking: `cohere.rerank-v3-5:0` (us-east-1 sí) o `amazon.rerank-v1:0` (no en us-east-1). El rol que llama a
-  `Retrieve` con rerank necesita `bedrock:Rerank` + `bedrock:InvokeModel` del reranker. (fuente: rerank-supported.html,
+- Reranking: `cohere.rerank-v3-5:0` (us-east-1 sí) o `amazon.rerank-v1:0` (no en us-east-1). Quien llama
+  a `Retrieve` solo necesita `bedrock:Retrieve`; `bedrock:Rerank` y `bedrock:InvokeModel` van en el rol de servicio de
+  la KB. Con `RetrieveAndGenerate`, quien llama también necesita esos dos. (fuente: rerank-supported.html,
   rerank-prereq.html)
 
 **Modelos e inferencia**
@@ -64,8 +65,11 @@ cómo lo usa ese proyecto, sus reglas, su checklist propio y sus brechas. Lo del
   model-lifecycle-legacy.html, model-lifecycle.html)
 - Activos a 2026-11-27: Claude Opus 5.5 y Sonnet 5.5 (EOL no antes de 2027-09-22 y 2027-09-28; Legacy de 6 meses).
   En us-east-1 **solo** por profile: `us.anthropic.claude-opus-5-5`, `us.anthropic.claude-sonnet-5-5` o `global.`.
-  Opus 4.5 y Sonnet 4.5 ya están en Legacy. (fuente: model-card-anthropic-claude-opus-5-5.html,
-  model-card-anthropic-claude-sonnet-5-5.html, model-lifecycle-legacy.html)
+  Desde el 2026-12-21 también Opus 5.6 y Sonnet 5.6 (`us.anthropic.claude-opus-5-6`, `us.anthropic.claude-sonnet-5-6`;
+  EOL no antes de 2027-12-21; `temperature` 1.0 o `top_p` 0.99, o ninguno). Opus 5.6 exige retención `aws_review` (hasta 30 días) salvo ZDR:
+  revisarlo si hay datos personales. Opus 4.5 y Sonnet 4.5 ya están en Legacy. (fuente:
+  model-card-anthropic-claude-{opus,sonnet}-5-5.html, model-card-anthropic-claude-{opus,sonnet}-5-6.html,
+  model-lifecycle-legacy.html)
 - Con un profile `us.` el IAM necesita el `inference-profile` en la región origen y el `foundation-model` en **todas**
   las regiones destino; acotar con `bedrock:InferenceProfileArn`. Un SCP debe permitir los destinos; con `global.`,
   `aws:RequestedRegion = "unspecified"`. (fuente: geographic-cross-region-inference.html, cross-region-inference.html)
@@ -76,10 +80,10 @@ cómo lo usa ese proyecto, sus reglas, su checklist propio y sus brechas. Lo del
   `tools → system → messages`. Las lecturas de caché no descuentan cuota. (fuente: prompt-caching.html,
   quotas-token-burndown.html)
 - Cuota: al empezar se reserva `entrada + max_tokens`; al final cuenta la salida por su burndown (5x en Claude ≤ 4.7,
-  10x en Opus 5.5). `max_tokens` justo y reintentos con backoff, jitter y tope (boto3 `mode=standard`,
+  10x en Opus y Sonnet 5.5 y 5.6). `max_tokens` justo y reintentos con backoff, jitter y tope (boto3 `mode=standard`,
   `total_max_attempts`). (fuente: quotas-token-burndown.html, scaling-throughput-best-practices.html)
-- Batch inference para reevaluaciones masivas: no admite prompt caching y la model card de Opus 5.5 y Sonnet 5.5 no
-  marca Batch. Confirmar el modelo antes de diseñarlo. (fuente: batch-inference.html, prompt-caching.html, model cards)
+- Batch inference para reevaluaciones masivas: no admite prompt caching. Opus 5.5 y Sonnet 5.5 no admiten
+  batch; Opus 5.6 y Sonnet 5.6 sí (2026-12-22). (fuente: batch-inference.html, prompt-caching.html, model cards)
 - Activar logging de invocaciones (apagado por defecto) a CloudWatch y/o S3 cifrado, con `requestMetadata`
   (ids de trabajo o de cliente) para atribuir costo. Ojo: guarda prompts con datos de usuarios. (fuente:
   model-invocation-logging.html)
@@ -94,15 +98,17 @@ cómo lo usa ese proyecto, sus reglas, su checklist propio y sus brechas. Lo del
 | Metadatos totales / claves por vector (sin KB) | 40 KB CLASSIC, 100 KB ENHANCED / 50 | s3-vectors-limitations |
 | Metadatos propios por vector con KB | 1 KB, 35 claves | s3-vectors-bedrock-kb |
 | Archivo `.metadata.json` | 10 KB | s3-data-source-connector |
-| Tamaño y número de archivos por ingesta | **POR VERIFICAR** (General Reference, cuotas de KB) | quotas |
+| Tamaño y número de archivos por ingesta | 5 000 000 archivos y 100 GB por job; 50 MB por archivo de texto; 1 job a la vez por KB (2026-12-22) | https://docs.aws.amazon.com/general/latest/gr/bedrock.html |
 | Titan v2 | 8 192 tokens o 50 000 caracteres; cuota por RPM | titan-embedding-models |
 | Contexto de tablas/figuras | solo si ≤ 10 000 caracteres | kb-chunking |
 | Cuotas bedrock-runtime | TPM por modelo (entrada+salida), RPM en algunos, tokens/día por cuenta | quotas-runtime |
 | TPM/RPM por defecto | Sin cifra fija: dependen de la cuenta; leerlos en Service Quotas | quotas |
-| Burndown de salida | 5x Claude ≤ 4.7 (Opus/Sonnet 4.5); 10x Opus 5.5; Sonnet 5.5 **POR VERIFICAR** | quotas-token-burndown |
+| Burndown de salida | 5x Claude ≤ 4.7 (Opus/Sonnet 4.5); 10x Opus y Sonnet 5.5 y 5.6 | quotas-token-burndown, model cards |
 | Global CRIS | ≈ 10 % más barato que geográfico | cross-region-inference |
-| Precios por token, S3 Vectors y Titan | **POR VERIFICAR** en la página de precios de Bedrock y de S3 | — |
-| Precio de rerank y Guardrails | **POR VERIFICAR** (página de precios) | — |
+| S3 Vectors | 0,06 USD/GB-mes; PUT 0,20 USD/GB; 2,50 USD/millón de consultas más datos procesados (2026-12-22) | https://aws.amazon.com/s3/pricing/ |
+| Rerank y Guardrails | Cohere Rerank 2,00 USD/1 000 consultas; Guardrails 0,15 (contenido, temas) y 0,10 (PII) por 1 000 unidades (2026-12-22) | https://aws.amazon.com/bedrock/pricing/ |
+| Managed Knowledge Base | 5,00 USD/GB-mes y 1,00 USD/1 000 Retrieve (2026-12-22) | https://aws.amazon.com/bedrock/pricing/ |
+| Precios por token de Claude y Titan | **POR VERIFICAR** en la página de precios de Bedrock | — |
 
 ## Antipatrones y errores frecuentes
 - Índice sin claves no filtrables → la ingesta falla por tamaño. En su lugar: declararlas al crear el índice.

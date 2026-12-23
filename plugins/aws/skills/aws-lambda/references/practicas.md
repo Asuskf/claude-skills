@@ -7,6 +7,8 @@ distinguirlas de las Web Functions (§6.3).
 
 ### 1.1 Inicializa fuera del handler y reutiliza
 - Regla: crea clientes SDK y conexiones a BD en el ámbito global. Cachea en `/tmp` lo estático.
+- Excepción: con Aurora a mínimo 0 ACU, una conexión global impide la pausa; ciérrala en cada invocación
+  (`aws-aurora-serverless`, practicas §2.4).
 - Porqué: el entorno se reutiliza entre invocaciones; ahorras tiempo y costo.
 - Cuidado: no guardes datos de usuario ni eventos en ese estado global (fuga entre invocaciones).
 - Fuente: https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html
@@ -218,7 +220,7 @@ La cola, la DLQ y la Pipe están en la skill `aws-sqs-pipes`; aquí solo lo del 
 | `AWS_LWA_READINESS_CHECK_TIMEOUT_SECONDS` | sin límite (vacío, 0 o negativo) | fijarlo: al vencer, Init falla en vez de quedarse esperando |
 | `AWS_LWA_ASYNC_INIT` | `false` | para arranques largos; se ignora con SnapStart y provisionada |
 | `AWS_LWA_REMOVE_BASE_PATH` | ninguno | solo si la app no espera el prefijo |
-| `AWS_LWA_INVOKE_MODE` | `buffered` | dejar: la HTTP API no tiene response streaming (`aws-api-gateway-http` §18); `response_stream` solo con Function URL |
+| `AWS_LWA_INVOKE_MODE` | `buffered` | dejar: la HTTP API no tiene response streaming (`aws-api-gateway-http` §1); `response_stream` solo con Function URL |
 | `AWS_LWA_ENABLE_COMPRESSION` | `false` | CloudFront ya puede comprimir |
 | `AWS_LWA_ERROR_STATUS_CODES` | ninguno | p. ej. `500,502-504` para que cuenten como error de Lambda en la alarma |
 | `AWS_LWA_POOL_IDLE_TIMEOUT_SECONDS` | 4 | dejar |

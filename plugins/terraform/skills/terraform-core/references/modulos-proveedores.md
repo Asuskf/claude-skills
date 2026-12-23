@@ -59,7 +59,9 @@ Versiones
     (fuente: version-constraints)
 19. **`required_version` en el root** cuando trabajan varias personas. Aplica solo a la CLI; la versión debe
     cumplir las restricciones de todos los módulos. (fuente: https://developer.hashicorp.com/terraform/language/block/terraform)
-20. **El bloque `terraform` solo admite constantes:** ni variables, ni locals, ni funciones. (fuente: block/terraform)
+20. **En el bloque `terraform`, `required_version` y `backend` solo admiten constantes.** `required_providers` admite
+    variables `const` y locals desde 1.17.0 (`references/cli.md`, práctica 8). (fuente: block/terraform;
+    https://github.com/hashicorp/terraform/blob/v1.17/CHANGELOG.md)
 21. **Fuentes de módulos.** Registro: usa `version`. Git: `?ref=` con tag o SHA (`depth=1` para clon ligero); sin
     `ref` toma la rama por defecto. Las rutas locales no aceptan `version`. Cambiar `source` o `version` exige
     `terraform init` (o `init -upgrade`). (fuente: https://developer.hashicorp.com/terraform/language/modules/sources ;
@@ -108,13 +110,14 @@ Refactor y publicación
   `terraform.io/builtin/terraform` y no se declara.
 - Borrar del código un módulo con recursos vivos y su proveedor a la vez: el plan falla o los recursos quedan
   huérfanos.
-- Usar variables o funciones en `required_version`, `backend` o `required_providers`: error, solo constantes.
+- Usar variables o funciones en `required_version` o `backend`: error, solo constantes. En `required_providers`, antes
+  de 1.17.0 también.
 - Usar `version` en un módulo de ruta local: no se admite.
 - Generar el lock solo en Docker linux y luego correr Terraform nativo en otra plataforma con mirror o caché:
   falla la verificación de checksum.
 - Prerelease con `~>` o `>=`: nunca coincide; hay que fijarlo exacto.
-- `const = true` con archivos `.tftest.hcl` presentes: issue abierto en 1.15.7 donde `init` falla
-  (hashicorp/terraform#38788); estado en 1.17: **POR VERIFICAR**.
+- `const = true` con archivos `.tftest.hcl` presentes: `init` fallaba en 1.15.7
+  (hashicorp/terraform#38788, cerrado). El PR enlazado, #38950, salió en 1.16.1; el issue no nombra la versión.
 
 ## 3. Qué revisar en un repo
 

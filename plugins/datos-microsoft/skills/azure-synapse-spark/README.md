@@ -8,7 +8,7 @@ Especialista a fondo en Apache Spark de Azure Synapse Analytics. Úsala al escri
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`datos-microsoft`](../../README.md) | 54 | 2026-11-27 |
+| [`datos-microsoft`](../../README.md) | 58 | 2026-12-22 |
 
 ## Instalación
 

@@ -6,11 +6,11 @@
 
 Especialista en AWS CodeBuild. Úsala al crear o revisar un aws_codebuild_project, aws_codebuild_webhook, aws_codebuild_source_credential o aws_codebuild_fleet, un buildspec, el rol de un proyecto o la conexión CodeConnections; al sumar plan de Terraform por PR con rol por cuenta o apply con aprobación, un zip para Lambda armado en Linux, una imagen arm64 con push a ECR o un build pesado (p. ej. un servidor de juego).
 
-OIDC y Actions: skill github.
+OIDC y Actions van en la skill github.
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`aws`](../../README.md) | 42 | 2026-11-28 |
+| [`aws`](../../README.md) | 44 | 2026-12-22 |
 
 ## Instalación
 

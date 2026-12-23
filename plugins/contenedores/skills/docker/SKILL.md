@@ -71,7 +71,7 @@ lo usa ese proyecto, sus reglas, su checklist propio y sus brechas. Lo del proye
 | Caché de npm, pip, Go, apt | `RUN --mount=type=cache,target=...` | No se exporta; el build no debe depender de ella |
 | Código solo para compilar | `RUN --mount=type=bind` | COPY lo mete en la caché y en la capa |
 | Caché compartida en CI | `--cache-from` y `--cache-to type=registry,ref=...,mode=max` | Caché por rama: un `ref` por rama |
-| Imagen para amd64 y arm64 | `--platform linux/amd64,linux/arm64` | containerd image store (por defecto desde Engine 29.0) o builder `docker-container` con `--push`; cross-compilar antes que QEMU |
+| Imagen para amd64 y arm64 | `--platform linux/amd64,linux/arm64` | containerd image store (por defecto desde Engine 29.0 solo en instalaciones nuevas) o builder `docker-container` con `--push`; cross-compilar antes que QEMU |
 | SBOM y provenance | `--sbom=true --provenance=mode=max` | `max` expone los ARG |
 | Varios targets a la vez | `docker buildx bake` | HCL, JSON o un compose |
 | Ver el compose final | `docker compose config` | `-q` solo valida |

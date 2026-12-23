@@ -130,7 +130,8 @@ https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/GeneratingCus
 - Cabecera de origen secreta (`origin { custom_header { name = "X-Origen-Secreto" … } }`) validada en el backend (o en
   un autorizador Lambda). CloudFront sobrescribe la cabecera si el cliente la manda. El valor va en Secrets Manager y
   se rota (no en el `.tf`). Si Terraform genera el valor, queda en el estado: `custom_header` no tiene argumento
-  write-only. Rotación con `AWSPREVIOUS`: `aws-secrets-manager`.
+  write-only. CloudFront no relee el secreto: al rotar, la cabecera se actualiza antes de promover el valor (orden
+  con `AWSPENDING` y `AWSPREVIOUS` en `aws-secrets-manager`, practicas §6).
 - Dominio propio para la API + `disable_execute_api_endpoint = true` (afecta a todas las stages). No basta solo, el
   dominio propio también es público; combinar con la cabecera.
 (fuente: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/add-origin-custom-headers.html,
@@ -204,8 +205,9 @@ https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-ra
   peticiones; +0,30 USD/millón por cada 16 KB de cuerpo inspeccionado sobre 16 KB. Con 1 ACL + 5 reglas ≈ 10 USD/mes
   fijos + peticiones.
 - Desde el 2027-02-01 la página anuncia otro modelo: sin cargo por ACL ni por regla, y sin recargo por WCU ni por
-  tamaño de cuerpo; sigue 0,60 USD por millón. El costo fijo desaparece y agregar reglas deja de costar por regla
-  (Bot Control y otros grupos de pago se cobran aparte).
+  tamaño de cuerpo; sigue 0,60 USD por millón y se suman 0,01 USD/h por recurso asociado a un ACL (≈ 7,30 USD/mes por
+  distribución o user pool). Agregar reglas deja de costar. Bot Control Common va incluido; Bot Control Targeted,
+  ATP/ACFP, API Security y AI Security suman 5 USD/millón (leído el 2026-12-22).
 (fuente: https://docs.aws.amazon.com/waf/latest/developerguide/aws-waf-capacity-units.html, https://aws.amazon.com/waf/pricing/,
 https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based.html)
 
@@ -264,8 +266,8 @@ almacenamiento ni consultas) y la zona de Route 53 si se adjunta. Para decidir:
 - Bot Control Common: desde Business; Targeted no se admite en ningún plan.
 - CloudFront Functions (reescritura SPA) en todos los planes; Lambda@Edge se cobra aparte.
 - No admitidos: logs en tiempo real, rule groups propios (sí reglas sueltas), OAI y `ForwardedValues`.
-Con el tráfico de un POC, pago por uso (≈ 10 USD/mes de WAF con 5 reglas, solo peticiones desde 2027-02-01, más el
-primer TB gratis de CloudFront) sale más barato que Business. Revaluar si el tráfico crece o si se adopta Bot Control.
+Con el tráfico de un POC, pago por uso (≈ 10 USD/mes de WAF con 5 reglas, ≈ 7,30 USD/mes por recurso + peticiones desde
+2027-02-01, más el primer TB gratis de CloudFront) sale más barato que Business. Revaluar si el tráfico crece o si se adopta Bot Control.
 (fuente: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesGeneral.html,
 https://aws.amazon.com/cloudfront/pricing/pay-as-you-go/, https://aws.amazon.com/cloudfront/pricing/,
 https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/flat-rate-pricing-plan.html)

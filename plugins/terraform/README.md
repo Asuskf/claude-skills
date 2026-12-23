@@ -15,7 +15,7 @@ Terraform: lenguaje, CLI y proveedor AWS.
 
 | Skill | Qué hace | Fuentes | Última lectura |
 |---|---|---|---|
-| [`terraform:terraform-aws`](skills/terraform-aws/README.md) | Especialista en el proveedor AWS 6.x de Terraform (y en cuándo sumar awscc). | 22 | 2026-11-28 |
-| [`terraform:terraform-core`](skills/terraform-core/README.md) | Especialista en el lenguaje y la CLI de Terraform 1.17 (docs de HashiCorp). | 97 | 2026-11-21 |
+| [`terraform:terraform-aws`](skills/terraform-aws/README.md) | Especialista en el proveedor AWS 6.x de Terraform (y en cuándo sumar awscc). | 23 | 2026-12-22 |
+| [`terraform:terraform-core`](skills/terraform-core/README.md) | Especialista en el lenguaje y la CLI de Terraform 1.17 (docs de HashiCorp). | 99 | 2026-12-22 |
 
 Volver al [catálogo](../../README.md#catálogo).

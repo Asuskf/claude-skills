@@ -4,11 +4,13 @@
 
 **Proveedor AWS 6.x de Terraform**
 
-Especialista en el proveedor AWS 6.x de Terraform (y en cuándo sumar awscc). Úsala al crear un entorno real con su backend S3 (use_lockfile, KMS), al tocar los bloques provider del root (un proveedor por componente con default_tags, alias us-east-1 de WAF y ACM, allowed_account_ids, assume_role, endpoint de un emulador local), al subir la versión del proveedor o atender un aviso de deprecación, al usar region por recurso, al pasar secretos de AWS sin estado (ephemeral, *_wo), al decidir awscc o CLI para lo que aws no expone y al sumar tflint-ruleset-aws o un escáner al CI. Frases "crea el entorno dev", "configura el backend", "bloqueo del estado", "sube el proveedor", "aviso de deprecación", "allowed_account_ids", "assume_role", "default_tags", "etiqueta Componente", "region en el recurso", "quitar el alias us_east_1", "awscc", "tflint-ruleset-aws", "drift". El lenguaje y la CLI van en terraform-core.
+Especialista en el proveedor AWS 6.x de Terraform (y en cuándo sumar awscc). Úsala al crear un entorno real con su backend S3 (use_lockfile, KMS), al tocar los bloques provider del root (un proveedor por componente con default_tags, alias us-east-1 de WAF y ACM, allowed_account_ids, assume_role, endpoint de un emulador local), al subir la versión del proveedor o atender un aviso de deprecación, al usar region por recurso, al pasar secretos de AWS sin estado (ephemeral, *_wo), al decidir awscc o CLI para lo que aws no expone y al sumar tflint-ruleset-aws o un escáner al CI.
+
+El lenguaje y la CLI van en terraform-core.
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`terraform`](../../README.md) | 22 | 2026-11-28 |
+| [`terraform`](../../README.md) | 23 | 2026-12-22 |
 
 ## Instalación
 
@@ -21,12 +23,25 @@ Especialista en el proveedor AWS 6.x de Terraform (y en cuándo sumar awscc). Ú
 
 Claude la carga sola cuando el pedido coincide con su descripción. Frases que la disparan:
 
-- (ver la `description` en `SKILL.md`)
+- "crea el entorno dev"
+- "configura el backend"
+- "bloqueo del estado"
+- "sube el proveedor"
+- "aviso de deprecación"
+- "allowed_account_ids"
+- "assume_role"
+- "default_tags"
+- "etiqueta Componente"
+- "region en el recurso"
+- "quitar el alias us_east_1"
+- "awscc"
+- "tflint-ruleset-aws"
+- "drift"
 
 Para forzarla:
 
 ```text
-/terraform:terraform-aws <tu pedido>
+/terraform:terraform-aws crea el entorno dev
 ```
 
 ## Qué contiene

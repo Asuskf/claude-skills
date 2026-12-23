@@ -65,3 +65,7 @@ Base: `https://docs.langchain.com/oss/python/`.
 | https://github.com/langchain-ai/langgraph/pull/10205 | langgraph 1.3.4 | `step_timeout` deprecado; usar `ainvoke`/`astream` o `timeout` por nodo | 2026-12-19 |
 | https://github.com/langchain-ai/langgraph/releases | langgraph 1.3.0–1.3.5, checkpointsqlite 3.2.0 | Python 3.11, deprecación de v3, serialización, `step_timeout` | 2026-12-19 |
 | https://github.com/langchain-ai/langchain/releases | langchain 1.6.0–1.7.0, langchain-anthropic 1.9.1 | Tool search, `fallback_on`, PII antes del estado, hooks v3 deprecados | 2026-12-19 |
+| https://docs.langchain.com/oss/python/langgraph/graph-api.md | Graph API | `recursion_limit` por defecto y dónde va | 2026-12-22 |
+| https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off | Turn off thinking | Haiku 5.5 acepta `disabled` con effort `high` o menor | 2026-12-22 |
+| https://raw.githubusercontent.com/walkinglabs/learn-harness-engineering/main/docs/en/lectures/lecture-14-graph-engineering/index.md | Lección 14: Graph Engineering | Los cinco criterios y el "al menos tres" | 2026-12-22 |
+| https://duckdb.org/docs/2.0/operations_manual/securing_duckdb/overview.html | Securing DuckDB | `read_csv` y `read_text` leen archivos locales; `enable_external_access = false` lo corta | 2026-12-22 |

@@ -13,7 +13,8 @@ precios y el calendario de versiones (nuevo).
   major (para PG 16: 16.8, soporte estándar hasta el 28 feb 2029). Revisa el calendario antes de crear un entorno.
 - Porqué: una versión que ya no figura no se puede crear; una menor no LTS sale de soporte en 12-18 meses (16.9:
   31 dic 2026). El major 16 tiene soporte estándar hasta el 28 feb 2029; después cobra Extended Support.
-- El 2026-11-27, 16.6 ya no está en la lista (16.8 LTS y 16.9 a 16.15 sí). Un emulador puede no notarlo. Todas las
+- El 2026-12-22, la lista trae 16.8 LTS, 16.9 (hasta el 31 dic 2026), 16.10, 16.11, 16.13, 16.14 y 16.15; 16.6 y 16.12
+  no están. Un emulador puede no notarlo. Todas las
   candidatas cumplen 0 ACU (≥ 16.3).
 - Fuente: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html
 
@@ -104,10 +105,10 @@ precios y el calendario de versiones (nuevo).
   curso; "continuous backup lag".
 - Porqué: Aurora acepta la configuración pero no pausa; solo lo dice `instance.log`. Las conexiones de health check
   que usa Aurora no cuentan como actividad.
-- Un `pg.Pool` sin `idleTimeoutMillis` ni `max` explícitos: si el pool cierra sus conexiones inactivas antes del
-  intervalo de pausa, la base puede pausar aunque el entorno de Lambda siga vivo. El defecto de `pg` está fuera de las
-  fuentes: **POR VERIFICAR** mirando `DatabaseConnections` tras un rato sin tráfico.
-- Fuente: AUG/aurora-serverless-v2-auto-pause.html · AUG/aurora-serverless-v2-administration.html
+- En Lambda, `idleTimeoutMillis` de `pg.Pool` no basta: tras la invocación el entorno se congela y el temporizador no
+  corre, así que la conexión puede seguir abierta e impedir la pausa hasta que Lambda retire el entorno (deducción de la
+  guía de Lambda). Con mínimo 0, cierra la conexión al terminar cada invocación y compruébalo en `DatabaseConnections`.
+- Fuente: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html (2026-12-22) · AUG/aurora-serverless-v2-auto-pause.html · AUG/aurora-serverless-v2-administration.html
 
 ### 2.5 Tiempo de reanudación y diseño del cliente
 - Regla: reanudar tarda ≈ 15 s; tras > 24 h de pausa puede tardar ≥ 30 s. Timeout de conexión mayor que eso y
@@ -214,8 +215,9 @@ precios y el calendario de versiones (nuevo).
 ## 5. Conexión desde Lambda: directo, RDS Proxy o Data API
 
 ### 5.1 Conexión directa
-- Regla: la Lambda debe estar en la misma VPC; inicializa la conexión fuera del handler y reutilízala (un pool que vive
-  entre invocaciones). Ojo con 1.6, 2.4 y 2.5b.
+- Regla: la Lambda debe estar en la misma VPC. Con mínimo > 0, inicializa la conexión fuera del handler y reutilízala
+  (un pool que vive entre invocaciones). Con mínimo 0, ábrela y ciérrala en cada invocación, o la base no pausa (2.4).
+  Ojo con 1.6 y 2.5b.
 - Fuente: https://docs.aws.amazon.com/lambda/latest/dg/services-rds.html
 
 ### 5.2 RDS Proxy

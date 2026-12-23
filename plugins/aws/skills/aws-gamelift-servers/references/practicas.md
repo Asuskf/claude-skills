@@ -52,7 +52,7 @@
 - Cada versión nueva del servidor necesita un build nuevo. En Terraform, un zip nuevo en la misma clave sin
   `object_version` no produce diff: fija `storage_location.object_version` o usa clave versionada. (fuente:
   DG/gamelift-build-cli-uploading-create-build.html)
-- El sistema operativo no se cambia después. AL2 llega a fin de soporte el 30/6/2026; con SDK 4 hay que migrar a
+- El sistema operativo no se cambia después. AL2 llegó a fin de soporte el 30/6/2026: builds nuevos en AL2023; con SDK 4 hay que migrar a
   SDK 5 y AL2023. (fuente: DG/gamelift-build-cli-uploading-create-build.html, apireference/API_CreateBuild.html)
 - Incluir dependencias; `install.sh` en la raíz si hace falta; probar en una instalación limpia del SO. (fuente: DG/gamelift-build-packaging.html)
 - Unity 6.3+ requiere glibc 2.35; AL2023 trae 2.34; el plugin da un `install.sh`. (fuente: DG/unity-plug-in-ec2.html)
@@ -177,9 +177,9 @@
 - Enhanced DDoS Protection se activa sola en fleets con Server SDK 5, sin configuración. Otra razón para declarar
   bien `ServerSdkVersion`. (fuente: DG/ddos-protection-intro.html)
 - Player gateway: opt-in al crear la fleet (`PlayerGatewayMode`, reemplaza la fleet), SDK 5, cambios en cliente y
-  backend (`GetPlayerConnectionDetails`). Oculta la IP del servidor y limita tráfico por jugador. Sus métricas solo
-  cuentan tráfico UDP; con WSS sobre TCP y certificado por DNS, si aplica: **POR VERIFICAR**.
-  (fuente: DG/ddos-protection-intro.html, DG/monitoring-cloudwatch.html,
+  backend (`GetPlayerConnectionDetails`). Oculta la IP del servidor y limita tráfico por jugador. Solo
+  enruta UDP y exige fleets Linux: no sirve para WSS sobre TCP.
+  (fuente: DG/ddos-protection-player-gateway.html (2026-12-22), DG/ddos-protection-intro.html, DG/monitoring-cloudwatch.html,
   AWSCloudFormation/latest/TemplateReference/aws-resource-gamelift-fleet.html)
 
 ## 15. Precios

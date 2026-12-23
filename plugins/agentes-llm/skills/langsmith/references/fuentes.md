@@ -21,6 +21,7 @@ Base: `https://docs.langchain.com/langsmith/` salvo que se indique otra.
 | redact-secrets | Alcance del anonymizer (inputs, outputs, errores, metadata; no nombres, tags ni adjuntos), `create_secret_anonymizer` desde SDK 0.9.0 (leída por el segundo juez) | 2026-12-12 |
 | webhooks | Payload, autenticación por query string, 5 s (leída por el juez) | 2026-12-12 |
 | https://github.com/langchain-ai/langsmith-sdk (rama `main`: `client.py`, `anonymizer.py`, `run_trees.py`, `utils.py`, `testing/_internal.py`) | Reintentos y timeouts del `Client`, valor por defecto de `extend_trace_retention`, anonymizer sobre metadata y errores, sampling por `trace_id`, cliente global y `flush` (leído por el juez; no hay tag de 0.16.12, puede diferir de la versión publicada) | 2026-12-12 |
+| https://github.com/langchain-ai/langsmith-python (tag v0.18.2, código en `src/langsmith/`) | El SDK de Python se mudó a este repo. Caché de tests sin cabeceras del request, retiro de `list_runs()`, Python ≥3.11 | 2026-12-22 |
 | https://www.langchain.com/pricing | Planes y precios (página sin fecha visible) | 2026-12-12 |
 
 ## Contenido dirigido a agentes (no se siguió)

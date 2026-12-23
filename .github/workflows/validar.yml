@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - name: Pruebas del validador y del generador
+        run: python -I -m doctest scripts/validar.py scripts/gen_docs.py
       - name: Skills y catálogo del README
         run: python -I scripts/validar.py --check
       - name: README de cada plugin y skill al día

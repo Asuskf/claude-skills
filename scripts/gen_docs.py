@@ -21,30 +21,56 @@ FECHA = re.compile(r"\b(20\d\d-\d\d-\d\d)\b")
 
 
 def frontmatter(texto: str) -> dict[str, str]:
+    # Copia de validar.py: `python -I` no deja importar el script vecino. Si cambia una, cambia la otra.
     m = re.match(r"---\r?\n(.*?)\r?\n---", texto, re.S)
     campos: dict[str, str] = {}
+    clave = ""
     for linea in (m.group(1).splitlines() if m else []):
-        if ":" in linea and not linea.startswith((" ", "\t")):
-            k, v = linea.split(":", 1)
-            campos[k.strip()] = v.strip().strip('"')
+        if linea.startswith((" ", "\t")):
+            if clave:
+                campos[clave] = f"{campos[clave]} {linea.strip()}".strip()
+        elif ":" in linea:
+            clave, valor = (parte.strip() for parte in linea.split(":", 1))
+            campos[clave] = "" if valor in {">", ">-", "|", "|-"} else valor.strip('"')
     return campos
 
 
+def primera_frase(desc: str) -> str:
+    # Copia de validar.py, por lo mismo.
+    return re.split(r"(?<=\.)(?<!p\. ej\.)\s(?=[A-ZÁÉÍÓÚ¿])", desc, maxsplit=1)[0]
+
+
 def partes_description(desc: str) -> tuple[str, list[str], str]:
-    """Separa la description en: qué hace, frases que la disparan y lo que queda después (skills vecinas)."""
-    m = re.search(r"Se dispara con (.*?)(?:\.\s+|\.$|$)(.*)", desc, re.S)
+    """Separa la description en: qué hace, frases que la disparan y lo que queda después (skills vecinas).
+
+    >>> partes_description('Hace algo. Frases que la disparan - "uno", "dos". Lo otro va en y.')
+    ('Hace algo.', ['uno', 'dos'], 'Lo otro va en y.')
+    """
+    m = re.search(r"(?:Se dispara con|Frases(?: que la disparan)?(?: -)?) (.*?)(?:\.\s+|\.$|$)(.*)", desc, re.S)
     if not m:
         return desc, [], ""
     return desc[: m.start()].strip(), re.findall(r'"([^"]+)"', m.group(1)), m.group(2).strip()
 
 
+def leer_fuentes(texto: str) -> tuple[int, str]:
+    r"""Filas con URL en las dos primeras columnas (puede ir una sigla delante) y última fecha de lectura.
+
+    La fecha de lectura es la última columna: el resto del texto trae otras (fines de soporte, publicaciones). Si
+    ninguna fila la lleva ahí, vale la más reciente del texto.
+
+    >>> leer_fuentes("| R - https://x | soporte hasta 2029-02-28 | 2026-12-22 |\n| S | https://y | z | 2026-11-20 |")
+    (2, '2026-12-22')
+    >>> leer_fuentes("Leídas el 2026-11-21.\n| https://x | Título | A |")
+    (1, '2026-11-21')
+    """
+    filas = [ln.rstrip() for ln in texto.splitlines() if re.match(r"\|[^|]*(?:\|[^|]*)?https?://", ln)]
+    fechas = [m[1] for ln in filas if (m := re.search(r"(20\d\d-\d\d-\d\d) *\|$", ln))] or FECHA.findall(texto)
+    return len(filas), max(fechas, default="-")
+
+
 def fuentes(skill: pathlib.Path) -> tuple[int, str]:
     f = skill / "references" / "fuentes.md"
-    if not f.exists():
-        return 0, "-"
-    filas = [ln for ln in f.read_text(encoding="utf-8").splitlines() if ln.startswith("| http")]
-    fechas = FECHA.findall(f.read_text(encoding="utf-8"))
-    return len(filas), max(fechas) if fechas else "-"
+    return leer_fuentes(f.read_text(encoding="utf-8")) if f.exists() else (0, "-")
 
 
 def titulo(archivo: pathlib.Path) -> str:
@@ -98,7 +124,7 @@ def readme_plugin(p: dict, carpeta: pathlib.Path) -> str:
            "```", "", "## Skills", "", "| Skill | Qué hace | Fuentes | Última lectura |", "|---|---|---|---|"]
     for skill in sorted((carpeta / "skills").iterdir()):
         desc = frontmatter((skill / "SKILL.md").read_text(encoding="utf-8")).get("description", "")
-        resumen = re.split(r"(?<=\.)\s", desc, maxsplit=1)[0].replace("|", "\\|")
+        resumen = primera_frase(desc).replace("|", "\\|")
         n, ultima = fuentes(skill)
         out.append(f"| [`{nombre}:{skill.name}`](skills/{skill.name}/README.md) | {resumen} | {n} | {ultima} |")
     out += ["", f"Volver al [catálogo](../../README.md#catálogo).", ""]

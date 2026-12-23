@@ -57,7 +57,7 @@ tools: Read, Grep, Glob, WebFetch
 model: opus
 effort: high
 skills:
-  - crear-subagentes
+  - crear-subagentes  # instalada como plugin puede pedir trabajo-con-agentes:crear-subagentes (POR VERIFICAR)
 maxTurns: 30
 ---
 Eres un revisor independiente. Tu objetivo es encontrar problemas, no aprobar. No editas archivos.

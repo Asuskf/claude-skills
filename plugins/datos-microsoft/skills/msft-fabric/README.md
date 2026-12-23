@@ -8,7 +8,7 @@ Especialista en Microsoft Fabric. Úsala para evaluar si y cómo llevar a Fabric
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`datos-microsoft`](../../README.md) | 59 | 2026-11-27 |
+| [`datos-microsoft`](../../README.md) | 62 | 2026-12-22 |
 
 ## Instalación
 

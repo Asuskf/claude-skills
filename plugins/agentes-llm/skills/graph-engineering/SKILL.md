@@ -32,8 +32,9 @@ genérico, salvo en seguridad y manejo de datos: ahí se aplica lo más estricto
 
 ## Cómo trabajar
 
-1. **Decidir** (§1): partir de un loop. Pasar a grafo solo si hay al menos una señal: especialización (otro modelo,
-   otras tools), paralelismo real o verificación independiente. Si los pasos son deterministas, es un script.
+1. **Decidir** (§1): partir de un loop. Las señales (especialización, con otro modelo u otras tools; paralelismo real;
+   verificación independiente) orientan; decide el filtro: pasar a grafo solo si se cumplen 3 de los 5 criterios de
+   `agentes-llm:langgraph` (`cuando-langgraph.md` §1). Si los pasos son deterministas, es un script.
 2. **Diseñar** (§2–§5): listar los pasos, quitar las aristas falsas, elegir la topología más simple que sirva,
    escribir el estado con un dueño por campo y poner topes antes de correr.
 3. **Revisar** (§6, §8): trazar cada nodo y cada decisión de ruta; evaluar en las fronteras de nodo.
@@ -41,8 +42,9 @@ genérico, salvo en seguridad y manejo de datos: ahí se aplica lo más estricto
 
 ## Buenas prácticas
 
-1. Un loop por defecto; un grafo solo cuando una de las tres señales lo justifica. (fuente:
-   https://www.datacamp.com/tutorial/graph-engineering-guide)
+1. Un loop por defecto; las tres señales orientan y decide el filtro de 3 de 5. (fuentes:
+   https://www.datacamp.com/tutorial/graph-engineering-guide para las señales; lección 14 de Learn Harness
+   Engineering para el filtro. Darle la última palabra al filtro es criterio propio)
 2. Empezar con la topología más simple y sumar nodos solo ante un límite concreto y observado. (fuente:
    https://www.puppygraph.com/learn/graph-engineering)
 3. Un nodo es un límite de checkpoint y de reintento. Un paso determinista va en código dentro de un nodo, no en un
@@ -102,7 +104,7 @@ genérico, salvo en seguridad y manejo de datos: ahí se aplica lo más estricto
 
 ## Checklist de revisión
 
-- [ ] ¿Hay una señal (especialización, paralelismo, verificación) que justifique el grafo?
+- [ ] ¿Hay una señal (especialización, paralelismo, verificación) y se cumplen 3 de los 5 criterios?
 - [ ] ¿Cada nodo se describe en una frase y tiene una razón para ser un límite de reintento?
 - [ ] ¿Se quitaron las aristas falsas?
 - [ ] ¿Cada campo del estado tiene un dueño o un reducer?

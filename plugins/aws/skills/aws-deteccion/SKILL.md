@@ -42,7 +42,8 @@ CloudTrail
 6. Si el bucket solo admite SSE-KMS, permitir también `AES256`: los digests lo necesitan. (C8; fuente:
    https://docs.aws.amazon.com/awscloudtrail/latest/userguide/best-practices-security.html)
 7. Data events solo con selectores avanzados filtrados; nunca sobre el bucket del trail (o `recursive_logging =
-   false`). Desde el 21-12-2026 suman eventos de lifecycle y fallos de autenticación de S3. (C9; fuente:
+   false`). Desde el 18-01-2027 suman eventos de lifecycle y fallos de autenticación de S3, que se excluyen antes de esa
+   fecha con un selector sobre `eventSource`. (C9; fuente:
    https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html)
 8. Un solo trail de gestión: la primera copia por región es gratis, la segunda se paga. (C10; fuente:
    https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-trail-manage-costs.html)

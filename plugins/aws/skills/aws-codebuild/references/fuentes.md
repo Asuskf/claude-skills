@@ -52,6 +52,8 @@ Leídas el 2026-11-21, versión `.md` de docs.aws.amazon.com cuando existía. Lo
 | https://aws.amazon.com/codebuild/pricing/ | AWS CodeBuild pricing | Releída: la tabla sigue sin cargar; capa gratuita y ejemplos (0,005 USD/min small, 0,003 reservada) | 2026-11-28 |
 | https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/CodeBuild/current/us-east-1/index.json | Price List API, CodeBuild us-east-1 (pub. 2026-09-11) | Precios por minuto EC2 (general1/arm1), por segundo Lambda y Docker server, reservada x86/arm small | 2026-11-28 |
 | registry `codebuild_project` y `codebuild_webhook` (URLs de arriba) | Proveedor AWS | Releídos: `queued_timeout` def. 480, `auto_retry_limit`, `build_status_config`; `pull_request_build_policy` opcional sin defecto documentado; `secret` solo al crear | 2026-11-28 |
+| https://docs.aws.amazon.com/codebuild/latest/userguide/lambda-compute-images.html | Lambda compute images | Imágenes nodejs22, nodejs24 y nodejs26 | 2026-12-22 |
+| https://docs.aws.amazon.com/codebuild/latest/userguide/lambda-microvm.html | Lambda MicroVM compute | Tipo de entorno `ARM_LAMBDA_MICROVM` | 2026-12-22 |
 
 ## No leído o incompleto
 

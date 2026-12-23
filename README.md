@@ -28,7 +28,11 @@ Requiere Claude Code reciente. Desde una sesión de Claude Code:
 /plugin install terraform@asuskf-skills
 ```
 
-Instala solo los plugins que uses. Desde la terminal es igual:
+Instala solo los plugins que uses. Claude Code reserva para el listado de skills el 1 % del contexto; al pasarse, quita
+las descripciones de las que menos usas, y una skill sin descripción casi no se activa sola. Compruébalo con `/doctor`;
+`skillListingBudgetFraction` sube el límite ([docs](https://code.claude.com/docs/en/skills)).
+
+Desde la terminal es igual:
 
 ```bash
 claude plugin marketplace add Asuskf/claude-skills
@@ -75,7 +79,7 @@ No hace falta invocarlas: Claude elige la skill por su descripción ("agrega un 
 
 <!-- catalogo:inicio -->
 
-35 skills en 7 plugins.
+36 skills en 7 plugins.
 
 ### `aws`
 
@@ -84,7 +88,7 @@ Especialistas en servicios AWS con buenas practicas citadas, cuotas, costos y ch
 | Skill | Para qué sirve |
 |---|---|
 | [`aws:aws-api-gateway-http`](plugins/aws/skills/aws-api-gateway-http/SKILL.md) | Especialista en Amazon API Gateway HTTP API (apigatewayv2). |
-| [`aws:aws-aurora-serverless`](plugins/aws/skills/aws-aurora-serverless/SKILL.md) | Revisar, cambiar o depurar una base Aurora Serverless v2 PostgreSQL en Terraform y su cliente desde Lambda (p. |
+| [`aws:aws-aurora-serverless`](plugins/aws/skills/aws-aurora-serverless/SKILL.md) | Revisar, cambiar o depurar una base Aurora Serverless v2 PostgreSQL en Terraform y su cliente desde Lambda (p. ej. Node con pg.Pool). |
 | [`aws:aws-bedrock-agentcore`](plugins/aws/skills/aws-bedrock-agentcore/SKILL.md) | Especialista en Amazon Bedrock AgentCore Runtime y Amazon ECR. |
 | [`aws:aws-bedrock-kb`](plugins/aws/skills/aws-bedrock-kb/SKILL.md) | Especialista en Amazon Bedrock y en Knowledge Bases sobre S3 Vectors. |
 | [`aws:aws-cloudfront-waf`](plugins/aws/skills/aws-cloudfront-waf/SKILL.md) | Revisa, diseña o cambia el borde de una app en AWS con Terraform - CloudFront con OAC hacia un bucket web (SPA y, si hay, un WebGL como Unity en una subruta), /api/* hacia una HTTP API con una cabecera secreta de origen, response headers policies (CSP, HSTS), WAFv2 con reglas gestionadas y límites por IP, ACM en us-east-1 y Route 53. |
@@ -133,13 +137,14 @@ Azure Synapse, Synapse Spark, Microsoft Fabric, Power BI, DAX y Power Query.
 
 ### `trabajo-con-agentes`
 
-Buenas practicas de Claude Code, harness engineering y subagentes.
+Buenas practicas de Claude Code, harness engineering, Harness² y subagentes.
 
 | Skill | Para qué sirve |
 |---|---|
-| [`trabajo-con-agentes:buenas-practicas-claude-code`](plugins/trabajo-con-agentes/skills/buenas-practicas-claude-code/SKILL.md) | > |
+| [`trabajo-con-agentes:buenas-practicas-claude-code`](plugins/trabajo-con-agentes/skills/buenas-practicas-claude-code/SKILL.md) | Buenas prácticas oficiales de Claude Code, que se mantienen al día solas. |
 | [`trabajo-con-agentes:crear-subagentes`](plugins/trabajo-con-agentes/skills/crear-subagentes/SKILL.md) | Diseña, escribe, revisa y prueba subagentes de Claude Code (.claude/agents/*.md) y decide si conviene un subagente, una skill, un fork, un agent team, un Workflow o el Agent SDK. |
-| [`trabajo-con-agentes:harness-prompting`](plugins/trabajo-con-agentes/skills/harness-prompting/SKILL.md) | > |
+| [`trabajo-con-agentes:harness-prompting`](plugins/trabajo-con-agentes/skills/harness-prompting/SKILL.md) | Mejora prompts y la forma de trabajar con Claude Code aplicando Harness Engineering: diagnóstico por capas, definición de "hecho" verificable, alcance WIP=1, feature lists, handoff entre sesiones, maker/checker, /goal y loops, grafos. |
+| [`trabajo-con-agentes:harness2`](plugins/trabajo-con-agentes/skills/harness2/SKILL.md) | Aplica Harness² (google-research/harness2), el método de recursive agent harnessing: mejorar el harness de un agente (system prompt, guardrails, memoria, guía de tools, subagentes, skills, scripts, plugins o hooks) sin tocar el modelo, con Propose–Probe–Compose. |
 
 ### `agentes-llm`
 
@@ -201,7 +206,8 @@ actualización automática en `/plugin` > Marketplaces o usa `"autoUpdate": true
 
 Si mantienes el repo, agrega el marketplace desde tu clon local (`/plugin marketplace add ./claude-skills`). Así se
 carga en el sitio, sin copia: lo que edites se ve con `/reload-plugins` y se publica con `git push`. Las skills que se
-actualizan solas (`buenas-practicas-claude-code`, `harness-prompting`) solo pueden guardar sus cambios de esta forma.
+actualizan solas (`buenas-practicas-claude-code`, `harness-prompting`, `harness2`, `langgraph`) solo pueden guardar sus
+cambios de esta forma.
 
 ## Contribuir
 
@@ -210,6 +216,7 @@ Las mejoras son bienvenidas: una práctica nueva con su fuente, una cuota que ca
 
 ```bash
 python -I scripts/validar.py        # estructura, límites, sin contenido privado; regenera el catálogo
+python -I scripts/gen_docs.py       # regenera el README de cada plugin y skill
 claude plugin validate .            # manifiestos del marketplace
 ```
 

@@ -8,7 +8,7 @@ Especialista en redes de AWS (Amazon VPC y PrivateLink) para cargas serverless. 
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`aws`](../../README.md) | 41 | 2026-11-28 |
+| [`aws`](../../README.md) | 41 | 2026-12-22 |
 
 ## Instalación
 

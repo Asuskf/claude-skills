@@ -5,8 +5,10 @@ repo, Claude Code ya es un harness completo; LangGraph entra cuando el agente es
 
 ## 1. ¿Hace falta un grafo? (regla 3 de 5)
 
-Criterio propio de esta skill (no de la doc oficial). Pasa de loop único (o maker/checker) a grafo **solo si se
-cumplen al menos 3**:
+No sale de la doc de LangGraph, sino de la lección 14 de Learn Harness Engineering ("try at least three before you
+start"); tomarlo como requisito es criterio de esta skill. (fuente:
+https://raw.githubusercontent.com/walkinglabs/learn-harness-engineering/main/docs/en/lectures/lecture-14-graph-engineering/index.md,
+2026-12-22) Pasa de loop único (o maker/checker) a grafo **solo si se cumplen al menos 3**:
 1. Hay trabajo paralelizable.
 2. Hay ramas o rollback.
 3. El estado intermedio es valioso: reanudar, auditar, time travel.

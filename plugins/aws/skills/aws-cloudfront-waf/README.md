@@ -8,7 +8,7 @@ Revisa, diseña o cambia el borde de una app en AWS con Terraform - CloudFront c
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`aws`](../../README.md) | 44 | 2027-02-01 |
+| [`aws`](../../README.md) | 44 | 2026-12-22 |
 
 ## Instalación
 

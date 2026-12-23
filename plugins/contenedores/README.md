@@ -15,6 +15,6 @@ Docker: Dockerfile, BuildKit y Buildx, Compose, CLI y daemon.
 
 | Skill | Qué hace | Fuentes | Última lectura |
 |---|---|---|---|
-| [`contenedores:docker`](skills/docker/README.md) | Especialista en Docker - Dockerfile, build con BuildKit y Buildx, Compose, la CLI y el daemon. | 69 | 2026-12-03 |
+| [`contenedores:docker`](skills/docker/README.md) | Especialista en Docker - Dockerfile, build con BuildKit y Buildx, Compose, la CLI y el daemon. | 75 | 2026-12-22 |
 
 Volver al [catálogo](../../README.md#catálogo).

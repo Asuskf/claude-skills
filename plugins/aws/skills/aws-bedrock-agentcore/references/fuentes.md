@@ -45,6 +45,8 @@ permisos de ejecutar comandos, disco de build en V2). Ninguna página contenía 
 | https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_UpdateAgentRuntime.html | UpdateAgentRuntime | `metadataConfiguration.requireMMDSV2`; `agentRuntimeArtifact` y `roleArn` obligatorios; sin semántica de campos omitidos | 2026-11-27 |
 | https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-bedrockagentcore-runtime.html | AWS::BedrockAgentCore::Runtime | Sin propiedad de MMDS (tampoco `awscc`) | 2026-11-27 |
 | https://registry.terraform.io/providers/hashicorp/aws/6.74.0/docs/resources/bedrockagentcore_agent_runtime | aws_bedrockagentcore_agent_runtime (6.74.0, última, 2026-11-23) | Sigue sin `metadata_configuration`; `platform_version`, `filesystem_configuration`, `request_header_configuration`; `protocol_configuration` solo `server_protocol` | 2026-11-27 |
+| https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-http-protocol-contract.html | HTTP protocol contract | Todo 4xx/5xx del contenedor llega como 424 `RuntimeClientError` | 2026-12-22 |
+| https://aws.amazon.com/bedrock/agentcore/pricing/ | Amazon Bedrock AgentCore pricing | Ya no publica V1; V2 arm y x86, consumo y base comprometida | 2026-12-22 |
 
 Nota: las páginas del registry se leyeron por su API (`/v2/provider-docs/<id>`), porque la página HTML se arma con
 JavaScript y no devuelve contenido.

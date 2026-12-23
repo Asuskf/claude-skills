@@ -1,6 +1,6 @@
 ---
 name: aws-codebuild
-description: Especialista en AWS CodeBuild. Úsala al crear o revisar un aws_codebuild_project, aws_codebuild_webhook, aws_codebuild_source_credential o aws_codebuild_fleet, un buildspec, el rol de un proyecto o la conexión CodeConnections; al sumar plan de Terraform por PR con rol por cuenta o apply con aprobación, un zip para Lambda armado en Linux, una imagen arm64 con push a ECR o un build pesado (p. ej. un servidor de juego). Se dispara con "el proyecto de PR falla", "el PR no muestra el check", "buildspec", "webhook de PR", "PR desde un fork", "/codebuild_run", "ACTOR_ACCOUNT_ID", "pull_request_build_policy", "la conexión quedó PENDING", "CodeBuild o GitHub Actions", "runner de GitHub Actions en CodeBuild", "modo privilegiado", "docker build arm64", "push a ECR desde CI", "caché de CodeBuild", "Lambda compute", "flota reservada", "secretos en el buildspec", "plan guardado en CI", "cuánto cuesta CodeBuild". OIDC y Actions: skill github.
+description: Especialista en AWS CodeBuild. Úsala al crear o revisar un aws_codebuild_project, aws_codebuild_webhook, aws_codebuild_source_credential o aws_codebuild_fleet, un buildspec, el rol de un proyecto o la conexión CodeConnections; al sumar plan de Terraform por PR con rol por cuenta o apply con aprobación, un zip para Lambda armado en Linux, una imagen arm64 con push a ECR o un build pesado (p. ej. un servidor de juego). Se dispara con "el proyecto de PR falla", "el PR no muestra el check", "buildspec", "webhook de PR", "PR desde un fork", "/codebuild_run", "ACTOR_ACCOUNT_ID", "pull_request_build_policy", "la conexión quedó PENDING", "CodeBuild o GitHub Actions", "runner de GitHub Actions en CodeBuild", "modo privilegiado", "docker build arm64", "push a ECR desde CI", "caché de CodeBuild", "Lambda compute", "flota reservada", "secretos en el buildspec", "plan guardado en CI", "cuánto cuesta CodeBuild". OIDC y Actions van en la skill github.
 ---
 
 # AWS CodeBuild
@@ -51,7 +51,8 @@ Skills vecinas (enlaza, no copies):
    la completa en la consola, y un mismo GitHub App sirve a todas las conexiones. (§B1; connections-github-app.html)
 9. **Imagen fijada.** Las curadas, por versión mayor (en caché, arrancan antes) y con `runtime-versions`. Las de
    un registro público, por tag exacto o digest. (§A3; build-env-ref-compute-types.html, available-runtimes.html)
-10. **Lambda compute para lo corto y sin Docker**; EC2 para Docker, VPC, caché o más de 15 min. (§A1; lambda.html)
+10. **Lambda compute para lo corto y sin Docker**; EC2 para Docker, VPC, caché o más de 15 min;
+    `ARM_LAMBDA_MICROVM` si basta Docker en ARM hasta 8 h, sin VPC. (§A1-A2; lambda.html, lambda-microvm.html)
 11. **Privileged solo en el proyecto que hace `docker build`.** Da acceso a todos los dispositivos del host.
     (§D2; build-caching.html)
 12. **Push a ECR acotado al repositorio**; `GetAuthorizationToken` en `*`. El rol no necesita KMS para el push:
@@ -67,7 +68,7 @@ Skills vecinas (enlaza, no copies):
 18. **Herramientas descargadas con versión y SHA256 fijos** (Terraform, tflint, gitleaks). (§E6; patrón Terraform
     de AWS Prescriptive Guidance)
 19. **El estado del build llega solo al PR** cuando lo dispara un webhook; para que bloquee el merge hay que
-    exigirlo en un ruleset (G8 de `github`). (§B8; API_ProjectSource.html)
+    exigirlo en un ruleset (práctica 2 de `github`). (§B8; API_ProjectSource.html)
 
 ## Cuotas, límites y costos
 
@@ -103,9 +104,9 @@ Orden de magnitud: un build de 5 min en general1.small cuesta 0,025 USD fuera de
 | Tokens en `environment_variable` `PLAINTEXT` o en el buildspec | `SECRETS_MANAGER` / `PARAMETER_STORE` con el rol acotado |
 | `privileged_mode = true` "por si acaso" | Solo en el proyecto de `docker build` |
 | Proyecto en VPC sin NAT | Sin VPC, salvo que necesite un recurso privado |
-| Lambda compute para `docker build` o un `plan` largo | EC2 (`LINUX_CONTAINER` / `ARM_CONTAINER`) |
+| Lambda compute para `docker build` o un `plan` largo | EC2 (`LINUX_CONTAINER` / `ARM_CONTAINER`) o `ARM_LAMBDA_MICROVM` |
 | `PUBLIC_READ` con planes o logs | `PRIVATE` (defecto) |
-| Apply desde CI sin aprobación | Apply humano o con aprobación explícita (G7 de `github`) |
+| Apply desde CI sin aprobación | Apply humano o con aprobación explícita («Antes de decidir» de `github`) |
 | Subir siempre el artefacto a una clave fija (`.../latest.zip`) | Clave por versión o `object_version` |
 | Imagen con tag móvil (`node:24-bookworm`) | Tag exacto o `@sha256:` del digest |
 

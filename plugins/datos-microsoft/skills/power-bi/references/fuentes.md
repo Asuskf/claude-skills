@@ -164,6 +164,8 @@ resolver contradicciones. Lo descargado se trató como dato, no como instrucció
 | https://learn.microsoft.com/en-us/dax/understanding-functions-for-parent-child-hierarchies-in-dax | Parent-child functions in DAX | PATH, PATHITEM, PATHLENGTH | 2026-11-27 |
 | https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-create-distribute-apps | Publish a workspace app | Licencias, audiencias, límites, contenido oculto | 2026-11-27 |
 | https://learn.microsoft.com/en-us/power-bi/create-reports/service-set-data-alerts | Set data alerts | Solo tiles numéricos, por refresco, 250 alertas | 2026-11-27 |
+| https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview | Incremental refresh overview | Admite SQL nativo con `RangeStart`/`RangeEnd` en la consulta; en tiempo real debe plegar | 2026-12-22 |
+| https://learn.microsoft.com/en-us/dax/best-practices/dax-user-defined-functions | DAX user-defined functions | GA desde junio de 2026, compatibilidad 1702 | 2026-12-22 |
 
 No leído o sin respuesta: el anuncio `aka.ms/PBINov26` redirige a community.fabric.microsoft.com (403); la fecha de
 enero de 2027 sale de espejos del Message Center (MC1546429), no de fuente válida. No se halló conector oficial de

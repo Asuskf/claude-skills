@@ -42,7 +42,8 @@ OIDC); `terraform-aws` y `terraform-core` (plan guardado, tflint, escáneres).
    - exigir revisión de CODEOWNERS y checks obligatorios en modo estricto, atados a la app que los publica;
    - historial lineal, y bloquear force push y borrado;
    - bypass solo "For pull requests only". (A8-A13)
-3. **Un ruleset de push que bloquee** `*.tfstate`, `*.tfplan`, `.env` y `*.pem`. El `.gitignore` no frena un
+3. **Un ruleset de push que bloquee** `**/*.tfstate`, `**/*.tfplan`, `**/.env` y `**/*.pem` en "Restrict file paths"
+   (`*` no cruza `/`). Probarlo con un archivo en la raíz y otro en una subcarpeta. El `.gitignore` no frena un
    `git add -f`. (A15)
 4. **`.github/CODEOWNERS`** sobre el código de infraestructura, el CI, los scripts, los hooks del agente, los servicios
    y `/.github/`. Gana el último patrón que coincide, y los dueños necesitan permiso de escritura. (A17-A20)
@@ -71,7 +72,8 @@ OIDC); `terraform-aws` y `terraform-core` (plan guardado, tflint, escáneres).
     2026-07-15. Un repo que se crea o se mueve a una organización ahora cae ahí. Una trust policy escrita solo con el
     nombre del repo no coincide. (B22)
 14. **`concurrency` por entorno en los jobs de apply**, sin `cancel-in-progress`. (B28)
-15. **Artifact attestations** para lo que se promueve (zips de funciones, imágenes de contenedor). (B30)
+15. **Artifact attestations** para lo que se promueve (zips de funciones, imágenes de contenedor); en repos privados o
+    internos, solo con Enterprise Cloud. (B30)
 
 ### Seguridad del código (C)
 16. **Dependency graph, Dependabot alerts y security updates** en todos los repos (gratis en todos los planes), con
@@ -82,7 +84,8 @@ OIDC); `terraform-aws` y `terraform-core` (plan guardado, tflint, escáneres).
     - prefijo de commit compatible con Conventional Commits.
 
     Terraform tiene version updates, pero no security updates. (C4-C8)
-18. **`dependency-review-action` como check obligatorio** con `fail-on-severity`; nunca `warn-only`. (C13-C14)
+18. **`dependency-review-action` como check obligatorio** con `fail-on-severity`; nunca `warn-only`. En repos privados
+    exige Code Security. (C13-C14)
 19. **Push protection a nivel de repo**, no solo la del usuario, y con los patrones genéricos (claves privadas,
     cadenas de PostgreSQL). Ante una alerta, primero se rota la credencial. (C15-C21)
 20. **Code scanning:**
@@ -100,8 +103,9 @@ OIDC); `terraform-aws` y `terraform-core` (plan guardado, tflint, escáneres).
     de planes); Free, Pro y Team solo en públicos;
   - ramas de despliegue: Pro y Team; secretos de entorno: Pro, Team o Enterprise.
   - Con CodeBuild como CI, la aprobación de prod es CodePipeline o el apply humano (`aws-codebuild`).
-- **Rulesets:** Team y Enterprise. Los de push solo bloquean en repos privados o internos. (A8, A15)
-- **Secret scanning y code scanning en repos privados:** se compran aparte (Secret Protection y Code Security), desde
+- **Rulesets de repo:** públicos en Free; públicos y privados en Pro, Team y Enterprise Cloud. Los de organización, en
+  Team y Enterprise. Los de push, desde Team y solo en repos privados o internos. (A8, A15)
+- **Secret scanning, code scanning y dependency review en repos privados:** se compran aparte (Secret Protection y Code Security), desde
   Team. Se cobra por committer activo; el precio no está en docs.github.com: **POR VERIFICAR**. (C)
 - **Límites de Actions:**
   - secretos: 100 por repo, 100 por entorno y 1 000 por organización;

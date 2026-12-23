@@ -34,7 +34,7 @@ Con Claude Code: `/goal <criterios en una línea>` y, para garantizar, un hook `
 Esta sesión es SOLO de inicialización; no escribas código de negocio.
 Entrega: (1) comando canónico de arranque y de verificación (Makefile/init.sh con set -euo pipefail);
 (2) framework de tests con ≥1 test de ejemplo pasando; (3) AGENTS.md/CLAUDE.md corto (qué es, cómo se corre,
-cómo se verifica, reglas duras); (4) feature list en JSON con ≥3 features y su verificación, todas en false;
+cómo se verifica, reglas duras); (4) feature list en JSON con ≥3 features y su verificación, todas en `not_started`;
 (5) PROGRESS.md inicial; (6) commit limpio.
 Aceptación: setup desde cero OK · test pasa · una sesión nueva responde "cómo correr/cómo testear" solo con el repo.
 ```
@@ -42,7 +42,7 @@ Aceptación: setup desde cero OK · test pasa · una sesión nueva responde "có
 ## T4. Feature list (primitivo, no memo) [L08, R templates]
 ```json
 [{"id": "F03", "behavior": "POST /cart/items {product_id, quantity} devuelve 201",
-  "verification": "curl -s -o /dev/null -w '%{http_code}' -X POST localhost:3000/api/cart/items ... == 201",
+  "verification": "test \"$(curl -s -o /dev/null -w '%{http_code}' -X POST localhost:3000/api/cart/items ...)\" = 201",
   "state": "not_started", "evidence": ""}]
 ```
 Estados: `not_started → active → passing | blocked`. Solo uno `active`. El agente **no** marca `passing` por su

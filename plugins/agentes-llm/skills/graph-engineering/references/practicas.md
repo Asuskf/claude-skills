@@ -17,6 +17,10 @@ Leído el 2026-12-12. Abreviaturas de fuente (URL completa en `fuentes.md`):
   - **especialización**: otro modelo, otras tools u otro prompt por paso;
   - **paralelismo**: trabajo que se divide de verdad;
   - **verificación independiente**: un nodo que no escribió el texto lo revisa.
+- Las señales orientan; decide el filtro: se pasa a grafo solo si se cumplen 3 de los 5 criterios de
+  `agentes-llm:langgraph` (`references/cuando-langgraph.md` §1), el mismo que usa
+  `trabajo-con-agentes:harness-prompting`. Los criterios son de la lección 14 de Learn Harness Engineering; darles la
+  última palabra es criterio propio.
 - Si los pasos son deterministas, alcanza con un script. Ejemplo de DC: procesar 800 direcciones con 5 nodos
   deterministas equivale a un script de unas 40 líneas. (DC, "Loop Engineering vs Graph Engineering")
 - Tres nodos poco fiables no se promedian: suman más puntos de falla. (DC)

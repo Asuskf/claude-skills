@@ -36,8 +36,8 @@ Patrón de referencia para Terraform: dos roles por cuenta, `terraform-plan` y `
    reusable workflows. Estado (preview o GA) y planes: POR VERIFICAR.
    (fuente: https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles)
 8. **Dependabot para `github-actions`**: `.github/dependabot.yml` con `package-ecosystem: "github-actions"`,
-   `directory: "/"` y `schedule`. Las alertas de vulnerabilidad **no** se generan para acciones fijadas por SHA. Que
-   Dependabot actualice el SHA y el comentario: POR VERIFICAR (la página dice que resuelve versiones por tags).
+   `directory: "/"` y `schedule`. Las alertas de vulnerabilidad **no** se generan para acciones fijadas por SHA.
+   Dependabot actualiza el SHA y el comentario de versión si está en la misma línea.
    `cooldown.default-days` sí aplica a Actions; límite por defecto, 5 PR abiertos.
    (fuente: https://docs.github.com/en/code-security/dependabot/working-with-dependabot/keeping-your-actions-up-to-date-with-dependabot,
    https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference)
@@ -48,7 +48,7 @@ Patrón de referencia para Terraform: dos roles por cuenta, `terraform-plan` y `
 10. **Nunca `${{ github.event.* }}` dentro de `run:`.** La expresión se pega en el script antes de ejecutarse: un
     título de PR o un nombre de rama puede inyectar comandos. Pasarlo por `env:` y usar `"$VAR"` entre comillas.
     (fuente: secure-use, arriba)
-11. **Evitar `pull_request_target`.** Corre en el contexto de la rama base, con secretos y token de escritura, y
+11. **Evitar `pull_request_target`.** Corre en el contexto de la rama por defecto del repo base, con secretos y token de escritura, y
     comparte caché con main. Hacer checkout del head del PR ahí equivale a regalar el repo. Para separar privilegios,
     `workflow_run` es mejor, pero tratando sus artefactos como entrada no confiable (validar, extraer fuera del
     workspace). (fuente: secure-use; https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
@@ -102,8 +102,9 @@ Patrón de referencia para Terraform: dos roles por cuenta, `terraform-plan` y `
 24. **`aws-actions/configure-aws-credentials`** fijado por SHA (v6 al 2026-11-21) con `role-to-assume`, `aws-region`,
     `role-session-name` con el run id para trazar en CloudTrail, `role-duration-seconds` corto (900-3600; por defecto
     3600). `output-credentials` en false. (fuente: configure-aws-credentials)
-25. **Dependabot y OIDC**: en jobs de Dependabot `event_name` es `dynamic`; si la confianza solo debe cubrir Actions,
-    no aceptar ese evento. (fuente: oidc reference)
+25. **Dependabot y OIDC**: en jobs de Dependabot `event_name` es `dynamic`; filtrar por ese claim solo si el
+    proveedor lo admite. **POR VERIFICAR** si AWS lo admite y qué `sub` emite Dependabot: la doc no lo dice. En roles
+    sensibles, exigir un `environment` en el `sub`. (fuente: oidc reference; oidc-in-aws; ver 23)
 
 ### Entornos, concurrencia y reusable workflows
 26. **Un entorno de GitHub por cuenta** (`dev`, `staging`, `prod`) con: ramas de despliegue = solo `main`, revisores
@@ -111,7 +112,7 @@ Patrón de referencia para Terraform: dos roles por cuenta, `terraform-plan` y `
     llegan al job tras la aprobación. (fuente: deployments-and-environments)
 27. **Plan de GitHub**: en repos **privados**, revisores obligatorios y wait timer **no** están en Free, Pro ni Team
     (la página los limita a públicos); ramas de despliegue y variables sí, desde Pro/Team. Para revisores en privado:
-    Enterprise Cloud, POR VERIFICAR. (fuente: deployments-and-environments)
+    Enterprise Cloud. (fuente: deployments-and-environments)
 28. **`concurrency` por entorno en los jobs de apply**, sin `cancel-in-progress` (cancelar un apply a mitad deja el
     lock del estado y recursos a medias). Para PR: `group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}`
     con `cancel-in-progress: true`. Solo queda un run pendiente por grupo; `queue: max` los encola (hasta 100) y no se
@@ -124,7 +125,8 @@ Patrón de referencia para Terraform: dos roles por cuenta, `terraform-plan` y `
 30. **Artifact attestations** para lo que se promueve (zip de una función, imagen de contenedor): `actions/attest` con
     `id-token: write`, `attestations: write`, `contents: read` (+ `packages: write` en imágenes). Se verifican con
     `gh attestation verify <archivo> -R ORG/REPO`. Solas dan SLSA Build L2; con un reusable workflow de build, L3. En
-    privados usan la instancia Sigstore de GitHub, sin log público. Disponibilidad por plan: POR VERIFICAR.
+    privados usan la instancia Sigstore de GitHub, sin log público. En repos privados o internos, solo con
+    Enterprise Cloud.
     (fuente: https://docs.github.com/en/actions/concepts/security/artifact-attestations,
     https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations)
 

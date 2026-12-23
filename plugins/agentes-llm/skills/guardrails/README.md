@@ -10,7 +10,7 @@ Los hooks y permisos de Claude Code van en `trabajo-con-agentes:buenas-practicas
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`agentes-llm`](../../README.md) | 0 | 2026-12-12 |
+| [`agentes-llm`](../../README.md) | 7 | 2026-12-22 |
 
 ## Instalación
 

@@ -37,8 +37,9 @@ Provider" (https://docs.aws.amazon.com/prescriptive-guidance/latest/terraform-aw
   Ambos `required_version = ">= 1.11"`. (fuente: PG structure.html). Cómo leer cada operador: `terraform-core`,
   `references/modulos-proveedores.md` (prácticas 16-17). Módulos internos con `~> 6.0` obligan a tocarlos todos
   en una subida mayor.
-- Versiones recientes del proveedor (CHANGELOG, leído el 2026-11-28): 6.72.0 (2026-11-04), 6.73.0 (2026-11-11)
-  y 6.74.0 (2026-11-23, la última). 6.74.0 no trae cambios incompatibles ni deprecaciones; avisa si se
+- Versiones recientes del proveedor (leído el 2026-12-22): 6.72.0 (2026-11-04), 6.73.0 (2026-11-11), 6.74.0
+  (2026-11-23) y 6.75.0 (2026-12-03, la última). 6.75.0 trae un cambio incompatible: `aws_ebs_encryption_by_default` usa
+  la región como `id` (https://github.com/hashicorp/terraform-provider-aws/releases). 6.74.0 no trae cambios incompatibles ni deprecaciones; avisa si se
   fija `tags_all`, `tags` en un data source que no filtra por tags o `cluster_members` en `aws_rds_cluster`: un
   grep en el código dice si afecta. (fuente: https://github.com/hashicorp/terraform-provider-aws/blob/main/CHANGELOG.md)
 - 6.71.0 y 6.72.0 se compilaron con Go 1.27.3 y daban `TLS handshake timeout` detrás de equipos que inspeccionan

@@ -56,15 +56,26 @@ def main():
         hallazgos.append(f"CHANGELOG: versiones nuevas {', '.join(lista)} (antes: {vistas}). Leer {DOCS}/en/changelog.md")
 
     # 2. Digest semanal
-    semanas = re.findall(r"\((https://code\.claude\.com/docs/en/whats-new/[\w-]+\.md)\)", get(f"{DOCS}/en/whats-new.md"))
-    nuevo["whats_new"] = sorted(set(semanas))
-    for s in sorted(set(semanas) - set(estado.get("whats_new", []))):
-        hallazgos.append(f"WHAT'S NEW: {s}")
+    semanas = re.findall(r"\((https://code\.claude\.com/docs/en/whats-new/[\w-]+)(?:\.md)?\)",
+                         get(f"{DOCS}/en/whats-new.md"))
+    if not semanas:  # un patrón que deja de coincidir no debe pasar por "sin novedades" ni borrar la base guardada
+        hallazgos.append(f"AVISO: no encontré digests en {DOCS}/en/whats-new.md: revisar el formato de la página")
+    else:
+        nuevo["whats_new"] = sorted(set(semanas))
+        if estado.get("whats_new"):
+            for s in sorted(set(semanas) - set(estado["whats_new"])):
+                hallazgos.append(f"WHAT'S NEW: {s}.md")
+        else:
+            hallazgos.append(f"WHAT'S NEW: sin base previa, {len(set(semanas))} digests sin comparar. Contrastar los más "
+                             f"recientes de {DOCS}/en/whats-new.md con practicas.md")
 
     # 3. Páginas de docs nuevas / eliminadas
     paginas = sorted(set(re.findall(r"\((https://code\.claude\.com/docs/en/[^)]+\.md)\)", get(f"{DOCS}/llms.txt"))))
-    nuevo["paginas"] = paginas
-    if estado.get("paginas"):
+    if not paginas:
+        hallazgos.append(f"AVISO: no encontré páginas en {DOCS}/llms.txt: revisar el formato")
+    else:
+        nuevo["paginas"] = paginas
+    if paginas and estado.get("paginas"):
         for p in sorted(set(paginas) - set(estado["paginas"])):
             hallazgos.append(f"DOCS página nueva: {p}")
         for p in sorted(set(estado["paginas"]) - set(paginas)):
@@ -76,6 +87,9 @@ def main():
             posts = sorted({base + p for p in re.findall(patron, get(url))})
         except OSError as e:  # un blog caído no debe ocultar el resto, pero se reporta
             hallazgos.append(f"AVISO: no pude leer {url}: {e}")
+            continue
+        if not posts:
+            hallazgos.append(f"AVISO: no encontré posts en {url}: revisar el patrón")
             continue
         nuevo[nombre] = posts
         if nombre in estado:

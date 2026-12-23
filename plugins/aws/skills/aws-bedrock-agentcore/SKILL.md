@@ -39,7 +39,8 @@ Aurora), y exige NAT o endpoints. (§4)
 - Puertos reservados (no usar): 1144, 1514, 1571, 2049, 4317-4318, 8443, 48620, 48640, 53530-53532.
 - Entrada validada con esquema y tipos `str` (Pydantic). (fuente: runtime-security-best-practices)
 - Idempotente si el despachador reintenta: escritura condicional del resultado antes de recalcular (ejemplo en §1).
-- Respuesta con un campo de estado y 4xx/5xx en fallos para que el despachador reintente o descarte.
+- Fallo controlado: HTTP 200 con `estado: "error"` y `reintentable: true|false`; el despachador decide por ese campo
+  (convención propia, §1). Todo 4xx/5xx del contenedor le llega igual, como 424 `RuntimeClientError`.
 - Usuario no root con UID numérico (`USER 1000`); imagen comprimida < 2 GB en V1 (10 GB en V2).
 - Arrancar con `opentelemetry-instrument` y `aws-opentelemetry-distro>=0.18.0` si se quieren trazas en CloudWatch.
 - Crear clientes boto3 que dependan de la sesión dentro del handler (requisito en V2).
@@ -90,8 +91,8 @@ Todo de `bedrock-agentcore-limits` (revalidado el 2026-11-27) salvo donde se ind
 | Hardware por sesión | 2 vCPU / 8 GB; hasta 8 vCPU / 32 GB con resource configuration (solo V2) |
 | Variables de entorno | 4 KB en total |
 | Endpoints por runtime / versiones | 10 / 1 000; ajustables |
-| Precio V1 (pricing) | 0,0895 USD vCPU-h · 0,00945 USD GB-h, por segundo, mínimo 1 s y 128 MB |
-| Precio V2 consumo (pricing) | 0,1276 USD vCPU-h · 0,0169 USD GB-h; base comprometida anunciada para oct 2026 |
+| Precio V1 (pricing) | la página ya no lo publica (2026-12-22); el 2026-11-27 decía 0,0895 USD vCPU-h · 0,00945 USD GB-h |
+| Precio V2 (pricing, 2026-12-22) | consumo arm 0,1276 USD vCPU-h · 0,0169 USD GB-h, x86 0,1505 · 0,0199; base comprometida arm 0,0997 · 0,0132 |
 | CPU en espera de I/O (llamadas a Bedrock) | no se cobra (pricing) |
 | Memoria inactiva | V2 la reclama a los 120 s; en V1 **POR VERIFICAR** (la página no lo dice) |
 | Región de los precios | **POR VERIFICAR** (la página no la indica) |
@@ -119,7 +120,7 @@ Todo de `bedrock-agentcore-limits` (revalidado el 2026-11-27) salvo donde se ind
 - [ ] `/ping` responde en menos de 2 s durante un trabajo en curso (probado en local con `curl`).
 - [ ] Duración p95 del trabajo medida y < 15 min, o el agente usa el patrón asíncrono.
 - [ ] Timeout de la Lambda y `read_timeout` de boto3 ≥ esa duración; visibilidad de SQS ≥ 6× el timeout (`aws-sqs-pipes`).
-- [ ] El despachador lee el cuerpo y trata 4xx/5xx y el estado de error como fallo.
+- [ ] El despachador lee el cuerpo, reintenta o descarta según `reintentable`, y trata el 424 como fallo no controlado.
 - [ ] `get-agent-runtime` muestra `metadataConfiguration.requireMMDSV2 = true` después del último apply.
 - [ ] Trust policy con `aws:SourceAccount` y `aws:SourceArn`.
 - [ ] Rol de ejecución: solo `ecr:GetAuthorizationToken` y X-Ray con `Resource "*"`; métricas con condición de namespace.

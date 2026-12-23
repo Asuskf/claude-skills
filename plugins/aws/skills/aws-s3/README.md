@@ -4,11 +4,11 @@
 
 **aws-s3: buckets de Amazon S3**
 
-Especialista en Amazon S3. Úsala al revisar, crear o cambiar buckets (web servido por CloudFront, informes con datos personales, base de conocimiento, builds, artefactos de CI, el bucket del trail); al decidir cifrado SSE-KMS o SSE-S3, Bucket Keys, Block Public Access, Object Ownership, políticas de bucket (TLS, OAC, CloudTrail), versionado, lifecycle, Object Lock, URLs prefirmadas y logs; y al estimar el costo de S3 o del egreso a internet. Frases que la disparan "revisa los buckets", "agrega un bucket", "el PDF del informe no descarga", "AccessDenied en S3", "cifrado del bucket", "política de bucket", "exigir HTTPS en S3", "lifecycle de versiones", "el bucket de artefactos crece", "latest.zip", "Object Lock del trail", "URL prefirmada", "server access logs", "costo de S3", "egreso de S3", "data transfer out", "S3.5 de Security Hub".
+Especialista en Amazon S3. Úsala al revisar, crear o cambiar buckets (web servido por CloudFront, informes con datos personales, base de conocimiento, builds, artefactos de CI, el bucket del trail); al decidir cifrado SSE-KMS o SSE-S3, Bucket Keys, Block Public Access, Object Ownership, políticas de bucket (TLS, OAC, CloudTrail), versionado, lifecycle, Object Lock, URLs prefirmadas y logs; y al estimar el costo de S3 o del egreso a internet.
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`aws`](../../README.md) | 27 | 2026-11-28 |
+| [`aws`](../../README.md) | 28 | 2026-12-22 |
 
 ## Instalación
 
@@ -21,12 +21,28 @@ Especialista en Amazon S3. Úsala al revisar, crear o cambiar buckets (web servi
 
 Claude la carga sola cuando el pedido coincide con su descripción. Frases que la disparan:
 
-- (ver la `description` en `SKILL.md`)
+- "revisa los buckets"
+- "agrega un bucket"
+- "el PDF del informe no descarga"
+- "AccessDenied en S3"
+- "cifrado del bucket"
+- "política de bucket"
+- "exigir HTTPS en S3"
+- "lifecycle de versiones"
+- "el bucket de artefactos crece"
+- "latest.zip"
+- "Object Lock del trail"
+- "URL prefirmada"
+- "server access logs"
+- "costo de S3"
+- "egreso de S3"
+- "data transfer out"
+- "S3.5 de Security Hub"
 
 Para forzarla:
 
 ```text
-/aws:aws-s3 <tu pedido>
+/aws:aws-s3 revisa los buckets
 ```
 
 ## Qué contiene

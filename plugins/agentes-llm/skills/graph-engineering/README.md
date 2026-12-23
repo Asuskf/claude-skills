@@ -10,7 +10,7 @@ La API de LangGraph va en `langgraph`; subagentes de Claude Code, en `trabajo-co
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`agentes-llm`](../../README.md) | 0 | 2026-12-12 |
+| [`agentes-llm`](../../README.md) | 8 | 2026-12-22 |
 
 ## Instalación
 

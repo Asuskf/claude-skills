@@ -1,6 +1,6 @@
 ---
 name: azure-synapse
-description: Especialista en Azure Synapse Analytics. Úsala para decidir si Synapse sirve o si conviene Microsoft Fabric para analizar fuera de AWS datos que viven en S3, Aurora PostgreSQL o DynamoDB, y para revisar un diseño Synapse - dedicated SQL pool (DWU, pausa, distribución, columnstore, workload management), serverless SQL pool (OPENROWSET, CETAS, costo por TB), pipelines y data flows, copia desde S3, managed VNet, DEP, trusted services, cifrado (CMK, TDE), RBAC, monitoreo, CI/CD y migración a Fabric. Spark a fondo: azure-synapse-spark. Se dispara con "¿usamos Synapse?", "Synapse o Fabric", "Synapse está deprecado", "migrar el dedicated pool a Fabric", "hash o replicate", "columnstore lento", "data skew", "pausar el pool", "cuánto cuesta Synapse", "costo por TB de serverless", "OPENROWSET", "CETAS", "copiar de S3 a ADLS", "access key de S3", "managed VNet", "exfiltración", "trusted services", "TDE", "CMK", "versión de Spark", "Synapse RBAC", "workspace_publish".
+description: Especialista en Azure Synapse Analytics. Úsala para decidir si Synapse sirve o si conviene Microsoft Fabric para analizar fuera de AWS datos que viven en S3, Aurora PostgreSQL o DynamoDB, y para revisar un diseño Synapse - dedicated SQL pool (DWU, pausa, distribución, columnstore, workload management), serverless SQL pool (OPENROWSET, CETAS, costo por TB), pipelines y data flows, copia desde S3, managed VNet, DEP, trusted services, cifrado (CMK, TDE), RBAC, monitoreo, CI/CD y migración a Fabric. Spark a fondo en azure-synapse-spark. Se dispara con "¿usamos Synapse?", "Synapse o Fabric", "Synapse está deprecado", "migrar el dedicated pool a Fabric", "hash o replicate", "columnstore lento", "data skew", "pausar el pool", "cuánto cuesta Synapse", "costo por TB de serverless", "OPENROWSET", "CETAS", "copiar de S3 a ADLS", "access key de S3", "managed VNet", "exfiltración", "trusted services", "TDE", "CMK", "versión de Spark", "Synapse RBAC", "workspace_publish".
 ---
 
 # Azure Synapse Analytics
@@ -57,9 +57,10 @@ por OIDC) y no choca con DEP. Synapse encaja sobre todo cuando la organización 
    controla la entrada. (fuente: https://learn.microsoft.com/en-us/azure/synapse-analytics/security/workspace-data-exfiltration-protection)
 6. **Con DEP, pipelines solo por VNET IR.** Si hace falta red pública (S3), Microsoft pide un workspace sin DEP, no
    mezclar Azure IR. (fuente: synapse-workspace-managed-vnet)
-7. **No depender de "Allow trusted Microsoft services"** para Storage o Key Vault: hay un aviso de cambio no recogido
-   en Learn (ver A3). Preferir managed private endpoints o resource instance rule.
-   (fuente: https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/develop-storage-files-storage-access-control)
+7. **No depender de "Allow trusted Microsoft services"** para Storage o Key Vault: el cambio
+   anunciado para agosto de 2026 pasó al 1 de junio de 2027 (ver A3). Preferir managed private endpoints. Si la resource
+   instance rule seguirá valiendo tras esa fecha es **POR VERIFICAR**.
+   (fuentes: https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/develop-storage-files-storage-access-control · https://learn.microsoft.com/en-us/power-apps/maker/data-platform/azure-synapse-link-transition-faq)
 8. **S3 → Azure con el conector Amazon S3**: `AccessKey` (default) o `TemporarySecurityCredentials` (15 min a 36 h),
    secretos en Key Vault. No admite rol IAM ni OIDC. (fuente: https://learn.microsoft.com/en-us/azure/data-factory/connector-amazon-simple-storage-service)
 9. **Permisos por grupos de Entra y en cuatro capas** (Azure, Synapse RBAC, SQL, Git). Los permisos SQL no salen de
@@ -97,7 +98,7 @@ por OIDC) y no choca con DEP. Synapse encaja sobre todo cuando la organización 
 | Lifecycle | In Support desde 16/11/2022, sin fecha de retiro | lifecycle/products/azure-synapse-analytics |
 | Retiro del servicio completo | No anunciado; sin fecha ni plazo de migración (2026-11-09) | apache-spark-version-support |
 | Runtimes de Spark | 3.5 GA (13 oct 2025, sin fin anunciado); 3.4 fin efectivo 31 mar 2026; 3.3 fin 31 mar 2025 | apache-spark-version-support |
-| Trusted services (Storage/Key Vault con firewall) | Aviso de cambio solo en Q&A; Learn no lo recoge (2026-11-27). Fecha y alcance **POR VERIFICAR** en Service Health | A3 |
+| Trusted services (Storage/Key Vault con firewall) | El cambio pasó del 1 ago 2026 al 1 jun 2027, con opt-in por workspace para conservar lo actual (FAQ de Dataverse, 2026-12-22); confirmar el alcance en Service Health | A3 |
 | Conector Amazon S3 | `AccessKey` o `TemporarySecurityCredentials` (15 min a 36 h); sin rol IAM ni OIDC | connector-amazon-simple-storage-service |
 | Distribuciones por tabla (dedicated) | 60; nodos de cómputo 1 a 60 | overview-architecture |
 | DWU máximo | Gen2 DW30000c | capacity-limits |

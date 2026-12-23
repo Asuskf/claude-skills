@@ -52,15 +52,17 @@ Lector (haiku): 22 páginas. Escritor (opus): páginas extra marcadas con
 | R · https://learn.microsoft.com/en-us/azure/data-factory/data-migration-guidance-s3-azure-storage | Migrate data from Amazon S3 to Azure Storage (solo ADF) | Red pública vs Direct Connect + ExpressRoute; copia incremental por prefijo o LastModifiedDate; sin cifras de egreso en texto | 2026-11-27 |
 | R · https://learn.microsoft.com/en-us/azure/migration/migrate-storage-from-aws | Migrate storage from AWS to Azure | Guías de migración S3; no menciona egreso | 2026-11-27 |
 | R · https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/current/us-east-1/index.json | AWS Price List API, AWSDataTransfer us-east-1 (publicación 2026-11-19) | Egreso a internet 0,09 / 0,085 / 0,07 / 0,05 USD/GB por tramo, tras el free tier global. Fuente oficial de AWS (fuera de la lista del encargo, que es de Microsoft; el costo es de AWS) | 2026-11-27 |
+| https://learn.microsoft.com/en-us/power-apps/maker/data-platform/azure-synapse-link-transition-faq | Azure Synapse Link transition FAQ (Dataverse) | Cambio de trusted services: del 1 ago 2026 al 1 jun 2027, con opt-in | 2026-12-22 |
+| https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/develop-tables-cetas | CETAS with Synapse SQL | Sintaxis y alcance de CETAS | 2026-12-22 |
+| https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/develop-tables-external-tables | Use external tables with Synapse SQL | En dedicated, CETAS usa tablas Hadoop | 2026-12-22 |
 
 "R" = leída por el refinador (tercera tanda).
 
 ## No leído o no confirmado
 
 - "No new features" de Synapse: no hallado. El blog de Fabric para usuarios de Synapse devolvió 403.
-- Cambio de "trusted services" (2026-11-27): solo hilos de Microsoft Q&A ("Transition ... to private links before 1
-  August 2026") y un sitio de terceros que habla de 2027. Ninguna página de Learn de Synapse lo recoge. Fecha y
-  alcance **POR VERIFICAR** en Azure Service Health.
+- Cambio de "trusted services" (2026-12-22): lo recoge una FAQ de Dataverse en Learn; las páginas propias de Synapse,
+  no. Confirmar el alcance en Azure Service Health.
 - Default de TDE en un dedicated pool de workspace sin CMK: la fuente no lo dice. **POR VERIFICAR**.
 - Egreso de S3 hacia Azure: resuelto con la AWS Price List API (tarifa por tramo). Queda **POR VERIFICAR** el tamaño
   del free tier global (no viene en esa API; `msft-fabric` cita 100 GB/mes).

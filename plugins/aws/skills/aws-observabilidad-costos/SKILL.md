@@ -51,8 +51,8 @@ Alarmas (§1)
 SNS (§2)
 - Si el tema está cifrado, usa una **CMK** que dé `kms:GenerateDataKey*` y `kms:Decrypt` a
   `cloudwatch.amazonaws.com`. Con `alias/aws/sns` las alarmas no pueden publicar (fuente: U4).
-- En esas sentencias, `aws:SourceAccount` y `aws:SourceArn` (evitan el confused deputy). EventBridge no las admite
-  (fuente: U4).
+- En esas sentencias, `aws:SourceAccount` y `aws:SourceArn` (evitan el confused deputy). La política de la
+  **clave** no las admite si quien publica es EventBridge (fuente: U4).
 - La suscripción de correo no recibe nada hasta confirmarse; las pendientes se borran a las 48 h (fuente: U5).
 - Exige autenticación para darse de baja si el correo es una lista (fuente: U5).
 - La lista de correos de alerta debe ser del equipo, no correos personales en un `.tfvars` commiteado: un correo de
@@ -126,7 +126,8 @@ Backup (§7)
 ## Checklist de revisión
 
 - [ ] `kms_master_key_id` del tema es una CMK cuya política nombra `cloudwatch.amazonaws.com`, `budgets.amazonaws.com`
-      (y `costalerts`/`events` si se usan), con `aws:SourceAccount`.
+      (y `costalerts`/`events` si se usan), con `aws:SourceAccount`, salvo la sentencia de `events.amazonaws.com`,
+      que no la admite.
 - [ ] Existe `aws_sns_topic_policy` con `SNS:Publish` para `budgets.amazonaws.com` (y `costalerts.amazonaws.com`).
 - [ ] En entornos reales, la lista de correos no está vacía y `aws sns list-subscriptions-by-topic` no muestra `PendingConfirmation`.
 - [ ] Toda alarma nueva tiene `treat_missing_data` explícito y periodo/puntos de la tabla de §1.1.

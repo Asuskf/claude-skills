@@ -77,7 +77,8 @@ Aurora PostgreSQL o DynamoDB:
 16. **Logs a Log Analytics por Log Ingestion API solo con certificado** del service principal en Key Vault, leído
     por linked service (Opción 3). El secreto desde Key Vault no está soportado; nunca `secret` en texto plano. (P22)
 17. **Migrar a Fabric = reescribir, no copiar**: `mssparkutils` → `notebookutils`, linked services → Connections o
-    librerías, workspace packages → environments; Fabric Runtime 1.3 trae Delta 3.1, no 3.2.1. (P25, P27)
+    librerías, workspace packages → environments. El destino es Fabric Runtime 2.0, GA y default (Spark 4.1, Delta 4.2,
+    Scala 2.13): recompilar los jars y probar la lectura de las tablas. (P25, P27)
 
 ## Cuotas, límites y costos que importan aquí
 

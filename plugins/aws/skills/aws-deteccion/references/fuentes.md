@@ -70,6 +70,7 @@ Refinamiento del 2026-11-28 (relecturas marcadas con *, y páginas nuevas):
 | https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/main/website/docs/r/securityhub_standards_control.html.markdown | Resource aws_securityhub_standards_control | Argumentos, `disabled_reason` obligatorio al desactivar | 2026-11-28 |
 | https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/main/website/docs/r/config_configuration_recorder.html.markdown | Resource aws_config_configuration_recorder | Argumentos, necesita canal y `recorder_status` | 2026-11-28 |
 | https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/main/website/docs/r/guardduty_publishing_destination.html.markdown | Resource aws_guardduty_publishing_destination | Argumentos y permisos de bucket y clave | 2026-11-28 |
+| https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-s3-data-events-governance.html | S3 data events: lifecycle y fallos de autenticación | Fecha del 18-01-2027 y exclusión por `eventSource` con selectores avanzados | 2026-12-22 |
 
 Las de `raw.githubusercontent.com` son el origen de las páginas del registro (que no se renderizan sin
 JavaScript); no están en la lista de dominios del encargo.

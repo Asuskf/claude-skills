@@ -16,6 +16,6 @@ GitHub y Conventional Commits.
 | Skill | Qué hace | Fuentes | Última lectura |
 |---|---|---|---|
 | [`git-github:conventional-commits`](skills/conventional-commits/README.md) | Especialista en Conventional Commits 1.0.0. | 4 | 2026-11-28 |
-| [`git-github:github`](skills/github/README.md) | Especialista en GitHub para repos de infraestructura y sus repos vecinos. | 79 | 2026-11-21 |
+| [`git-github:github`](skills/github/README.md) | Especialista en GitHub para repos de infraestructura y sus repos vecinos. | 80 | 2026-12-22 |
 
 Volver al [catálogo](../../README.md#catálogo).

@@ -46,6 +46,7 @@ filas del final.
 | https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/pipes_pipe | aws_pipes_pipe (leído desde github.com/hashicorp/terraform-provider-aws, website/docs/r/pipes_pipe.html.markdown) | Argumentos y defaults de dynamodb_stream_parameters, log_configuration, límites | 2026-11-20 |
 | https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html | Configure Lambda function timeout | Por omisión 3 s, máx. 1 800 s; subir la visibilidad antes que el timeout | 2026-11-28 |
 | https://aws.amazon.com/dynamodb/pricing/on-demand/ | DynamoDB on-demand pricing | Lecturas del stream 0,02 USD/100 000; gratis para triggers de Lambda y global tables; no menciona Pipes | 2026-11-28 |
+| https://docs.aws.amazon.com/solutions/latest/constructs/aws_dynamodbstreams_pipes_stepfunctions.html | aws-dynamodbstreams-pipes-stepfunctions | La DLQ de la fuente lleva solo metadatos, no el registro | 2026-12-22 |
 
 Nota: el registro de Terraform no devolvió contenido por WebFetch; se leyó el mismo documento en el repositorio
 fuente del proveedor (raw.githubusercontent.com).

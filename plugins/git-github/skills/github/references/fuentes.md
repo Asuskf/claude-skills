@@ -1,10 +1,11 @@
 # Fuentes de la skill github
 
-Unión de las tablas de fuentes de `repos-pr.md` (A), `actions.md` (B) y `seguridad-codigo.md` (C). Todas leídas el 2026-11-21. El detalle de qué se tomó de cada una está en la tabla de su área.
+Unión de las tablas de fuentes de `repos-pr.md` (A), `actions.md` (B) y `seguridad-codigo.md` (C). Todas leídas el 2026-11-21, salvo las que llevan otra fecha. El detalle de qué se tomó de cada una está en la tabla de su área.
 
 | URL | Título | Área |
 |---|---|---|
-| https://docs.github.com/en/actions/concepts/security/artifact-attestations | Artifact attestations | B |
+| https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file | Default community health file (2026-12-22) | C |
+| https://docs.github.com/en/actions/concepts/security/artifact-attestations | Artifact attestations (releída el 2026-12-22) | B |
 | https://docs.github.com/en/actions/concepts/security/github_token | GITHUB_TOKEN | B |
 | https://docs.github.com/en/actions/concepts/security/openid-connect | OpenID Connect | B |
 | https://docs.github.com/en/actions/concepts/security/secrets | Secrets | B |

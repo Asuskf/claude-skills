@@ -16,5 +16,6 @@ palabras.
 | SDK-Q | https://code.claude.com/docs/en/agent-sdk/quickstart.md | Agent SDK quickstart | Requisitos, paquetes, `query()`, autenticación por variables | 2026-12-02 |
 | SDK-S | https://code.claude.com/docs/en/agent-sdk/subagents.md | Subagents in the SDK | `agents` y `AgentDefinition`; `Agent` en `allowedTools`; detección en el stream; fondo; reanudar; límites y presupuesto | 2026-12-02 |
 | D | https://github.com/anthropics/claude-agent-sdk-demos | claude-agent-sdk-demos | Lista de demos; Research Agent como orquestador + subagentes; solo desarrollo local | 2026-12-02 |
+| S | https://code.claude.com/docs/en/sub-agents.md | Create custom subagents (releída) | Campos ignorados en agentes de plugin, concurrencia por defecto, `/agents` | 2026-12-22 |
 
 Además: `references/practicas.md` de la skill `buenas-practicas-claude-code` (§ subagentes, para no contradecirla).

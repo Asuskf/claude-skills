@@ -57,10 +57,11 @@ propios y cortos. La referencia de funciones M está en otro sitio (`/powerquery
 - Afecta a Databricks, Azure Databricks, Dremio, BigQuery, Impala, Snowflake y Spark; Hive queda obsoleto.
   `Implementation="2.0"` elige ADBC y `"1.0"` ODBC; el valor explícito manda sobre el ajuste de tenant o workspace.
   (fuente: `transition-to-adbc`)
-- Fechas planeadas: julio de 2026, ajuste de tenant; octubre de 2026, ADBC por defecto por fases; inicio de 2027,
-  se retiran los drivers ODBC del servicio; primavera de 2027, sin ODBC en Desktop ni en el gateway. El gateway on-
-  premises sigue con ODBC por ahora. En Desktop no hay cambio por archivo: rehacer la consulta. (fuente:
-  `transition-to-adbc`) **POR VERIFICAR** si las fechas de 2026 ya se cumplieron.
+- Fechas planeadas (página del 2026-12-16): julio de 2026, ajuste de tenant, apagado por defecto; enero de 2027,
+  empieza a encenderse por fases; inicio del T1 de 2027, empieza el retiro de ODBC en el servicio (seguir con ODBC
+  exige gateway); fin del T2 de 2027, sin ODBC en Desktop ni en el gateway. Dataflows Gen1 no obedece el ajuste:
+  `Implementation="2.0"` por consulta; además se migran solos desde enero de 2027. En Desktop no hay cambio por archivo: rehacer la consulta. (fuente:
+  `transition-to-adbc`, 2026-12-22)
 
 ### 3.2 Conectores propios
 - Cuándo: fuente nueva, marca propia sobre una existente, OAuth v2 para un SaaS, vista filtrada o DirectQuery sobre
@@ -117,10 +118,10 @@ propios y cortos. La referencia de funciones M está en otro sitio (`/powerquery
 - **Varias ejecuciones de la misma consulta**: cada consulta que referencia otra se evalúa con sus dependencias. En
   Desktop comparten caché; en la nube cada una tiene la suya. Otras causas: metadatos, paginación, el firewall de
   privacidad, la vista previa en segundo plano (1.000 filas por paso) y el perfilado. (fuente: `multiple-queries`)
-- `Table.Buffer` fuerza leer todos los datos y puede agotar la memoria (el ejemplo de error de memoria lo usa). Que
-  impida plegar los pasos siguientes lo dice la doc del búfer del firewall, no la de `Table.Buffer`: **POR
-  VERIFICAR** en la referencia de M. Para diagnosticar se pueden apagar el firewall y el análisis en segundo plano. (fuente:
-  `multiple-queries`, `data-privacy-firewall`, `common-issues`)
+- `Table.Buffer` fuerza leer todos los datos, puede agotar la memoria (el ejemplo de error de memoria lo usa) e impide
+  plegar los pasos siguientes; si solo se busca eso, usar `Table.StopFolding`. Para diagnosticar se pueden apagar el
+  firewall y el análisis en segundo plano. (fuente: https://learn.microsoft.com/en-us/powerquery-m/table-buffer,
+  2026-12-22; `multiple-queries`, `data-privacy-firewall`, `common-issues`)
 - **Expandir una columna relacionada que llega como registro** (el caso de la doc: listas relacionadas de
   SharePoint en Power BI) hace una llamada por fila. Mejor cargar la tabla relacionada aparte, *Merge Queries as New*
   con left outer y expandir: en el ejemplo pasa a dos llamadas, sin contar la de metadatos. (fuente:
@@ -247,8 +248,10 @@ propios y cortos. La referencia de funciones M está en otro sitio (`/powerquery
   (fuente: `dataflows/overview-dataflows-across-power-platform-dynamics-365`) Los costos de Gen2 están en la skill
   `msft-fabric`.
 - *Bring your own lake* para analíticos de Power Platform: desde el 31 de octubre de 2026 no se pueden crear nuevos;
-  los existentes siguen funcionando. Alternativas: lago administrado o dataflow estándar con Dataverse.
-  (fuente: `dataflows/create-use`, `dataflows/understanding-differences-between-analytical-standard-dataflows`) Las
+  los existentes **dejan de publicarse y refrescarse el 10 de abril de 2027**: migrarlos antes a almacenamiento
+  administrado, Dataverse o Dataflow Gen2. El almacenamiento no se puede cambiar en un dataflow existente: exportar la
+  plantilla y recrearlo. Borrar el dataflow original borra también su carpeta CDM.
+  (fuente: `dataflows/connect-azure-data-lake-storage-for-dataflow`, 2026-12-22; `dataflows/create-use`, `dataflows/understanding-differences-between-analytical-standard-dataflows`) Las
   linked tables referenciadas: creación deshabilitada desde el 1 de septiembre de 2026 y dejan de funcionar el 31 de
   octubre de 2026. (fuente: `dataflows/linked-tables`)
 
@@ -328,9 +331,7 @@ propios y cortos. La referencia de funciones M está en otro sitio (`/powerquery
 
 ## 12. Huecos (POR VERIFICAR)
 
-- Si ya se aplicaron las fechas de 2026 de ADBC (§3.1).
 - Plan de Power Apps para refresco incremental: tres páginas dicen tres cosas (§9.2).
 - Permiso para crear orígenes en el gateway: creador de conexiones o admin (§9.5).
-- Si `Table.Buffer` impide plegar los pasos siguientes (§5).
-- No se leyeron: la referencia de funciones M (`/powerquery-m/`), la referencia de cada conector, el SDK en detalle
+- No se leyeron: la referencia de funciones M (`/powerquery-m/`, salvo `Table.Buffer`), la referencia de cada conector, el SDK en detalle
   y la página de particiones del firewall de Power BI.

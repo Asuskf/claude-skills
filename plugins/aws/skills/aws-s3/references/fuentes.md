@@ -31,6 +31,7 @@ Todas leídas completas en versión markdown (`.md`) salvo donde se indica. Fech
 | https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/us-east-1/index.json | AWS Price List API, oferta AmazonS3 us-east-1 (publicación 2026-11-27) | Standard 0,023/0,022/0,021 USD/GB-mes por tramo; PUT/COPY/POST/LIST 0,005 USD por 1 000; GET 0,0004 por 1 000; Standard-IA 0,0125 USD/GB-mes | 2026-11-28 |
 | https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/current/us-east-1/index.json | AWS Price List API, oferta AWSDataTransfer us-east-1 (publicación 2026-11-19) | `DataTransfer-Out-Bytes` a internet tras el free tier global: 0,09 (10 TB), 0,085 (40 TB), 0,07 (100 TB), 0,05 USD/GB; salida a CloudFront 0,00. Mismo dato que `msft-fabric` | 2026-11-28 |
 | https://aws.amazon.com/cloudtrail/pricing/ | AWS CloudTrail pricing | Data events: 0,10 USD por 100 000 entregados; primera copia de management events gratis | 2026-11-28 |
+| https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-cw-enabling.html | Server access logs a CloudWatch Logs | Destino alternativo de los access logs | 2026-12-22 |
 
 ## Revisión del 2026-11-21
 

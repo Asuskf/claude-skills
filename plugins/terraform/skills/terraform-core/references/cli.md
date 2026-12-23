@@ -102,8 +102,8 @@ Entorno, configuración y depuración
 
 Versiones y compatibilidad
 32. 1.17 es menor de la serie 1.x: la guía de actualización no lista cambios incompatibles. Lee el CHANGELOG antes de
-    subir. 1.17.0 salió el 2026-10-21, 1.17.1 el 2026-10-28 y 1.17.2 el 2026-11-11. Al 2026-11-28, 1.17.2 es la
-    última estable: 1.17.3 figura sin entradas y 1.18.0 solo trae experimentos alpha (deferred actions con
+    subir. 1.17.0 salió el 2026-10-21, 1.17.1 el 2026-10-28, 1.17.2 el 2026-11-11 y 1.17.3 el
+    2026-12-02 (dependencias y Go 1.26.11), la última estable al 2026-12-22. 1.18.0 solo traía al 2026-11-28 experimentos alpha (deferred actions con
     `-allow-deferral`, `terraform test cleanup`, `backend` y `skip_cleanup` en tests).
     (fuente: https://developer.hashicorp.com/terraform/language/upgrade-guides; CHANGELOG v1.17;
     https://github.com/hashicorp/terraform/releases; https://github.com/hashicorp/terraform/blob/main/CHANGELOG.md)

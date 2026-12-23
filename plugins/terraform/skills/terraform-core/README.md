@@ -4,11 +4,13 @@
 
 **Terraform 1.17 (lenguaje y CLI)**
 
-Especialista en el lenguaje y la CLI de Terraform 1.17 (docs de HashiCorp). Úsala al escribir o revisar HCL (variables, outputs, count/for_each, lifecycle, depends_on, dynamic, funciones), al diseñar módulos y pasarles proveedores, al renombrar sin recrear (moved, removed, import), al decidir qué queda en el estado (sensitive, ephemeral, write-only), al agregar validation, precondition, check o terraform test con mock_provider, y al tocar el wrapper o el CI que corre Terraform (init, lock file, plan -out, -detailed-exitcode, -input=false, TF_*). Frases "agrega una validación", "si enable_x exige otra variable", "precondición", "check block", "test de Terraform", "tftest", "mock_provider", "count o for_each", "renombrar sin recrear", "soltar un recurso del estado", "el secreto queda en el estado", "nullable", "prevent_destroy", "configuration_aliases", "const = true", "plan guardado", "-target", "se colgó el plan", "sube Terraform". El proveedor AWS va en terraform-aws.
+Especialista en el lenguaje y la CLI de Terraform 1.17 (docs de HashiCorp). Úsala al escribir o revisar HCL (variables, outputs, count/for_each, lifecycle, depends_on, dynamic, funciones), al diseñar módulos y pasarles proveedores, al renombrar sin recrear (moved, removed, import), al decidir qué queda en el estado (sensitive, ephemeral, write-only), al agregar validation, precondition, check o terraform test con mock_provider, y al tocar el wrapper o el CI que corre Terraform (init, lock file, plan -out, -detailed-exitcode, -input=false, TF_*).
+
+El proveedor AWS va en terraform-aws.
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`terraform`](../../README.md) | 97 | 2026-11-21 |
+| [`terraform`](../../README.md) | 99 | 2026-12-22 |
 
 ## Instalación
 
@@ -21,12 +23,30 @@ Especialista en el lenguaje y la CLI de Terraform 1.17 (docs de HashiCorp). Úsa
 
 Claude la carga sola cuando el pedido coincide con su descripción. Frases que la disparan:
 
-- (ver la `description` en `SKILL.md`)
+- "agrega una validación"
+- "si enable_x exige otra variable"
+- "precondición"
+- "check block"
+- "test de Terraform"
+- "tftest"
+- "mock_provider"
+- "count o for_each"
+- "renombrar sin recrear"
+- "soltar un recurso del estado"
+- "el secreto queda en el estado"
+- "nullable"
+- "prevent_destroy"
+- "configuration_aliases"
+- "const = true"
+- "plan guardado"
+- "-target"
+- "se colgó el plan"
+- "sube Terraform"
 
 Para forzarla:
 
 ```text
-/terraform:terraform-core <tu pedido>
+/terraform:terraform-core agrega una validación
 ```
 
 ## Qué contiene

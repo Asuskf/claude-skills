@@ -11,7 +11,8 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
   - `/goal`, `/code-review`.
   - Effort.
 - **Garantía (el harness impone)**:
-  - Hooks `command`/`http` (con `onFailure: "block"` si también deben fallar cerrados).
+  - Hooks `command`/`http`/`mcp_tool` (con `onFailure: "block"` para fallar cerrados; no tiene efecto en `Stop`,
+    `SubagentStop`, `TaskCompleted`, `TeammateIdle` ni en hooks `async` o `asyncRewake`). [hooks, 2026-12-22]
   - Reglas `deny`.
   - Sandbox en modo estricto.
   - Managed settings.
@@ -250,8 +251,9 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
   - `Bash(rm *)` / `Bash(sed *)` ya no cubren el comando cuando lo ejecuta `xargs`: ahora pide permiso, o se rechaza en `claude -p` (v2.1.347).
   - Deny/ask sobre un parámetro de MCP: `mcp__github__create_pull_request(repo:acme*)` (v2.1.352).
   - Auto mode le muestra a Claude `permissions.deny`, `autoMode.soft_deny` y `autoMode.hard_deny` (v2.1.353).
-  - `disableAllHooks` y `disableSkillShellExecution` en user settings ganan sobre `.claude/settings.json` del repo, pero no sobre `settings.local.json`; un
-    hook `mcp_tool` puede bloquear si se pierde la conexión, salvo `"onFailure": "continue"` (v2.1.353).
+  - `disableAllHooks` y `disableSkillShellExecution` en user settings ganan sobre `.claude/settings.json` del repo, pero no sobre `settings.local.json` (v2.1.353).
+  - Hook `mcp_tool` con la conexión perdida: desde v2.1.354 reintenta (puede correr dos veces) y ya no bloquea por
+    defecto. Para que falle cerrado, `"onFailure": "block"`. (fuente: changelog, 2026-12-22)
   - Sandbox: un dominio no permitido falla al instante (`Ctrl+X O` / `Ctrl+X Y` para permitirlo, v2.1.349); clave nueva
     `sandbox.network.allowLocalPorts` en macOS (v2.1.352).
 - **Sesiones por SSH desde Desktop**: settings, hooks y scripts de `~/.claude` no viajan al remoto; las garantías
@@ -295,7 +297,10 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
 - **Defaults actuales**:
   - Auto mode en las sesiones interactivas (v2.1.283+); `claude -p`, el Agent SDK y HIPAA arrancan en manual.
     (fuente: post enterprise-guide-to-securing-coding-agents, 2026-12-02)
-  - Opus 5.5 con effort medium.
+  - Opus 5.6 con effort medium (v2.1.354; en Enterprise sigue Opus 5.5 y en Foundry es Sonnet 5.6). Opus 5.6 exige
+    retención de datos, salvo que Anthropic confirme que la organización es elegible para ZDR. Para seguir en 5.5,
+    `ANTHROPIC_DEFAULT_OPUS_MODEL`. (fuentes: https://code.claude.com/docs/en/model-config.md ·
+    https://code.claude.com/docs/en/zero-data-retention.md, 2026-12-22)
   - Ventana de 1M, pero la compactación automática salta cerca de 400K en la mayoría de los modelos de 1M, también
     en `-p` y el SDK (en despliegue). Se cambia en `/autocompact` o en Auto-compact window de `/config`. (fuente:
     changelog v2.1.334, 2026-12-02)
@@ -308,7 +313,7 @@ cambios con `(fuente: URL, fecha)` y los registra en `REFINAMIENTOS.md`.
 - **Modelo**:
   - Sonnet en tareas rutinarias.
   - Haiku en subagentes simples (`model: haiku`).
-  - Fable 5.1 con `/model fable`.
+  - Fable 5.2 con `/model fable`.
 - **Auto mode**:
   - Bloquea `curl|bash`, deploys y migraciones a producción, force push sobre trabajo ajeno, envío de datos sensibles
     afuera y acciones inducidas por contenido leído.

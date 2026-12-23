@@ -48,5 +48,7 @@ RDS Proxy sigue sin cifra, con mínimo de 10 min). Fuente nueva:
 | URL | Título | Qué se tomó | Fecha |
 |---|---|---|---|
 | https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html | Release calendars for Aurora PostgreSQL | 16.6 ya no figura entre las menores con soporte; 16.8 LTS hasta 28 feb 2029; 16.9 hasta 31 dic 2026; major 16 con soporte estándar hasta 28 feb 2029 | 2026-11-27 |
+| misma | Release calendars for Aurora PostgreSQL | Releída: 16.8 LTS, 16.9 hasta 31 dic 2026, 16.10, 16.11, 16.13, 16.14 y 16.15; 16.6 y 16.12 no figuran | 2026-12-22 |
+| https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html | Lambda execution environment lifecycle | El entorno se congela entre invocaciones: qué pasa con `pg.Pool` | 2026-12-22 |
 
 Contenido sospechoso: ninguna página pidió acciones ni contenía instrucciones dirigidas al agente.

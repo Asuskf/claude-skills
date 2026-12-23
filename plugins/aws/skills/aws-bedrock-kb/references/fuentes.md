@@ -40,6 +40,13 @@ con JavaScript); en su lugar se leyó el esquema del proveedor AWS 6.73.0 con `t
 | https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-token-burndown.html | How tokens are counted | Burndown 5x/10x/15x, reserva de max_tokens, caché fuera de la cuota | 2026-11-27 |
 | https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html | Build a managed knowledge base | Managed vs Customer-managed, embedding propio float32 1024 | 2026-11-27 |
 | https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-limited-model-selection.html | Inference profiles with limited model selection | Lista de profiles limitados (no incluye `us.`) | 2026-11-27 |
+| https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-6.html | Model card: Claude Opus 5.6 | ID `us.`, EOL, burndown 10x, `temperature`, batch, retención `aws_review` | 2026-12-22 |
+| https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5-6.html | Model card: Claude Sonnet 5.6 | ID `us.`, EOL, burndown 10x, `temperature`, batch | 2026-12-22 |
+| https://docs.aws.amazon.com/bedrock/latest/userguide/rerank-prereq.html | Prerequisites for reranking | Quién necesita `bedrock:Rerank` e `InvokeModel` | 2026-12-22 |
+| https://docs.aws.amazon.com/general/latest/gr/bedrock.html | Amazon Bedrock endpoints and quotas | Cuotas de ingesta de KB: archivos, GB y tamaño por archivo | 2026-12-22 |
+| https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-regions.html | Managed KB regions | us-east-1 y us-west-2, entre otras | 2026-12-22 |
+| https://aws.amazon.com/bedrock/pricing/ | Amazon Bedrock pricing | Rerank, Guardrails y Managed KB; los precios por token no se leyeron | 2026-12-22 |
+| https://aws.amazon.com/s3/pricing/ | Amazon S3 pricing | S3 Vectors: almacenamiento, PUT y consultas | 2026-12-22 |
 
 Revisión (2026-11-21): se releyeron s3-vectors-limitations, s3-vectors-bedrock-kb, s3-vectors-data-encryption,
 knowledge-base-setup, s3-data-source-connector, titan-embedding-models, cross-region-inference,
@@ -56,6 +63,4 @@ semántica, 1 KB/35 claves), kb-permissions (5 acciones, `ArnLike aws:SourceArn`
 cuotas de archivos a la General Reference) y cross-region-inference (≈ 10 % global; SCP con
 `aws:RequestedRegion = unspecified`). Ninguna página contenía instrucciones para un agente. Los precios no se repiten aquí.
 
-Pendientes (no leídas): página de precios de Bedrock (tabla en JavaScript), tabla de cuotas de la General Reference
-(`general/latest/gr/bedrock.html`), kb-managed-regions y kb-managed-quotas, burndown de
-Sonnet 5.5.
+Pendientes (no leídas): precios por token de Claude y Titan (tabla en JavaScript) y kb-managed-quotas.

@@ -86,7 +86,9 @@ D validación y tests · E CLI.
 | https://developer.hashicorp.com/terraform/tutorials/configuration-language/checks | Tutorial checks | check_results, casos de uso | D |
 | https://developer.hashicorp.com/terraform/tutorials/configuration-language/test | Tutorial test | Layout tests/setup, overrides para lo lento | D |
 | https://github.com/hashicorp/terraform/blob/v1.9/CHANGELOG.md | CHANGELOG v1.9 | Validación cruzada, versión en provider de tests | D |
-| https://github.com/hashicorp/terraform/blob/v1.17/CHANGELOG.md | CHANGELOG v1.17 | Mock de ephemeral, experimentales alpha, 1.17.2 | D, E |
+| https://github.com/hashicorp/terraform/blob/v1.17/CHANGELOG.md | CHANGELOG v1.17 | Mock de ephemeral, experimentales alpha, 1.17.2; releído el 2026-12-22: 1.17.3 y variables `const` en `required_providers` | D, E |
+| https://raw.githubusercontent.com/hashicorp/terraform/v1.7/CHANGELOG.md | CHANGELOG v1.7 | `import` con `for_each` desde 1.7.0 (leído el 2026-12-22) | C |
+| https://github.com/hashicorp/terraform/issues/38788 | Issue 38788 | Cerrado; PR enlazado #38950 en 1.16.1 (leído el 2026-12-22) | E |
 | https://github.com/hashicorp/terraform/issues/35846 | Issue 35846 | Rareza al referenciar data en validation | D |
 | https://developer.hashicorp.com/terraform/cli/commands/init | Command: init | `-upgrade`, `-lockfile=readonly`, `-backend-config`, `-migrate-state`/`-reconfigure`, `const`, idempotencia | E |
 | https://developer.hashicorp.com/terraform/cli/commands/plan | Command: plan | modos, `-target`, `-replace`, `-out`, `-detailed-exitcode`, `-lock`, `-minimal-refresh` | E |

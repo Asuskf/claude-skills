@@ -60,6 +60,10 @@ Lo descargado se trató como dato.
 | https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-table-maintenance | Delta table maintenance, Fabric (R) | VACUUM 7 días, clave `retentionDurationCheck` (reemplaza la cita de 7 días a delta-lake-table-maintenance, que no lo dice) | 2026-11-27 |
 | https://learn.microsoft.com/en-us/fabric/data-engineering/delta-lake-vacuum | VACUUM Delta tables, Fabric (R) | Sintaxis `RETAIN <n> HOURS` y `DRY RUN`; 168 h por defecto en Fabric | 2026-11-27 |
 | https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order | V-Order, Fabric (R; ms.date 2026-03-01) | V-Order apagado en workspaces nuevos (contradice la página comparativa) | 2026-11-27 |
+| https://learn.microsoft.com/en-us/fabric/data-engineering/runtime | Fabric runtimes | 2.0 GA y default; fin de soporte de 1.3 anunciado | 2026-12-22 |
+| https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-2-0 | Fabric Runtime 2.0 | Spark 4.1, Delta 4.2, Scala 2.13, Python 3.13, Java 21 | 2026-12-22 |
+| https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-2-0-migration-guide | Runtime 2.0 migration guide | Deletion vectors por defecto; paquetes que ya no vienen (leída por el juez) | 2026-12-22 |
+| https://learn.microsoft.com/en-us/azure/synapse-analytics/spark/azure-synapse-diagnostic-emitters-azure-eventhub | Diagnostic emitters a Event Hubs | `.type AzureEventHub`, `EntityPath`, secreto en Key Vault | 2026-12-22 |
 
 ## Sin página oficial (actualizado 2026-11-27)
 

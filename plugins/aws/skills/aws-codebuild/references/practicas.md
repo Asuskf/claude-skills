@@ -15,14 +15,19 @@ proyecto concreto va en su `docs/skills/aws-codebuild.md`.
   **No trae Terraform**: hay que descargarlo en `install` (con SHA256) o usar imagen propia (requiere `curl` o
   `wget`; no admite imágenes multiarquitectura). La página dice a la vez que Lambda no admite "custom runtime
   environments" y que sí admite imagen propia: probar antes de depender de ello. Las imágenes Lambda curadas traen
-  un solo runtime y Node.js llega hasta 22 (no hay 24).
+  un solo runtime; de Node.js hay `nodejs22`, `nodejs24` y `nodejs26`.
 - Fuente: https://docs.aws.amazon.com/codebuild/latest/userguide/lambda.html ·
+  https://docs.aws.amazon.com/codebuild/latest/userguide/lambda-compute-images.html (2026-12-22) ·
   https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html
 
 ### A2. EC2 on-demand para Docker, caché, VPC o builds largos
 - Regla: `LINUX_CONTAINER` / `ARM_CONTAINER` con `BUILD_GENERAL1_SMALL` (4 GiB, 2 vCPU, 64 GB) hasta `2XLARGE`.
-- Porqué: es el único modo con Docker, caché y VPC. El disco listado solo está en `CODEBUILD_SRC_DIR`.
-- Fuente: build-env-ref-compute-types.html
+- Porqué: es el único modo con VPC y caché local, y el único con Docker en x86. El disco listado solo está en
+  `CODEBUILD_SRC_DIR`.
+- Alternativa: `ARM_LAMBDA_MICROVM` también corre Docker (con privileged), hasta 8 h y con caché S3; solo ARM e
+  imágenes curadas, sin VPC ni batch.
+- Fuente: build-env-ref-compute-types.html ·
+  https://docs.aws.amazon.com/codebuild/latest/userguide/lambda-microvm.html (2026-12-22)
 
 ### A3. Imágenes curadas: fijar la versión mayor y los runtimes
 - Regla: `aws/codebuild/amazonlinux-x86_64-standard:5.0` o `6.0`, `amazonlinux-aarch64-standard:3.0` o `4.0`,
@@ -161,7 +166,7 @@ proyecto concreto va en su `docs/skills/aws-codebuild.md`.
 ## D. Docker, ECR y caché
 
 ### D1. Imagen arm64 y push a ECR
-- Pasos: `pre_build`: `aws ecr get-login-password | docker login --password-stdin <cuenta>.dkr.ecr.<región>.amazonaws.com`;
+- Pasos: `pre_build`: `aws ecr get-login-password --region <región> | docker login --username AWS --password-stdin <cuenta>.dkr.ecr.<región>.amazonaws.com`;
   `build`: `docker build` y `docker tag`; `post_build`: `docker push`. Sin bloque `artifacts`.
 - Requiere `privileged_mode = true` (salvo Docker server). Permisos: `ecr:BatchCheckLayerAvailability`,
   `CompleteLayerUpload`, `InitiateLayerUpload`, `PutImage`, `UploadLayerPart` sobre el repo y
@@ -239,7 +244,7 @@ proyecto concreto va en su `docs/skills/aws-codebuild.md`.
   El patrón no tiene aprobación manual y aplica solo: AWS lo limita a cuentas de prueba y a una cuenta/región.
 - Aprobación: CodeBuild no la tiene. Opciones: acción de aprobación manual de CodePipeline (si nadie responde en
   7 días, falla) o *environments* de GitHub con revisores (skill `github`). Si el proyecto exige apply
-  humano contra AWS real, esa regla manda (G7 de `github`).
+  humano contra AWS real, esa regla manda («Antes de decidir» de `github`).
 - Fuente: https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/create-a-ci-cd-pipeline-to-validate-terraform-configurations-by-using-aws-codepipeline.html ·
   https://docs.aws.amazon.com/codepipeline/latest/userguide/approvals.html
 

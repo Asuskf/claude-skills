@@ -1,6 +1,6 @@
 ---
 name: aws-secrets-manager
-description: Especialista en AWS Secrets Manager y en Parameter Store para valores no secretos. Úsala al crear, nombrar, etiquetar, rotar, leer o borrar un secreto (aws_secretsmanager_*, claves de API compartidas entre servicios, el rds! de Aurora o RDS), al decidir si un valor va en Secrets Manager o en Parameter Store, al diseñar una jerarquía de nombres por entorno y componente (interno / público) o al revisar quién lee qué secreto. Se dispara con "agrega un secreto", "dónde guardo esta clave", "esto es público o secreto", "Parameter Store o Secrets Manager", "nombre del secreto", "etiquetas obligatorias del secreto", "config.json del frontend", "rota la clave de API", "AWSPREVIOUS", "rds!cluster", "la extensión de secretos devuelve 400", "SECRETS_MANAGER_TTL", "secret_string_wo", "secreto pendiente de borrado", "SecretsManager.1", "cuánto cuesta un secreto". Roles, políticas y CMK: aws-iam-kms-secrets.
+description: Especialista en AWS Secrets Manager y en Parameter Store para valores no secretos. Úsala al crear, nombrar, etiquetar, rotar, leer o borrar un secreto (aws_secretsmanager_*, claves de API compartidas entre servicios, el rds! de Aurora o RDS), al decidir si un valor va en Secrets Manager o en Parameter Store, al diseñar una jerarquía de nombres por entorno y componente (interno / público) o al revisar quién lee qué secreto. Se dispara con "agrega un secreto", "dónde guardo esta clave", "esto es público o secreto", "Parameter Store o Secrets Manager", "nombre del secreto", "etiquetas obligatorias del secreto", "config.json del frontend", "rota la clave de API", "AWSPREVIOUS", "rds!cluster", "la extensión de secretos devuelve 400", "SECRETS_MANAGER_TTL", "secret_string_wo", "secreto pendiente de borrado", "SecretsManager.1", "cuánto cuesta un secreto". Roles, políticas y CMK van en aws-iam-kms-secrets.
 ---
 
 # Secrets Manager
@@ -44,7 +44,7 @@ Lección general, con la fuente en `practicas.md` §12:
 3. Conceder por nombre con `-??????`, no `-*`; recrear con el mismo nombre hereda el permiso. (fuente: https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_iam-policies.html)
 4. Obligar etiquetas al crear con `aws:RequestTag`/`aws:TagKeys`; `secretsmanager:Name` solo vale en `CreateSecret`. (fuente: https://docs.aws.amazon.com/service-authorization/latest/reference/list_awssecretsmanager.html)
 5. Quien pueda `PutResourcePolicy`, con `secretsmanager:BlockPublicPolicy = true`. (fuente: https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.html)
-6. Rotar automáticamente (mínimo cada 4 h); para claves entre dos partes, aceptar AWSCURRENT y AWSPREVIOUS. (fuente: https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.html)
+6. Rotar automáticamente (mínimo cada 4 h); para claves entre dos partes, quien valida acepta AWSCURRENT, AWSPREVIOUS y AWSPENDING; pasado su TTL cambia quien envía y solo después se promueve (orden en §6). (fuente: https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.html)
 7. BD: usuario único con reintento y backoff; la app no usa el usuario maestro. (fuentes: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotation-strategy.html ; https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_managed.html)
 8. Cachear y releer: extensión con TTL ≤ 300 s, o `versionStage`. (fuente: https://docs.aws.amazon.com/lambda/latest/dg/with-secrets-manager.html)
 9. No escribir el valor más de una vez cada 10 min sostenido (tope de 100 versiones). (fuente: https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_limits.html)
@@ -82,7 +82,7 @@ Estimación por cuenta: N secretos × 0,40 USD + llamadas + la CMK + parámetros
 | Un nombre que delata el contenido o el cliente (`.../password-de-acme`) | Nombre por función (`db-app`); el detalle, dentro del valor |
 | `resources = ["...:secret:<app>/prod/*"]` o `nombre-*` para un rol que lee un secreto | ARN exacto del recurso Terraform, o `nombre-??????` |
 | Leer el secreto una vez al arrancar y guardarlo para siempre | Releer en cada uso vía la extensión (TTL ≤ 300 s) o un cliente con caché |
-| Rotar una clave compartida validando solo AWSCURRENT | Aceptar AWSCURRENT y AWSPREVIOUS en quien valida; revocar = dos rotaciones |
+| Rotar una clave compartida validando solo AWSCURRENT | Aceptar también AWSPREVIOUS y AWSPENDING en quien valida (orden en §6); revocar = dos rotaciones |
 | `recovery_window_in_days = 0` fuera de un entorno local o desechable | Ventana de 7-30 días (30 por defecto), con `validation` en la variable |
 | Renombrar un secreto "en el lugar" (Terraform lo destruye y crea otro ARN; el nombre viejo queda ocupado en la ventana) | Secreto nuevo, lectores apuntando al nuevo ARN, luego borrar el viejo |
 | Política de recurso con `Principal: "*"` | Política de identidad en el rol; si hace falta de recurso, con `BlockPublicPolicy` |

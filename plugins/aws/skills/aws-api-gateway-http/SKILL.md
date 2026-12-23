@@ -25,8 +25,8 @@ la Lambda integrada valida la cabecera de origen por su cuenta y lee `requestCon
 1. **HTTP API solo si no hace falta WAF, caché, API keys, throttling por cliente, validación de request ni
    streaming de respuesta.** Eso es REST API. Con HTTP API el WAF va en CloudFront. (§1; fuente: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html)
 2. **Que solo CloudFront llegue a la API.** HTTP API no tiene WAF ni resource policy y el `execute-api` es público.
-   Sin dominio: cabecera secreta validada por un autorizador Lambda. Con dominio: dominio regional +
-   `disable_execute_api_endpoint = true`. (§2; fuentes: http-api-disable-default-endpoint.html, CloudFront add-origin-custom-headers.html)
+   Siempre: cabecera secreta validada por un autorizador Lambda o, en rutas JWT, por la Lambda integrada. Con dominio propio, **además**
+   `disable_execute_api_endpoint = true`; solo no basta, porque el dominio propio también es público. (§2; fuentes: http-api-disable-default-endpoint.html, CloudFront add-origin-custom-headers.html)
 3. **Autorizador Lambda con fuente de identidad**: si falta la cabecera, API Gateway responde 401 sin invocar la
    Lambda. La caché usa la fuente de identidad como clave; con respuesta simple, el `true` vale para todas las rutas
    del autorizador durante el TTL. (§18; fuente: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.html)
@@ -68,7 +68,7 @@ la Lambda integrada valida la cabecera de origen por su cuenta y lee `requestCon
 ## Antipatrones y errores frecuentes
 
 - Creer que el WAF de CloudFront protege la API: el `execute-api` sigue abierto. **En su lugar**: prueba de origen
-  (cabecera secreta) o `disable_execute_api_endpoint` con dominio propio.
+  (cabecera secreta) siempre; con dominio propio, suma `disable_execute_api_endpoint`.
 - Ruta nueva bajo un prefijo protegido con JWT que no se declara como ruta exacta: cae en la greedy
   `ANY /api/{proxy+}`, que puede no exigir JWT. **En su lugar**: declararla explícitamente con su autorizador.
 - Confiar en un claim `custom:*` sin saber qué token llega. **En su lugar**: scopes en la ruta o fallar si falta el claim.

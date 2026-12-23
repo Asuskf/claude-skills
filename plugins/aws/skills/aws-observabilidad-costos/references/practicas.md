@@ -56,7 +56,8 @@ Fuente: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes-monito
 - La Pipe publica cada minuto `ExecutionFailed`, `ExecutionPartiallyFailed`, `ExecutionTimeout`, `TargetStageFailed`,
   `ExecutionThrottled` (dimensión `PipeName`; `ExecutionThrottled` también `AwsAccountId`) y valen 0 sin fallos.
 - Las métricas se entregan "best-effort": puede faltar un punto. Por eso `treat_missing_data = "notBreaching"`.
-- El espacio de nombres no aparece en la página: **POR VERIFICAR** en la consola de dev antes de escribir la alarma.
+- Espacio de nombres: `AWS/EventBridge/Pipes`. (fuente:
+  https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/SupportedMetricsForResourceTagsForTelemetry.html, 2026-12-22)
 
 Nota: una Pipe sin DLQ pierde los fallos sin aviso. Mientras no tenga DLQ, una alarma `ExecutionFailed` +
 `TargetStageFailed` Sum > 0 es la única señal; cuando la tenga, sumarle una alarma igual a la de cualquier DLQ.
@@ -109,7 +110,8 @@ Fuente: https://docs.aws.amazon.com/sns/latest/dg/sns-key-management.html
 - Para que un servicio de AWS publique en un tema cifrado hay que usar una clave gestionada por el cliente y dar al
   principal del servicio `kms:GenerateDataKey*` y `kms:Decrypt` en la política de la clave.
 - CloudWatch es `cloudwatch.amazonaws.com`; EventBridge es `events.amazonaws.com`.
-- Recomiendan `aws:SourceAccount` y `aws:SourceArn` en esas sentencias. Excepción: no se admiten para EventBridge.
+- Recomiendan `aws:SourceAccount` y `aws:SourceArn` en esas sentencias. Excepción: en la política de la clave no
+  se admiten (tampoco `aws:SourceOrgID`) cuando publica EventBridge; la página no habla de la política del tema.
 - Quien publica (persona o rol) necesita los mismos dos permisos KMS más `sns:Publish`.
 - Costo KMS por tema: R = B / D × (2 × P), con reuso de data key de hasta 5 min. Con 1 publicador en 31 días son
   17 856 llamadas. A 0,03 USD por 10 000 y con 20 000 gratis al mes (precio de KMS en `aws-iam-kms-secrets`), un tema con
@@ -314,8 +316,8 @@ Releída el 2026-11-28 (U18), lo nuevo para RDS/Aurora:
 - Los ajustes del continuo ya no se cambian desde RDS: solo desde Backup.
 - El continuo de RDS no se copia (no copia los logs de transacciones). Backup copia un snapshot con la frecuencia del
   plan.
-- Un job de snapshot que choque con la ventana de mantenimiento falla. Programar el plan fuera de ella (la 9 de
-  `aws-aurora-serverless` pide fijar las ventanas).
+- Un job de snapshot que choque con la ventana de mantenimiento falla. Programar el plan fuera de ella
+  (`aws-aurora-serverless`, practicas §6.2 y §10).
 - Para devolver el control a RDS: borrar los planes con continuo y el punto de recuperación, o
   `DisassociateRecoveryPoint`.
 

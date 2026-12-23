@@ -27,6 +27,7 @@ Todas completas salvo donde se indica. Las páginas del registry se leyeron por 
 | https://github.com/hashicorp/terraform-provider-awscc/blob/main/docs/index.md | AWS Cloud Control provider (awscc) | Generado de esquemas de CloudFormation, Cloud Control API, argumentos del proveedor; no documenta `default_tags` ni `allowed_account_ids` | 2026-11-28 |
 | https://aws.amazon.com/cloudtrail/pricing/ | AWS CloudTrail pricing | Data events: 0,10 USD por 100 000, sin capa gratuita | 2026-11-28 |
 | https://aws.amazon.com/s3/pricing/ · https://aws.amazon.com/kms/pricing/ | Amazon S3 pricing · AWS KMS pricing | S3 Standard (GB-mes, PUT, GET) y KMS (CMK, solicitudes); tomados de una tabla interna de precios que cita estas URLs | 2026-11-28 |
+| https://github.com/hashicorp/terraform-provider-aws/releases | Releases del proveedor AWS | 6.75.0 (2026-12-03): `aws_ebs_encryption_by_default` usa la región como `id` | 2026-12-22 |
 
 Intentos fallidos: `prescriptive-guidance/latest/secure-sensitive-data-secrets-manager-terraform/introduction.md`
 (404) y el blog "Terraform CI/CD and testing on AWS with the new Terraform Test Framework" (no se pudo extraer el

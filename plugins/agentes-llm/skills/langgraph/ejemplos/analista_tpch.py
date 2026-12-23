@@ -105,11 +105,13 @@ def hacer_planear(planificador: Planificador) -> Callable[[Estado], dict[str, ob
 
 def ejecutar(state: Estado) -> dict[str, object]:
     sql = (state["sql"] or "").strip().rstrip(";")
-    # Dos barreras deterministas: lista permitida de sentencias y conexión de solo lectura.
+    # Tres barreras deterministas: lista permitida de sentencias, conexión de solo lectura y sin acceso externo
+    # (la de solo lectura no impide que un SELECT lea archivos del equipo con read_csv o read_text).
     if ";" in sql or not sql.lower().startswith(("select", "with")):
         return {"error": "Solo se permite una consulta SELECT/WITH", "filas": None}
     try:
         with duckdb.connect(str(DB), read_only=True) as con:
+            con.execute("SET enable_external_access = false")
             filas = con.execute(sql).fetchmany(MUESTRA)  # DuckDB 2.0: fetch sobre el resultado de execute
     except duckdb.Error as e:  # el error de SQL es dato para el verificador, no un fallo del grafo
         return {"error": f"{type(e).__name__}: {e}"[:500], "filas": None}
@@ -179,8 +181,8 @@ def adaptadores_claude() -> tuple[Planificador, Verificador]:
 
     modelo = ChatAnthropic(model=os.environ.get("MODELO_CLAUDE", "claude-opus-5-5"),
                            max_tokens=16000, timeout=120, max_retries=2)
-    # method="json_schema" usa output_config.format. El método por defecto (function_calling) fuerza
-    # tool_choice, y Opus 5.5 / Sonnet 5.5 / Fable 5.1+ responden 400 a eso: langchain-anthropic lo advierte.
+    # method="json_schema" usa output_config.format. El método por defecto (function_calling) no fuerza la tool
+    # en Opus 5.5 / Sonnet 5.5 / Fable 5.1+ y puede lanzar OutputParserException intermitente.
     plan_llm = modelo.with_structured_output(PlanSQL, method="json_schema")
     juez_llm = modelo.with_structured_output(Veredicto, method="json_schema")
 

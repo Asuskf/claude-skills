@@ -10,7 +10,7 @@ o global.", "AccessDenied en InvokeModel", "ThrottlingException de Bedrock", "cu
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`aws`](../../README.md) | 33 | 2027-09-28 |
+| [`aws`](../../README.md) | 40 | 2026-12-22 |
 
 ## Instalación
 

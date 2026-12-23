@@ -121,8 +121,9 @@ Leído el 2026-12-12. Abreviaturas de fuente (URL completa en `fuentes.md`):
   `pip install guardrails-ai-detect-pii`, y se importan como `guardrails_ai.<nombre>`. El corte del CLI, del
   registro privado y de la inferencia remota alojada fue el 2026-08-25. HUB_UPDATE.md decía que 50 de 64
   validadores ya estaban en PyPI. (GA, HUB_UPDATE.md; release v0.11.0) Como el patrón de nombre es predecible y
-  faltaban 14, alguien podría registrar esos nombres antes: verificar que el publicador en PyPI sea
-  `guardrails-ai` antes de instalar.
+  faltaban 14, alguien podría registrar esos nombres antes: antes de instalar, verificar que el
+  Owner en PyPI sea la organización `guardrails` (https://pypi.org/org/guardrails/, nombre visible "Guardrails AI",
+  2026-12-22). `guardrails-ai` es el nombre del paquete, no del publicador.
 - **Inferencia remota**: `detect_pii`, `toxic_language`, `competitor_check` y `nsfw_text` podían correr en
   servidores del proveedor. Para no mandar datos afuera, usar `use_local=True` o `validation_endpoint=` propio.
   (GA, HUB_UPDATE.md) Con un endpoint propio, `_hub_inference_request` manda el token de `~/.guardrailsrc` como

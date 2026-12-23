@@ -4,11 +4,13 @@
 
 **GitHub**
 
-Especialista en GitHub para repos de infraestructura y sus repos vecinos. Úsala antes del primer push y al configurar o revisar el repo en GitHub - rama por defecto, squash, rulesets, checks obligatorios, CODEOWNERS, firma de commits, plantilla de PR, entornos con revisores, seguridad de GitHub Actions (permissions, acciones por SHA, pull_request_target), OIDC hacia AWS (trust policy, sub inmutable), Dependabot, dependency review, secret scanning, push protection, CodeQL o SARIF, SECURITY.md y plan de GitHub. Frases - "sube el repo a GitHub", "master o main", "protege main", "crea el ruleset", "exige el check de CodeBuild", "quién puede empujar al repo", "CODEOWNERS", "firma los commits", "workflow de Actions", "OIDC con AWS", "Not authorized to perform sts:AssumeRoleWithWebIdentity", "aprobación para prod en repo privado", "dependabot.yml", "push protection", "CodeQL", "SARIF de trivy", "SECURITY.md", "qué plan de GitHub". CodeBuild va en aws-codebuild.
+Especialista en GitHub para repos de infraestructura y sus repos vecinos. Úsala antes del primer push y al configurar o revisar el repo en GitHub - rama por defecto, squash, rulesets, checks obligatorios, CODEOWNERS, firma de commits, plantilla de PR, entornos con revisores, seguridad de GitHub Actions (permissions, acciones por SHA, pull_request_target), OIDC hacia AWS (trust policy, sub inmutable), Dependabot, dependency review, secret scanning, push protection, CodeQL o SARIF, SECURITY.md y plan de GitHub.
+
+CodeBuild va en aws-codebuild.
 
 | Plugin | Fuentes leídas | Última lectura |
 |---|---|---|
-| [`git-github`](../../README.md) | 79 | 2026-11-21 |
+| [`git-github`](../../README.md) | 80 | 2026-12-22 |
 
 ## Instalación
 
@@ -21,12 +23,29 @@ Especialista en GitHub para repos de infraestructura y sus repos vecinos. Úsala
 
 Claude la carga sola cuando el pedido coincide con su descripción. Frases que la disparan:
 
-- (ver la `description` en `SKILL.md`)
+- "sube el repo a GitHub"
+- "master o main"
+- "protege main"
+- "crea el ruleset"
+- "exige el check de CodeBuild"
+- "quién puede empujar al repo"
+- "CODEOWNERS"
+- "firma los commits"
+- "workflow de Actions"
+- "OIDC con AWS"
+- "Not authorized to perform sts:AssumeRoleWithWebIdentity"
+- "aprobación para prod en repo privado"
+- "dependabot.yml"
+- "push protection"
+- "CodeQL"
+- "SARIF de trivy"
+- "SECURITY.md"
+- "qué plan de GitHub"
 
 Para forzarla:
 
 ```text
-/git-github:github <tu pedido>
+/git-github:github sube el repo a GitHub
 ```
 
 ## Qué contiene

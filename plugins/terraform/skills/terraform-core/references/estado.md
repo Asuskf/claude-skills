@@ -141,9 +141,8 @@ Comandos `state`
 - Workspaces para dev/prod: comparten backend y credenciales; un `select` equivocado aplica en el entorno malo.
 - `-generate-config-out` sobre un archivo existente: error. Y el HCL generado puede no validar.
 - `force-unlock` con un apply ajeno aún vivo: corrupción del estado.
-- Mínimo de versión de `import` con `for_each` y de `removed`: la doc 1.17 no lo indica en esas páginas; la
-  guía de refactor exige 1.7+ para el flujo `removed` + `import`. Versión exacta de `for_each` en `import`:
-  **POR VERIFICAR**.
+- Usar `import` con `for_each` o el flujo `removed` + `import` con Terraform < 1.7: los dos exigen 1.7.0.
+  (fuente: guía de refactor; https://raw.githubusercontent.com/hashicorp/terraform/v1.7/CHANGELOG.md, 2026-12-22)
 
 ## 3. Qué revisar en un repo
 
