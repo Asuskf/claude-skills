@@ -32,7 +32,10 @@ python -I "${CLAUDE_SKILL_DIR}/scripts/check_updates.py" --si-toca
 
 - Si no imprime nada, la última revisión tiene menos de 7 días: pasar al paso 2.
 - Con `actualizar` como argumento, o si el usuario lo pide, correrlo sin `--si-toca`.
-- Si lista novedades, hacer el paso 1 antes de responder. Si no hay novedades, correr `--marcar` y seguir.
+- Si lista novedades: con `actualizar`, hacer el paso 1. Si no, responder primero con lo local, avisar de que hay
+  novedades sin revisar y ofrecer el paso 1, sin correr `--marcar`. Si una novedad toca lo que se pregunta, leer antes
+  solo esa fuente.
+- Si no hay novedades, correr `--marcar` y seguir.
 - Si falla, decirlo, seguir con lo local y no correr `--marcar`. Un `AVISO` se le cuenta al usuario: esa fuente conserva
   su última base y las demás sí se marcan.
 
