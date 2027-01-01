@@ -23,7 +23,7 @@ jobs:
         run: python -I scripts/validar.py --check
       - name: README de cada plugin y skill al día
         run: python -I scripts/gen_docs.py --check
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - name: Manifiestos del marketplace (claude plugin validate)
